@@ -2759,6 +2759,7 @@ struct PanelCursor
     Vector2   scroll = { 0, 0 };       // current scroll offset (raygui convention: <=0, more negative = scrolled down)
     float     y      = 0.0f;           // running content-space Y cursor
     bool      measuring = false;       // true: advance y only, draw/interact with nothing
+    float     indent = 0.0f;           // rows start this far right (and are this much narrower)
 
     static constexpr float kRowH   = 24.0f;
     static constexpr float kGap    = 6.0f;
@@ -2768,12 +2769,15 @@ struct PanelCursor
 
     Rectangle row(float height = kRowH)
     {
-        const Rectangle r{ view.x + scroll.x + kPadX, view.y + scroll.y + y, kWidth, height };
+        const Rectangle r{ view.x + scroll.x + kPadX + indent, view.y + scroll.y + y, kWidth - indent, height };
         y += height + kGap;
         return r;
     }
 
     void section(const char* title) { const Rectangle r = row(); if (!measuring) GuiLine(r, title); }
+    // A titled group inside a section: a blank gap, the title, then indented rows until end_step().
+    void step(const char* title) { y += kRowH / 2; label(title); indent = 16.0f; }
+    void end_step()               { indent = 0.0f; }
     void label(const char* text)    { const Rectangle r = row(); if (!measuring) GuiLabel(r, text);  }
 
     // A label drawn in red, for config combinations the run will refuse.
@@ -3573,23 +3577,30 @@ void draw_config_fields(PanelCursor& cur, AppConfig& cfg, int& selected_collider
     const bool can_settle = cfg.cloth.tri_ok() && cfg.cloth.m_tot > 0.0, seams = has_seams(cfg.cloth);
     if (seams)
     {   // no gravity: the sewn links close smoothly over this time, per seam level
+        cur.step("1. Seams (no gravity, no friction)");
         cur.float_box("Sew Time (s)", &cfg.seam_settle_seconds, seam_settle_seconds_state.buf, seam_settle_seconds_state.edit, 2);
         if (cur.button("Settle seams", can_settle)) animation_ui.settle_clicked = SettlePhase::Seams;
         cur.label(cfg.sewn.valid ? TextFormat("Sewn: %d levels, longest link %.4f m", cfg.sewn.seam_levels, cfg.sewn.seam_gap) : "Not sewn");
+        cur.end_step();
     }
+    cur.step(seams ? "2. Cloth" : "1. Cloth");
     if (cfg.cloth.cloth_type == ClothType::Pattern && !tri_surface_for(cfg.cloth).surface.pulls.empty()) // the pulls fade in and out over the whole settle
         cur.float_box("Pull Accel (m/s2)", &cfg.pull_accel, pull_accel_state.buf, pull_accel_state.edit, 2);
     cur.float_box("Settle Time (s)", &cfg.settle_seconds, settle_seconds_state.buf, settle_seconds_state.edit, 2);
     if (cur.button("Settle cloth", can_settle && (!seams || cfg.sewn.valid))) animation_ui.settle_clicked = SettlePhase::Cloth;
     cur.label(cfg.settled.valid ? TextFormat("Settled: %d steps, max speed %.3f m/s", cfg.settled.steps, cfg.settled.max_speed) : "Not settled");
+    cur.end_step();
     const int clip_start = animation_ui.preview.has_skinned ? animation_ui.preview.world.skinned_meshes[0].clip_start : 0;
     if (clip_start > 0) // annotated animation: play its lead-in, so the run starts at the real motion
     {
+        cur.step(seams ? "3. Pose" : "2. Pose");
         if (cur.button("Settle pose", can_settle && cfg.settled.valid)) animation_ui.settle_clicked = SettlePhase::Pose;
         cur.label(cfg.posed.valid ? TextFormat("Posed: %d steps, max speed %.3f m/s", cfg.posed.steps, cfg.posed.max_speed) : "Not posed");
         if (cfg.posed.valid) cur.label(TextFormat("Run starts at frame %d (%.2f s of animation left)", cfg.posed.first_frame,
                                                   (animation_ui.preview.world.skinned_meshes[0].n_frames - 1 - cfg.posed.first_frame) / kColliderAnimFPS));
+        cur.end_step();
     }
+    cur.row(cur.kRowH / 2 - cur.kGap); // gap
     cur.label(cfg.posed.valid ? "Run starts from: posed cloth" : cfg.settled.valid ? "Run starts from: settled cloth" : cfg.sewn.valid ? "Run starts from: sewn cloth" : "Run starts from: procedural mesh");
     bool all_clicked = false, clear_clicked = false;
     cur.button_pair("Run all", "Clear all", all_clicked, clear_clicked);
