@@ -4,6 +4,7 @@
 #include "app/fd_check.h"
 #include "driver/run.h"
 #include "driver/hand_opt.h"
+#include "driver/launch.h"
 #include "driver/settle.h"
 #include "app/world_setup.h"
 #include "cloth/obj_output.h"
@@ -59,6 +60,7 @@ int main(int argc, char** argv)
     if (argc > 1 && std::string(argv[1]) == "--collider-grad-check") return run_collider_grad_check();
     if (argc > 1 && std::string(argv[1]) == "--track-grad-check")    return run_track_grad_check();
     if (argc > 1 && std::string(argv[1]) == "--optim-check")         return run_optim_check();
+    if (argc > 2 && std::string(argv[1]) == "--run")               return run_launcher(argv[2], argc > 3 && std::string(argv[3]) == "--settle");
     if (argc > 2 && std::string(argv[1]) == "--hand-opt")
     {
         HandOptArgs args;
