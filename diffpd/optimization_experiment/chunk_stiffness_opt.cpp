@@ -392,11 +392,19 @@ struct Lbfgs
         const Real slope = g.dot(d);
         Evaluation trial;
         Real alpha = 1.0;
-        for (int k = 0; k < 10; ++k, alpha *= 0.5)
+        bool ok = false;
+        for (int k = 0; k < 10 && !ok; ++k)
         {
+            if (k > 0) alpha *= 0.5;
             trial = eval(RealVecX(x + alpha * d));
             ++evaluations;
-            if (trial.loss <= e.loss + kArmijo * alpha * slope) break;
+            ok = trial.loss <= e.loss + kArmijo * alpha * slope;
+        }
+        if (!ok) // no sufficient decrease in 10 halvings: stay at x and restart from the scaled steepest descent
+        {
+            std::printf("[lbfgs] no Armijo step in 10 halvings, memory reset\n");
+            S.clear(); Y.clear();
+            return e;
         }
         const RealVecX s = alpha * d, y = grad(trial) - g;
         if (s.dot(y) > 1e-12 * s.norm() * y.norm()) // keep only curvature pairs that keep the inverse Hessian positive
