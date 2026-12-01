@@ -1,0 +1,37 @@
+[skinned] SMPLX-male_simple: 4274 vertices, 8544 triangles, 55 bones, 241 frames
+[settle] total contacts=60948 (added in iters=0) total unresolved=0 (0%)
+[settle] total contacts=202226 (added in iters=0) total unresolved=0 (0%)
+[settle] Settling seams: 720 steps, max speed 0.132281 m/s, projected 66 particles out of the colliders
+[skinned] SMPLX-male_simple: 4274 vertices, 8544 triangles, 55 bones, 241 frames
+[settle] total contacts=580429 (added in iters=0) total unresolved=0 (0%)
+[settle] Settling cloth: 540 steps, max speed 0.0669882 m/s, projected 329 particles out of the colliders
+[skinned] SMPLX-male_simple: 4274 vertices, 8544 triangles, 55 bones, 241 frames
+[settle] total contacts=190941 (added in iters=0)
+[settle] Settling pose: 180 steps to frame 60, max speed 0.317948 m/s
+[fd] springs: settled in 17 s, run starts at frame 60, 2098 particles, 1 s, mu 0.3
+[skinned] SMPLX-male_simple: 4274 vertices, 8544 triangles, 55 bones, 241 frames
+[fd] target k (4, 0.02)  guess k (10, 0.002)
+[fd_theta] total contacts=203562 (added in iters=0)
+[fd_theta] total contacts=207174 (added in iters=0)
+[base] substeps 3 tol 1e-05 | fwd 5.5 s, 67 it/step, tail10 9.3e-06 | adj 7.7 s, 96 it/step | loss 4.3158504840e-02 | dL/dk_s 2.1571735865e-04 dL/dk_b 5.9942314088e-01 dL/dmu -4.4231588862e-02
+[fd_theta] total contacts=203561 (added in iters=0)
+[fd_theta] total contacts=207313 (added in iters=0)
+[base] substeps 3 tol 1e-06 | fwd 9.0 s, 121 it/step, tail10 9.8e-07 | adj 14.0 s, 183 it/step | loss 4.3103039033e-02 | dL/dk_s 1.6175434036e-02 dL/dk_b -2.1888721574e+00 dL/dmu 2.6802824404e-01
+[fd_theta] total contacts=203562 (added in iters=0)
+[fd_theta] total contacts=207311 (added in iters=0)
+[base] substeps 3 tol 1e-07 | fwd 17.5 s, 249 it/step, tail10 9.7e-08 | adj 25.0 s, 337 it/step | loss 4.3115419687e-02 | dL/dk_s 1.3417637819e-02 dL/dk_b -1.9169307420e+00 dL/dmu 1.5212439456e-02
+[fd_theta] total contacts=203566 (added in iters=0)
+[fd_theta] total contacts=207312 (added in iters=0)
+[base] substeps 3 tol 1e-08 | fwd 24.9 s, 349 it/step, tail10 4.6e-08 | adj 38.3 s, 503 it/step | loss 4.3111458430e-02 | dL/dk_s 1.3503816081e-02 dL/dk_b -1.9862778266e+00 dL/dmu 1.3011995815e-02
+[fd_theta] total contacts=410177 (added in iters=0)
+[fd_theta] total contacts=412600 (added in iters=0)
+[base] substeps 6 tol 1e-05 | fwd 5.2 s, 23 it/step, tail10 9.1e-06 | adj 8.0 s, 47 it/step | loss 4.5544883677e-02 | dL/dk_s -7.5535638186e-01 dL/dk_b -1.2078007824e+01 dL/dmu -4.7800607878e+00
+[fd_theta] total contacts=410151 (added in iters=0)
+[fd_theta] total contacts=412251 (added in iters=0)
+[base] substeps 6 tol 1e-06 | fwd 10.8 s, 64 it/step, tail10 9.4e-07 | adj 13.7 s, 84 it/step | loss 4.5499124704e-02 | dL/dk_s 3.6088442093e-01 dL/dk_b -2.9744239803e+01 dL/dmu 9.1751741607e+00
+[fd_theta] total contacts=410159 (added in iters=0)
+[fd_theta] total contacts=412370 (added in iters=0)
+[base] substeps 6 tol 1e-07 | fwd 15.6 s, 99 it/step, tail10 9.4e-08 | adj 39.0 s, 150 it/step | loss 4.5506257862e-02 | dL/dk_s 6.7808590159e-01 dL/dk_b -2.1638201381e+01 dL/dmu -2.8165933216e+01
+[fd_theta] total contacts=410158 (added in iters=0)
+[fd_theta] total contacts=412393 (added in iters=0)
+[base] substeps 6 tol 1e-08 | fwd 36.6 s, 134 it/step, tail10 9.7e-09 | adj 47.0 s, 225 it/step | loss 4.5502953930e-02 | dL/dk_s 5.9984902295e-01 dL/dk_b -1.8970752693e+01 dL/dmu -2.1322107337e+01

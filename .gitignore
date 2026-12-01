@@ -3,6 +3,7 @@ build/
 build_diffpd/
 out/
 results/
+!diffpd/optimization_experiment/results/
 *.o
 *.exe
 *.pdb
@@ -60,8 +61,7 @@ diffpd/plans
 diffpd/configs/*
 !diffpd/configs/.gitkeep
 
-# diffpd optimization experiment outputs
-diffpd/optimization_experiment/
 
 diffpd/edoardo
 diffpd/presentation
+optimization_archive/

@@ -1,0 +1,15 @@
+[fd] arap: settled in 16 s, run starts at frame 60, 2098 particles, 1 s, mu 0.3
+[fd] target k (8, 0.02)  guess k (15, 0.002)
+[base] substeps 3 tol 1e-11 | fwd 8.6 s, 581 it/step, tail10 9.4e-12 | adj 13.2 s, 958 it/step | loss 1.6730418570e-03 | dL/dk_s 3.4553362117e-04 dL/dk_b 5.2658013621e-04 dL/dmu -4.7313496613e-03
+[fd] k_arap   eps 3e-02  fd +3.7195620607e-04  analytic +3.4553362117e-04  rel_err 7.10e-02  contacts +35467 -35383 base 35412
+[fd] k_arap   eps 1e-03  fd +3.7421093829e-04  analytic +3.4553362117e-04  rel_err 7.66e-02  contacts +35422 -35416 base 35412
+[fd] k_arap   eps 1e-04  fd +3.3944057234e-04  analytic +3.4553362117e-04  rel_err 1.76e-02  contacts +35413 -35413 base 35412
+[fd] k_arap   eps 1e-05  fd +2.4159968886e-04  analytic +3.4553362117e-04  rel_err 3.01e-01  contacts +35412 -35412 base 35412
+[fd] k_bend   eps 3e-02  fd -2.1776275899e-04  analytic +5.2658013621e-04  rel_err 1.41e+00  contacts +35411 -35418 base 35412
+[fd] k_bend   eps 1e-03  fd +5.2451108696e-04  analytic +5.2658013621e-04  rel_err 3.93e-03  contacts +35411 -35413 base 35412
+[fd] k_bend   eps 1e-04  fd +5.2710951597e-04  analytic +5.2658013621e-04  rel_err 1.00e-03  contacts +35412 -35412 base 35412
+[fd] k_bend   eps 1e-05  fd +5.2575229326e-04  analytic +5.2658013621e-04  rel_err 1.57e-03  contacts +35412 -35412 base 35412
+[fd] mu       eps 3e-02  fd -6.0311512048e-03  analytic -4.7313496613e-03  rel_err 2.16e-01  contacts +35418 -35424 base 35412
+[fd] mu       eps 1e-03  fd -5.6607370182e-03  analytic -4.7313496613e-03  rel_err 1.64e-01  contacts +35422 -35417 base 35412
+[fd] mu       eps 1e-04  fd -6.5975821852e-03  analytic -4.7313496613e-03  rel_err 2.83e-01  contacts +35414 -35411 base 35412
+[fd] mu       eps 1e-05  fd -4.7310964654e-03  analytic -4.7313496613e-03  rel_err 5.35e-05  contacts +35413 -35411 base 35412

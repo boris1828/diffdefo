@@ -110,7 +110,7 @@ if(MSVC)
     target_compile_options(diffpd PRIVATE /bigobj) # diffpd.cpp includes every check header: past MSVC's default section limit (C1128)
 endif()
 
-# --- Throwaway headless experiments (optimization_experiment/): stiffness_opt ---
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/optimization_experiment/CMakeLists.txt") # git-ignored: absent in a fresh clone
-    add_subdirectory(optimization_experiment EXCLUDE_FROM_ALL) # not in the default build: cd build/optimization_experiment, then cmake --build . --config Release --target stiffness_opt (the Visual Studio generator cannot build it from build/)
+# --- Throwaway headless experiments (optimization_experiment/): fd_theta, chunk_stiffness_opt ---
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/optimization_experiment/CMakeLists.txt")
+    add_subdirectory(optimization_experiment EXCLUDE_FROM_ALL) # not in the default build: cd build/optimization_experiment, then cmake --build . --config Release --target chunk_stiffness_opt (the Visual Studio generator cannot build it from build/)
 endif()

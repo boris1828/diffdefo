@@ -1,0 +1,52 @@
+[opt] row 5: 60 steps = 5 chunks of 12, target theta (8, 0.02, 0.3)
+[opt] windowed loss at the target theta (must be 0): 0.000e+00
+[opt] log C:/Users/Work/borsa_verona/DiffXPBD/diffpd/optimization_experiment/results/chunk_opt/row5.csv
+[opt] it   0  L 8.4105e-06  theta (8, 0.04, 0.3)  rel err (+0.00e+00, +1.00e+00, +0.00e+00)  |g_u| 2.22e-05  fwd 9s bwd 13s
+[opt] it   1  L 7.3045e-06  theta (8, 0.038049, 0.3)  rel err (-2.22e-16, +9.02e-01, +0.00e+00)  |g_u| 2.02e-05  fwd 12s bwd 13s
+[opt] it   2  L 6.4052e-06  theta (8, 0.036236, 0.3)  rel err (-2.22e-16, +8.12e-01, +0.00e+00)  |g_u| 1.75e-05  fwd 10s bwd 13s
+[opt] it   3  L 5.5968e-06  theta (8, 0.034557, 0.3)  rel err (-2.22e-16, +7.28e-01, +0.00e+00)  |g_u| 1.66e-05  fwd 15s bwd 22s
+[opt] it   4  L 4.8507e-06  theta (8, 0.032997, 0.3)  rel err (-2.22e-16, +6.50e-01, +0.00e+00)  |g_u| 1.57e-05  fwd 15s bwd 21s
+[opt] it   5  L 4.1709e-06  theta (8, 0.031546, 0.3)  rel err (-2.22e-16, +5.77e-01, +0.00e+00)  |g_u| 1.44e-05  fwd 18s bwd 22s
+[opt] it   6  L 3.5718e-06  theta (8, 0.030198, 0.3)  rel err (-2.22e-16, +5.10e-01, +0.00e+00)  |g_u| 1.36e-05  fwd 10s bwd 14s
+[opt] it   7  L 3.0119e-06  theta (8, 0.028946, 0.3)  rel err (-2.22e-16, +4.47e-01, +0.00e+00)  |g_u| 1.25e-05  fwd 9s bwd 12s
+[opt] it   8  L 2.5210e-06  theta (8, 0.027782, 0.3)  rel err (-2.22e-16, +3.89e-01, +0.00e+00)  |g_u| 1.11e-05  fwd 9s bwd 12s
+[opt] it   9  L 2.1114e-06  theta (8, 0.026705, 0.3)  rel err (-2.22e-16, +3.35e-01, +0.00e+00)  |g_u| 9.69e-06  fwd 9s bwd 12s
+[opt] it  10  L 1.7514e-06  theta (8, 0.025711, 0.3)  rel err (-2.22e-16, +2.86e-01, +0.00e+00)  |g_u| 9.34e-06  fwd 9s bwd 14s
+[opt] it  11  L 1.3831e-06  theta (8, 0.024791, 0.3)  rel err (-2.22e-16, +2.40e-01, +0.00e+00)  |g_u| 1.08e-05  fwd 16s bwd 24s
+[opt] it  12  L 1.0061e-06  theta (8, 0.023927, 0.3)  rel err (-2.22e-16, +1.96e-01, +0.00e+00)  |g_u| 1.20e-05  fwd 16s bwd 23s
+[opt] it  13  L 4.4188e-07  theta (8, 0.023108, 0.3)  rel err (-2.22e-16, +1.55e-01, +0.00e+00)  |g_u| 7.00e-06  fwd 16s bwd 25s
+[opt] it  14  L 2.3378e-07  theta (8, 0.022356, 0.3)  rel err (-2.22e-16, +1.18e-01, +0.00e+00)  |g_u| 4.51e-06  fwd 15s bwd 26s
+[opt] it  15  L 1.2192e-07  theta (8, 0.021676, 0.3)  rel err (-2.22e-16, +8.38e-02, +0.00e+00)  |g_u| 2.95e-06  fwd 15s bwd 25s
+[opt] it  16  L 5.2153e-08  theta (8, 0.021069, 0.3)  rel err (-2.22e-16, +5.34e-02, +0.00e+00)  |g_u| 1.94e-06  fwd 19s bwd 27s
+[opt] it  17  L 1.2860e-08  theta (8, 0.020529, 0.3)  rel err (-2.22e-16, +2.64e-02, +0.00e+00)  |g_u| 9.58e-07  fwd 19s bwd 31s
+[opt] it  18  L 1.1711e-10  theta (8, 0.020052, 0.3)  rel err (-2.22e-16, +2.60e-03, +0.00e+00)  |g_u| 9.02e-08  fwd 18s bwd 30s
+[opt] it  19  L 5.8625e-09  theta (8, 0.019635, 0.3)  rel err (-2.22e-16, -1.82e-02, +0.00e+00)  |g_u| 6.10e-07  fwd 16s bwd 26s
+[opt] it  20  L 2.2794e-08  theta (8, 0.019274, 0.3)  rel err (-2.22e-16, -3.63e-02, +0.00e+00)  |g_u| 1.20e-06  fwd 16s bwd 26s
+[opt] it  21  L 4.7144e-08  theta (8, 0.018965, 0.3)  rel err (-2.22e-16, -5.18e-02, +0.00e+00)  |g_u| 1.84e-06  fwd 15s bwd 26s
+[opt] it  22  L 8.1899e-08  theta (8, 0.018704, 0.3)  rel err (-2.22e-16, -6.48e-02, +0.00e+00)  |g_u| 3.50e-06  fwd 15s bwd 26s
+[opt] it  23  L 1.2414e-07  theta (8, 0.018494, 0.3)  rel err (-2.22e-16, -7.53e-02, +0.00e+00)  |g_u| 4.18e-06  fwd 17s bwd 29s
+[opt] it  24  L 1.7654e-07  theta (8, 0.018334, 0.3)  rel err (-2.22e-16, -8.33e-02, +0.00e+00)  |g_u| 7.70e-06  fwd 16s bwd 29s
+[opt] it  25  L 2.1474e-07  theta (8, 0.018238, 0.3)  rel err (-2.22e-16, -8.81e-02, +0.00e+00)  |g_u| 6.47e-06  fwd 13s bwd 25s
+[opt] it  26  L 2.2568e-07  theta (8, 0.018189, 0.3)  rel err (-2.22e-16, -9.06e-02, +0.00e+00)  |g_u| 3.51e-06  fwd 13s bwd 19s
+[opt] it  27  L 2.3034e-07  theta (8, 0.018165, 0.3)  rel err (-2.22e-16, -9.18e-02, +0.00e+00)  |g_u| 3.52e-06  fwd 15s bwd 27s
+[opt] it  28  L 2.3075e-07  theta (8, 0.018163, 0.3)  rel err (-2.22e-16, -9.19e-02, +0.00e+00)  |g_u| 3.52e-06  fwd 16s bwd 28s
+[opt] it  29  L 2.2739e-07  theta (8, 0.01818, 0.3)  rel err (-2.22e-16, -9.10e-02, +0.00e+00)  |g_u| 3.51e-06  fwd 16s bwd 28s
+[opt] it  30  L 2.2075e-07  theta (8, 0.018215, 0.3)  rel err (-2.22e-16, -8.93e-02, +0.00e+00)  |g_u| 3.40e-06  fwd 16s bwd 28s
+[opt] it  31  L 2.0516e-07  theta (8, 0.018264, 0.3)  rel err (-2.22e-16, -8.68e-02, +0.00e+00)  |g_u| 6.92e-06  fwd 17s bwd 29s
+[opt] it  32  L 1.7219e-07  theta (8, 0.018345, 0.3)  rel err (-2.22e-16, -8.28e-02, +0.00e+00)  |g_u| 7.58e-06  fwd 17s bwd 30s
+[opt] it  33  L 1.3410e-07  theta (8, 0.018457, 0.3)  rel err (-2.22e-16, -7.72e-02, +0.00e+00)  |g_u| 4.58e-06  fwd 17s bwd 29s
+[opt] it  34  L 1.0570e-07  theta (8, 0.018581, 0.3)  rel err (-2.22e-16, -7.09e-02, +0.00e+00)  |g_u| 3.76e-06  fwd 16s bwd 27s
+[opt] it  35  L 8.0204e-08  theta (8, 0.018713, 0.3)  rel err (-2.22e-16, -6.44e-02, +0.00e+00)  |g_u| 3.45e-06  fwd 17s bwd 26s
+[opt] it  36  L 5.9848e-08  theta (8, 0.018849, 0.3)  rel err (-2.22e-16, -5.75e-02, +0.00e+00)  |g_u| 2.27e-06  fwd 16s bwd 27s
+[opt] it  37  L 4.5337e-08  theta (8, 0.018984, 0.3)  rel err (-2.22e-16, -5.08e-02, +0.00e+00)  |g_u| 1.79e-06  fwd 16s bwd 27s
+[opt] it  38  L 3.4061e-08  theta (8, 0.019114, 0.3)  rel err (-2.22e-16, -4.43e-02, +0.00e+00)  |g_u| 1.50e-06  fwd 15s bwd 26s
+[opt] it  39  L 2.5060e-08  theta (8, 0.019239, 0.3)  rel err (-2.22e-16, -3.80e-02, +0.00e+00)  |g_u| 1.26e-06  fwd 15s bwd 25s
+[opt] it  40  L 1.7846e-08  theta (8, 0.019359, 0.3)  rel err (-2.22e-16, -3.21e-02, +0.00e+00)  |g_u| 1.06e-06  fwd 16s bwd 25s
+[opt] it  41  L 1.2201e-08  theta (8, 0.019472, 0.3)  rel err (-2.22e-16, -2.64e-02, +0.00e+00)  |g_u| 8.72e-07  fwd 15s bwd 24s
+[opt] it  42  L 7.7853e-09  theta (8, 0.019578, 0.3)  rel err (-2.22e-16, -2.11e-02, +0.00e+00)  |g_u| 6.99e-07  fwd 16s bwd 25s
+[opt] it  43  L 4.6451e-09  theta (8, 0.019676, 0.3)  rel err (-2.22e-16, -1.62e-02, +0.00e+00)  |g_u| 5.49e-07  fwd 18s bwd 31s
+[opt] it  44  L 2.4377e-09  theta (8, 0.019768, 0.3)  rel err (-2.22e-16, -1.16e-02, +0.00e+00)  |g_u| 4.00e-07  fwd 18s bwd 31s
+[opt] it  45  L 9.5149e-10  theta (8, 0.019852, 0.3)  rel err (-2.22e-16, -7.38e-03, +0.00e+00)  |g_u| 2.54e-07  fwd 22s bwd 40s
+[opt] it  46  L 2.1628e-10  theta (8, 0.019929, 0.3)  rel err (-2.22e-16, -3.53e-03, +0.00e+00)  |g_u| 1.22e-07  fwd 21s bwd 36s
+[opt] it  47  L 4.9265e-14  theta (8, 0.019999, 0.3)  rel err (-2.22e-16, -5.29e-05, +0.00e+00)  |g_u| 1.85e-09  fwd 19s bwd 32s
+[opt] RECOVERED at it 47

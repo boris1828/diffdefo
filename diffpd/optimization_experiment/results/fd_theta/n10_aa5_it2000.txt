@@ -1,0 +1,21 @@
+[fd] springs: settled in 23 s, run starts at frame 60, 2098 particles, 1 s, mu 0.3
+[fd] target k (4, 0.02)  guess k (10, 0.002)
+[base] substeps 3 tol 0e+00 | fwd 12.0 s, 2000 it/step, tail10 1.0e-12 | adj 13.6 s, 2000 it/step | loss 2.2321082537e-04 | dL/dk_s 5.4383444401e-05 dL/dk_b -2.1665587095e-05 dL/dmu 1.8850718126e-04
+[fd] k_spring eps 1e-01  fd +5.4570520354e-05  analytic +5.4383444401e-05  rel_err 3.43e-03  contacts +10716 -10519 base 10649
+[fd] k_spring eps 3e-02  fd +5.5143847948e-05  analytic +5.4383444401e-05  rel_err 1.38e-02  contacts +10679 -10614 base 10649
+[fd] k_spring eps 1e-02  fd +5.4347397583e-05  analytic +5.4383444401e-05  rel_err 6.63e-04  contacts +10660 -10632 base 10649
+[fd] k_spring eps 1e-03  fd +5.7379936521e-05  analytic +5.4383444401e-05  rel_err 5.22e-02  contacts +10649 -10647 base 10649
+[fd] k_spring eps 1e-04  fd +5.4383444488e-05  analytic +5.4383444401e-05  rel_err 1.60e-09  contacts +10649 -10649 base 10649
+[fd] k_spring eps 1e-05  fd +5.4383437790e-05  analytic +5.4383444401e-05  rel_err 1.22e-07  contacts +10649 -10649 base 10649
+[fd] k_bend   eps 1e-01  fd -2.1791235382e-05  analytic -2.1665587095e-05  rel_err 5.77e-03  contacts +10649 -10649 base 10649
+[fd] k_bend   eps 3e-02  fd -2.1665588816e-05  analytic -2.1665587095e-05  rel_err 7.94e-08  contacts +10649 -10649 base 10649
+[fd] k_bend   eps 1e-02  fd -1.9147902797e-05  analytic -2.1665587095e-05  rel_err 1.16e-01  contacts +10649 -10649 base 10649
+[fd] k_bend   eps 1e-03  fd -1.5292838847e-05  analytic -2.1665587095e-05  rel_err 2.94e-01  contacts +10649 -10649 base 10649
+[fd] k_bend   eps 1e-04  fd +3.0829645172e-04  analytic -2.1665587095e-05  rel_err 1.07e+00  contacts +10649 -10649 base 10649
+[fd] k_bend   eps 1e-05  fd -2.1654211627e-05  analytic -2.1665587095e-05  rel_err 5.25e-04  contacts +10649 -10649 base 10649
+[fd] mu       eps 1e-01  fd +1.7444654739e-04  analytic +1.8850718126e-04  rel_err 7.46e-02  contacts +10676 -10598 base 10649
+[fd] mu       eps 3e-02  fd +1.8153945990e-04  analytic +1.8850718126e-04  rel_err 3.70e-02  contacts +10654 -10630 base 10649
+[fd] mu       eps 1e-02  fd +1.8309327060e-04  analytic +1.8850718126e-04  rel_err 2.87e-02  contacts +10649 -10642 base 10649
+[fd] mu       eps 1e-03  fd +8.6146715136e-05  analytic +1.8850718126e-04  rel_err 5.43e-01  contacts +10649 -10649 base 10649
+[fd] mu       eps 1e-04  fd +1.8850717513e-04  analytic +1.8850718126e-04  rel_err 3.25e-08  contacts +10649 -10649 base 10649
+[fd] mu       eps 1e-05  fd +1.8850881695e-04  analytic +1.8850718126e-04  rel_err 8.68e-06  contacts +10649 -10649 base 10649

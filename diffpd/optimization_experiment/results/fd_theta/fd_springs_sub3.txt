@@ -1,0 +1,18 @@
+[fd] springs: settled in 26 s, run starts at frame 60, 2098 particles, 1 s, mu 0.3
+[fd] target k (4, 0.02)  guess k (10, 0.002)
+[base] substeps 3 tol 1e-08 | fwd 43.3 s, 349 it/step, tail10 4.6e-08 | adj 66.1 s, 503 it/step | loss 4.3111458430e-02 | dL/dk_s 1.3503816081e-02 dL/dk_b -1.9862778266e+00 dL/dmu 1.3011995815e-02
+[fd] k_spring eps 1e-02  fd +6.1744275536e-03  analytic +1.3503816081e-02  rel_err 5.43e-01  contacts +207284 -207276 base 207312
+[fd] k_spring eps 1e-03  fd +1.2347577631e-02  analytic +1.3503816081e-02  rel_err 8.56e-02  contacts +207301 -207710 base 207312
+[fd] k_spring eps 1e-04  fd +2.1672997645e-02  analytic +1.3503816081e-02  rel_err 3.77e-01  contacts +207391 -207217 base 207312
+[fd] k_spring eps 1e-05  fd -9.6870702365e-02  analytic +1.3503816081e-02  rel_err 1.14e+00  contacts +207298 -207316 base 207312
+[fd] k_spring eps 1e-06  fd +3.2715124193e-02  analytic +1.3503816081e-02  rel_err 5.87e-01  contacts +207310 -207315 base 207312
+[fd] k_bend   eps 1e-02  fd -3.4627688659e-01  analytic -1.9862778266e+00  rel_err 8.26e-01  contacts +207283 -207277 base 207312
+[fd] k_bend   eps 1e-03  fd -2.5264911104e-01  analytic -1.9862778266e+00  rel_err 8.73e-01  contacts +207314 -207309 base 207312
+[fd] k_bend   eps 1e-04  fd -1.2628733693e+00  analytic -1.9862778266e+00  rel_err 3.64e-01  contacts +207312 -207312 base 207312
+[fd] k_bend   eps 1e-05  fd -1.1071799396e+00  analytic -1.9862778266e+00  rel_err 4.43e-01  contacts +207314 -207315 base 207312
+[fd] k_bend   eps 1e-06  fd -1.6837479414e+00  analytic -1.9862778266e+00  rel_err 1.52e-01  contacts +207314 -207314 base 207312
+[fd] mu       eps 1e-02  fd -4.2151072829e-02  analytic +1.3011995815e-02  rel_err 1.31e+00  contacts +207210 -207569 base 207312
+[fd] mu       eps 1e-03  fd +1.4759840368e-01  analytic +1.3011995815e-02  rel_err 9.12e-01  contacts +207227 -207612 base 207312
+[fd] mu       eps 1e-04  fd +6.2710690497e-02  analytic +1.3011995815e-02  rel_err 7.93e-01  contacts +207346 -207340 base 207312
+[fd] mu       eps 1e-05  fd +2.5923323984e+00  analytic +1.3011995815e-02  rel_err 9.95e-01  contacts +207318 -207321 base 207312
+[fd] mu       eps 1e-06  fd -2.0000478267e-01  analytic +1.3011995815e-02  rel_err 1.07e+00  contacts +207314 -207312 base 207312

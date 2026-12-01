@@ -1,0 +1,494 @@
+[skinned] SMPLX-male_simple: 4274 vertices, 8544 triangles, 55 bones, 241 frames
+step 0/360  contacts=0 (added in iters=0) unresolved=0
+step 10/360  contacts=0 (added in iters=0) unresolved=0
+step 20/360  contacts=0 (added in iters=0) unresolved=0
+step 30/360  contacts=0 (added in iters=0) unresolved=0
+step 40/360  contacts=0 (added in iters=0) unresolved=0
+step 50/360  contacts=0 (added in iters=0) unresolved=0
+step 60/360  contacts=0 (added in iters=0) unresolved=0
+step 70/360  contacts=0 (added in iters=0) unresolved=0
+step 80/360  contacts=0 (added in iters=0) unresolved=0
+step 90/360  contacts=0 (added in iters=0) unresolved=0
+step 100/360  contacts=0 (added in iters=0) unresolved=0
+step 110/360  contacts=0 (added in iters=0) unresolved=0
+step 120/360  contacts=0 (added in iters=0) unresolved=0
+step 130/360  contacts=8 (added in iters=0) unresolved=0
+step 140/360  contacts=12 (added in iters=0) unresolved=0
+step 150/360  contacts=12 (added in iters=0) unresolved=0
+step 160/360  contacts=12 (added in iters=0) unresolved=0
+step 170/360  contacts=8 (added in iters=0) unresolved=0
+step 180/360  contacts=6 (added in iters=0) unresolved=0
+step 190/360  contacts=3 (added in iters=0) unresolved=0
+step 200/360  contacts=37 (added in iters=0) unresolved=0
+step 210/360  contacts=60 (added in iters=0) unresolved=0
+step 220/360  contacts=81 (added in iters=0) unresolved=0
+step 230/360  contacts=101 (added in iters=0) unresolved=0
+step 240/360  contacts=109 (added in iters=0) unresolved=0
+step 250/360  contacts=117 (added in iters=0) unresolved=0
+step 260/360  contacts=204 (added in iters=0) unresolved=0
+step 270/360  contacts=287 (added in iters=0) unresolved=0
+step 280/360  contacts=396 (added in iters=0) unresolved=0
+step 290/360  contacts=489 (added in iters=0) unresolved=0
+step 300/360  contacts=624 (added in iters=0) unresolved=0
+step 310/360  contacts=652 (added in iters=0) unresolved=0
+step 320/360  contacts=623 (added in iters=0) unresolved=0
+step 330/360  contacts=670 (added in iters=0) unresolved=0
+step 340/360  contacts=687 (added in iters=0) unresolved=0
+step 350/360  contacts=634 (added in iters=0) unresolved=0
+[settle] total contacts=60948 (added in iters=0) total unresolved=0 (0%)
+step 0/360  contacts=566 (added in iters=0) unresolved=0
+step 10/360  contacts=550 (added in iters=0) unresolved=0
+step 20/360  contacts=540 (added in iters=0) unresolved=0
+step 30/360  contacts=559 (added in iters=0) unresolved=0
+step 40/360  contacts=551 (added in iters=0) unresolved=0
+step 50/360  contacts=543 (added in iters=0) unresolved=0
+step 60/360  contacts=531 (added in iters=0) unresolved=0
+step 70/360  contacts=499 (added in iters=0) unresolved=0
+step 80/360  contacts=480 (added in iters=0) unresolved=0
+step 90/360  contacts=475 (added in iters=0) unresolved=0
+step 100/360  contacts=480 (added in iters=0) unresolved=0
+step 110/360  contacts=490 (added in iters=0) unresolved=0
+step 120/360  contacts=489 (added in iters=0) unresolved=0
+step 130/360  contacts=479 (added in iters=0) unresolved=0
+step 140/360  contacts=506 (added in iters=0) unresolved=0
+step 150/360  contacts=520 (added in iters=0) unresolved=0
+step 160/360  contacts=529 (added in iters=0) unresolved=0
+step 170/360  contacts=544 (added in iters=0) unresolved=0
+step 180/360  contacts=545 (added in iters=0) unresolved=0
+step 190/360  contacts=548 (added in iters=0) unresolved=0
+step 200/360  contacts=546 (added in iters=0) unresolved=0
+step 210/360  contacts=547 (added in iters=0) unresolved=0
+step 220/360  contacts=544 (added in iters=0) unresolved=0
+step 230/360  contacts=547 (added in iters=0) unresolved=0
+step 240/360  contacts=551 (added in iters=0) unresolved=0
+step 250/360  contacts=555 (added in iters=0) unresolved=0
+step 260/360  contacts=569 (added in iters=0) unresolved=0
+step 270/360  contacts=595 (added in iters=0) unresolved=0
+step 280/360  contacts=618 (added in iters=0) unresolved=0
+step 290/360  contacts=650 (added in iters=0) unresolved=0
+step 300/360  contacts=664 (added in iters=0) unresolved=0
+step 310/360  contacts=677 (added in iters=0) unresolved=0
+step 320/360  contacts=680 (added in iters=0) unresolved=0
+step 330/360  contacts=677 (added in iters=0) unresolved=0
+step 340/360  contacts=675 (added in iters=0) unresolved=0
+step 350/360  contacts=657 (added in iters=0) unresolved=0
+[settle] total contacts=202226 (added in iters=0) total unresolved=0 (0%)
+[settle] Settling seams: 720 steps, max speed 0.132281 m/s, projected 66 particles out of the colliders
+[skinned] SMPLX-male_simple: 4274 vertices, 8544 triangles, 55 bones, 241 frames
+step 0/540  contacts=667 (added in iters=0) unresolved=0
+step 10/540  contacts=833 (added in iters=0) unresolved=0
+step 20/540  contacts=1030 (added in iters=0) unresolved=0
+step 30/540  contacts=1100 (added in iters=0) unresolved=0
+step 40/540  contacts=1141 (added in iters=0) unresolved=0
+step 50/540  contacts=1081 (added in iters=0) unresolved=0
+step 60/540  contacts=1017 (added in iters=0) unresolved=0
+step 70/540  contacts=1039 (added in iters=0) unresolved=0
+step 80/540  contacts=1067 (added in iters=0) unresolved=0
+step 90/540  contacts=1121 (added in iters=0) unresolved=0
+step 100/540  contacts=1111 (added in iters=0) unresolved=0
+step 110/540  contacts=1111 (added in iters=0) unresolved=0
+step 120/540  contacts=1098 (added in iters=0) unresolved=0
+step 130/540  contacts=1073 (added in iters=0) unresolved=0
+step 140/540  contacts=1056 (added in iters=0) unresolved=0
+step 150/540  contacts=1071 (added in iters=0) unresolved=0
+step 160/540  contacts=1104 (added in iters=0) unresolved=0
+step 170/540  contacts=1111 (added in iters=0) unresolved=0
+step 180/540  contacts=1090 (added in iters=0) unresolved=0
+step 190/540  contacts=1085 (added in iters=0) unresolved=0
+step 200/540  contacts=1093 (added in iters=0) unresolved=0
+step 210/540  contacts=1101 (added in iters=0) unresolved=0
+step 220/540  contacts=1088 (added in iters=0) unresolved=0
+step 230/540  contacts=1095 (added in iters=0) unresolved=0
+step 240/540  contacts=1080 (added in iters=0) unresolved=0
+step 250/540  contacts=1075 (added in iters=0) unresolved=0
+step 260/540  contacts=1081 (added in iters=0) unresolved=0
+step 270/540  contacts=1093 (added in iters=0) unresolved=0
+step 280/540  contacts=1098 (added in iters=0) unresolved=0
+step 290/540  contacts=1092 (added in iters=0) unresolved=0
+step 300/540  contacts=1095 (added in iters=0) unresolved=0
+step 310/540  contacts=1084 (added in iters=0) unresolved=0
+step 320/540  contacts=1082 (added in iters=0) unresolved=0
+step 330/540  contacts=1087 (added in iters=0) unresolved=0
+step 340/540  contacts=1090 (added in iters=0) unresolved=0
+step 350/540  contacts=1090 (added in iters=0) unresolved=0
+step 360/540  contacts=1085 (added in iters=0) unresolved=0
+step 370/540  contacts=1086 (added in iters=0) unresolved=0
+step 380/540  contacts=1087 (added in iters=0) unresolved=0
+step 390/540  contacts=1084 (added in iters=0) unresolved=0
+step 400/540  contacts=1086 (added in iters=0) unresolved=0
+step 410/540  contacts=1085 (added in iters=0) unresolved=0
+step 420/540  contacts=1084 (added in iters=0) unresolved=0
+step 430/540  contacts=1077 (added in iters=0) unresolved=0
+step 440/540  contacts=1075 (added in iters=0) unresolved=0
+step 450/540  contacts=1077 (added in iters=0) unresolved=0
+step 460/540  contacts=1078 (added in iters=0) unresolved=0
+step 470/540  contacts=1077 (added in iters=0) unresolved=0
+step 480/540  contacts=1078 (added in iters=0) unresolved=0
+step 490/540  contacts=1076 (added in iters=0) unresolved=0
+step 500/540  contacts=1070 (added in iters=0) unresolved=0
+step 510/540  contacts=1069 (added in iters=0) unresolved=0
+step 520/540  contacts=1072 (added in iters=0) unresolved=0
+step 530/540  contacts=1073 (added in iters=0) unresolved=0
+[settle] total contacts=580429 (added in iters=0) total unresolved=0 (0%)
+[settle] Settling cloth: 540 steps, max speed 0.0669882 m/s, projected 329 particles out of the colliders
+[skinned] SMPLX-male_simple: 4274 vertices, 8544 triangles, 55 bones, 241 frames
+step 0/180  contacts=1068 (added in iters=0)
+step 10/180  contacts=1068 (added in iters=0)
+step 20/180  contacts=1062 (added in iters=0)
+step 30/180  contacts=1061 (added in iters=0)
+step 40/180  contacts=1070 (added in iters=0)
+step 50/180  contacts=1076 (added in iters=0)
+step 60/180  contacts=1079 (added in iters=0)
+step 70/180  contacts=1074 (added in iters=0)
+step 80/180  contacts=1069 (added in iters=0)
+step 90/180  contacts=1059 (added in iters=0)
+step 100/180  contacts=1056 (added in iters=0)
+step 110/180  contacts=1055 (added in iters=0)
+step 120/180  contacts=1046 (added in iters=0)
+step 130/180  contacts=1045 (added in iters=0)
+step 140/180  contacts=1051 (added in iters=0)
+step 150/180  contacts=1055 (added in iters=0)
+step 160/180  contacts=1055 (added in iters=0)
+step 170/180  contacts=1056 (added in iters=0)
+[settle] total contacts=190941 (added in iters=0)
+[settle] Settling pose: 180 steps to frame 60, max speed 0.317948 m/s
+[fd] springs: settled in 20 s, run starts at frame 60, 2098 particles, 1 s, mu 0.3
+[skinned] SMPLX-male_simple: 4274 vertices, 8544 triangles, 55 bones, 241 frames
+[fd] target k (4, 0.02)  guess k (10, 0.002)
+step 0/60  contacts=805 (added in iters=0)
+step 10/60  contacts=1090 (added in iters=0)
+step 20/60  contacts=1206 (added in iters=0)
+step 30/60  contacts=1433 (added in iters=0)
+step 40/60  contacts=1307 (added in iters=0)
+step 50/60  contacts=1157 (added in iters=0)
+[fd_theta] total contacts=72032 (added in iters=0)
+step 0/60  contacts=805 (added in iters=0)
+step 10/60  contacts=1213 (added in iters=0)
+step 20/60  contacts=1352 (added in iters=0)
+step 30/60  contacts=1174 (added in iters=0)
+step 40/60  contacts=1118 (added in iters=0)
+step 50/60  contacts=1133 (added in iters=0)
+[fd_theta] total contacts=70672 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+[base] substeps 3 tol 1e-11 | fwd 19.2 s, 522 it/step, tail10 9.6e-12 | adj 38.8 s, 1091 it/step | loss 1.0119755379e-02 | dL/dk_s 1.4547465071e-03 dL/dk_b -6.5942526641e-02 dL/dmu -2.1575147127e-02
+step 0/12  contacts=805 (added in iters=0)
+step 10/12  contacts=1090 (added in iters=0)
+[fd_theta] total contacts=11944 (added in iters=0)
+step 0/12  contacts=1109 (added in iters=0)
+step 10/12  contacts=1259 (added in iters=0)
+[fd_theta] total contacts=14173 (added in iters=0)
+step 0/12  contacts=1326 (added in iters=0)
+step 10/12  contacts=1416 (added in iters=0)
+[fd_theta] total contacts=16875 (added in iters=0)
+step 0/12  contacts=1383 (added in iters=0)
+step 10/12  contacts=1213 (added in iters=0)
+[fd_theta] total contacts=15441 (added in iters=0)
+step 0/12  contacts=1183 (added in iters=0)
+step 10/12  contacts=1109 (added in iters=0)
+[fd_theta] total contacts=13599 (added in iters=0)
+[chunk] 5 chunks of 12 steps; max chunk loss at the target theta (must be ~0): 0.000e+00
+step 0/12  contacts=805 (added in iters=0)
+step 10/12  contacts=1213 (added in iters=0)
+[fd_theta] total contacts=13094 (added in iters=0)
+backward (contact) step 10/12
+step 0/12  contacts=1109 (added in iters=0)
+step 10/12  contacts=1408 (added in iters=0)
+[fd_theta] total contacts=15028 (added in iters=0)
+backward (contact) step 10/12
+step 0/12  contacts=1326 (added in iters=0)
+step 10/12  contacts=1306 (added in iters=0)
+[fd_theta] total contacts=16176 (added in iters=0)
+backward (contact) step 10/12
+step 0/12  contacts=1383 (added in iters=0)
+step 10/12  contacts=1160 (added in iters=0)
+[fd_theta] total contacts=15188 (added in iters=0)
+backward (contact) step 10/12
+step 0/12  contacts=1183 (added in iters=0)
+step 10/12  contacts=1157 (added in iters=0)
+[fd_theta] total contacts=13799 (added in iters=0)
+backward (contact) step 10/12
+[chunk] L 1.4428507316e-03  dL/dk_s 3.6531793778e-04 dL/dk_b -8.9678662433e-04 dL/dmu -2.0175352021e-03
+step 0/12  contacts=805 (added in iters=0)
+step 10/12  contacts=1213 (added in iters=0)
+[fd_theta] total contacts=13094 (added in iters=0)
+step 0/12  contacts=805 (added in iters=0)
+step 10/12  contacts=1213 (added in iters=0)
+[fd_theta] total contacts=13093 (added in iters=0)
+step 0/12  contacts=1109 (added in iters=0)
+step 10/12  contacts=1407 (added in iters=0)
+[fd_theta] total contacts=15028 (added in iters=0)
+step 0/12  contacts=1109 (added in iters=0)
+step 10/12  contacts=1408 (added in iters=0)
+[fd_theta] total contacts=15030 (added in iters=0)
+step 0/12  contacts=1326 (added in iters=0)
+step 10/12  contacts=1306 (added in iters=0)
+[fd_theta] total contacts=16177 (added in iters=0)
+step 0/12  contacts=1326 (added in iters=0)
+step 10/12  contacts=1307 (added in iters=0)
+[fd_theta] total contacts=16178 (added in iters=0)
+step 0/12  contacts=1383 (added in iters=0)
+step 10/12  contacts=1160 (added in iters=0)
+[fd_theta] total contacts=15188 (added in iters=0)
+step 0/12  contacts=1383 (added in iters=0)
+step 10/12  contacts=1160 (added in iters=0)
+[fd_theta] total contacts=15191 (added in iters=0)
+step 0/12  contacts=1183 (added in iters=0)
+step 10/12  contacts=1157 (added in iters=0)
+[fd_theta] total contacts=13798 (added in iters=0)
+step 0/12  contacts=1183 (added in iters=0)
+step 10/12  contacts=1157 (added in iters=0)
+[fd_theta] total contacts=13800 (added in iters=0)
+[chunk] k_spring eps 1e-03  fd +3.7275307658e-04  analytic +3.6531793778e-04  rel_err 1.99e-02 | per chunk 8.2e-02 1.2e-02 2.8e-03 1.4e-02 1.4e-03
+step 0/12  contacts=805 (added in iters=0)
+step 10/12  contacts=1213 (added in iters=0)
+[fd_theta] total contacts=13094 (added in iters=0)
+step 0/12  contacts=805 (added in iters=0)
+step 10/12  contacts=1213 (added in iters=0)
+[fd_theta] total contacts=13094 (added in iters=0)
+step 0/12  contacts=1109 (added in iters=0)
+step 10/12  contacts=1408 (added in iters=0)
+[fd_theta] total contacts=15028 (added in iters=0)
+step 0/12  contacts=1109 (added in iters=0)
+step 10/12  contacts=1408 (added in iters=0)
+[fd_theta] total contacts=15028 (added in iters=0)
+step 0/12  contacts=1326 (added in iters=0)
+step 10/12  contacts=1306 (added in iters=0)
+[fd_theta] total contacts=16176 (added in iters=0)
+step 0/12  contacts=1326 (added in iters=0)
+step 10/12  contacts=1307 (added in iters=0)
+[fd_theta] total contacts=16177 (added in iters=0)
+step 0/12  contacts=1383 (added in iters=0)
+step 10/12  contacts=1160 (added in iters=0)
+[fd_theta] total contacts=15188 (added in iters=0)
+step 0/12  contacts=1383 (added in iters=0)
+step 10/12  contacts=1160 (added in iters=0)
+[fd_theta] total contacts=15189 (added in iters=0)
+step 0/12  contacts=1183 (added in iters=0)
+step 10/12  contacts=1157 (added in iters=0)
+[fd_theta] total contacts=13799 (added in iters=0)
+step 0/12  contacts=1183 (added in iters=0)
+step 10/12  contacts=1157 (added in iters=0)
+[fd_theta] total contacts=13799 (added in iters=0)
+[chunk] k_spring eps 1e-04  fd +3.6837885739e-04  analytic +3.6531793778e-04  rel_err 8.31e-03 | per chunk 2.4e-05 4.6e-07 5.0e-02 3.9e-08 9.2e-04
+step 0/12  contacts=805 (added in iters=0)
+step 10/12  contacts=1213 (added in iters=0)
+[fd_theta] total contacts=13094 (added in iters=0)
+step 0/12  contacts=805 (added in iters=0)
+step 10/12  contacts=1213 (added in iters=0)
+[fd_theta] total contacts=13094 (added in iters=0)
+step 0/12  contacts=1109 (added in iters=0)
+step 10/12  contacts=1408 (added in iters=0)
+[fd_theta] total contacts=15028 (added in iters=0)
+step 0/12  contacts=1109 (added in iters=0)
+step 10/12  contacts=1408 (added in iters=0)
+[fd_theta] total contacts=15028 (added in iters=0)
+step 0/12  contacts=1326 (added in iters=0)
+step 10/12  contacts=1306 (added in iters=0)
+[fd_theta] total contacts=16176 (added in iters=0)
+step 0/12  contacts=1326 (added in iters=0)
+step 10/12  contacts=1306 (added in iters=0)
+[fd_theta] total contacts=16176 (added in iters=0)
+step 0/12  contacts=1383 (added in iters=0)
+step 10/12  contacts=1160 (added in iters=0)
+[fd_theta] total contacts=15188 (added in iters=0)
+step 0/12  contacts=1383 (added in iters=0)
+step 10/12  contacts=1160 (added in iters=0)
+[fd_theta] total contacts=15188 (added in iters=0)
+step 0/12  contacts=1183 (added in iters=0)
+step 10/12  contacts=1157 (added in iters=0)
+[fd_theta] total contacts=13799 (added in iters=0)
+step 0/12  contacts=1183 (added in iters=0)
+step 10/12  contacts=1157 (added in iters=0)
+[fd_theta] total contacts=13799 (added in iters=0)
+[chunk] k_spring eps 1e-05  fd +3.6531782351e-04  analytic +3.6531793778e-04  rel_err 3.13e-07 | per chunk 3.2e-07 4.8e-07 8.3e-08 3.2e-06 2.1e-06
+step 0/12  contacts=805 (added in iters=0)
+step 10/12  contacts=1213 (added in iters=0)
+[fd_theta] total contacts=13094 (added in iters=0)
+step 0/12  contacts=805 (added in iters=0)
+step 10/12  contacts=1213 (added in iters=0)
+[fd_theta] total contacts=13094 (added in iters=0)
+step 0/12  contacts=1109 (added in iters=0)
+step 10/12  contacts=1408 (added in iters=0)
+[fd_theta] total contacts=15028 (added in iters=0)
+step 0/12  contacts=1109 (added in iters=0)
+step 10/12  contacts=1408 (added in iters=0)
+[fd_theta] total contacts=15028 (added in iters=0)
+step 0/12  contacts=1326 (added in iters=0)
+step 10/12  contacts=1306 (added in iters=0)
+[fd_theta] total contacts=16176 (added in iters=0)
+step 0/12  contacts=1326 (added in iters=0)
+step 10/12  contacts=1306 (added in iters=0)
+[fd_theta] total contacts=16176 (added in iters=0)
+step 0/12  contacts=1383 (added in iters=0)
+step 10/12  contacts=1160 (added in iters=0)
+[fd_theta] total contacts=15188 (added in iters=0)
+step 0/12  contacts=1383 (added in iters=0)
+step 10/12  contacts=1160 (added in iters=0)
+[fd_theta] total contacts=15188 (added in iters=0)
+step 0/12  contacts=1183 (added in iters=0)
+step 10/12  contacts=1157 (added in iters=0)
+[fd_theta] total contacts=13799 (added in iters=0)
+step 0/12  contacts=1183 (added in iters=0)
+step 10/12  contacts=1157 (added in iters=0)
+[fd_theta] total contacts=13799 (added in iters=0)
+[chunk] k_bend   eps 1e-03  fd -8.9677692130e-04  analytic -8.9678662433e-04  rel_err 1.08e-05 | per chunk 7.6e-05 4.2e-05 3.4e-05 4.4e-05 2.6e-05
+step 0/12  contacts=805 (added in iters=0)
+step 10/12  contacts=1213 (added in iters=0)
+[fd_theta] total contacts=13094 (added in iters=0)
+step 0/12  contacts=805 (added in iters=0)
+step 10/12  contacts=1213 (added in iters=0)
+[fd_theta] total contacts=13094 (added in iters=0)
+step 0/12  contacts=1109 (added in iters=0)
+step 10/12  contacts=1408 (added in iters=0)
+[fd_theta] total contacts=15028 (added in iters=0)
+step 0/12  contacts=1109 (added in iters=0)
+step 10/12  contacts=1408 (added in iters=0)
+[fd_theta] total contacts=15028 (added in iters=0)
+step 0/12  contacts=1326 (added in iters=0)
+step 10/12  contacts=1306 (added in iters=0)
+[fd_theta] total contacts=16176 (added in iters=0)
+step 0/12  contacts=1326 (added in iters=0)
+step 10/12  contacts=1306 (added in iters=0)
+[fd_theta] total contacts=16176 (added in iters=0)
+step 0/12  contacts=1383 (added in iters=0)
+step 10/12  contacts=1160 (added in iters=0)
+[fd_theta] total contacts=15188 (added in iters=0)
+step 0/12  contacts=1383 (added in iters=0)
+step 10/12  contacts=1160 (added in iters=0)
+[fd_theta] total contacts=15188 (added in iters=0)
+step 0/12  contacts=1183 (added in iters=0)
+step 10/12  contacts=1157 (added in iters=0)
+[fd_theta] total contacts=13799 (added in iters=0)
+step 0/12  contacts=1183 (added in iters=0)
+step 10/12  contacts=1157 (added in iters=0)
+[fd_theta] total contacts=13799 (added in iters=0)
+[chunk] k_bend   eps 1e-04  fd -8.9685111788e-04  analytic -8.9678662433e-04  rel_err 7.19e-05 | per chunk 1.1e-03 4.6e-04 3.6e-04 2.3e-04 3.4e-05
+step 0/12  contacts=805 (added in iters=0)
+step 10/12  contacts=1213 (added in iters=0)
+[fd_theta] total contacts=13094 (added in iters=0)
+step 0/12  contacts=805 (added in iters=0)
+step 10/12  contacts=1213 (added in iters=0)
+[fd_theta] total contacts=13094 (added in iters=0)
+step 0/12  contacts=1109 (added in iters=0)
+step 10/12  contacts=1408 (added in iters=0)
+[fd_theta] total contacts=15028 (added in iters=0)
+step 0/12  contacts=1109 (added in iters=0)
+step 10/12  contacts=1408 (added in iters=0)
+[fd_theta] total contacts=15028 (added in iters=0)
+step 0/12  contacts=1326 (added in iters=0)
+step 10/12  contacts=1306 (added in iters=0)
+[fd_theta] total contacts=16176 (added in iters=0)
+step 0/12  contacts=1326 (added in iters=0)
+step 10/12  contacts=1306 (added in iters=0)
+[fd_theta] total contacts=16176 (added in iters=0)
+step 0/12  contacts=1383 (added in iters=0)
+step 10/12  contacts=1160 (added in iters=0)
+[fd_theta] total contacts=15188 (added in iters=0)
+step 0/12  contacts=1383 (added in iters=0)
+step 10/12  contacts=1160 (added in iters=0)
+[fd_theta] total contacts=15188 (added in iters=0)
+step 0/12  contacts=1183 (added in iters=0)
+step 10/12  contacts=1157 (added in iters=0)
+[fd_theta] total contacts=13799 (added in iters=0)
+step 0/12  contacts=1183 (added in iters=0)
+step 10/12  contacts=1157 (added in iters=0)
+[fd_theta] total contacts=13799 (added in iters=0)
+[chunk] k_bend   eps 1e-05  fd +1.6838353879e-03  analytic -8.9678662433e-04  rel_err 1.53e+00 | per chunk 1.0e+00 1.8e-02 2.0e-03 4.5e-03 1.1e-04
+step 0/12  contacts=805 (added in iters=0)
+step 10/12  contacts=1213 (added in iters=0)
+[fd_theta] total contacts=13094 (added in iters=0)
+step 0/12  contacts=805 (added in iters=0)
+step 10/12  contacts=1213 (added in iters=0)
+[fd_theta] total contacts=13094 (added in iters=0)
+step 0/12  contacts=1109 (added in iters=0)
+step 10/12  contacts=1408 (added in iters=0)
+[fd_theta] total contacts=15028 (added in iters=0)
+step 0/12  contacts=1109 (added in iters=0)
+step 10/12  contacts=1408 (added in iters=0)
+[fd_theta] total contacts=15028 (added in iters=0)
+step 0/12  contacts=1326 (added in iters=0)
+step 10/12  contacts=1307 (added in iters=0)
+[fd_theta] total contacts=16177 (added in iters=0)
+step 0/12  contacts=1326 (added in iters=0)
+step 10/12  contacts=1306 (added in iters=0)
+[fd_theta] total contacts=16175 (added in iters=0)
+step 0/12  contacts=1383 (added in iters=0)
+step 10/12  contacts=1160 (added in iters=0)
+[fd_theta] total contacts=15188 (added in iters=0)
+step 0/12  contacts=1383 (added in iters=0)
+step 10/12  contacts=1160 (added in iters=0)
+[fd_theta] total contacts=15189 (added in iters=0)
+step 0/12  contacts=1183 (added in iters=0)
+step 10/12  contacts=1157 (added in iters=0)
+[fd_theta] total contacts=13799 (added in iters=0)
+step 0/12  contacts=1183 (added in iters=0)
+step 10/12  contacts=1157 (added in iters=0)
+[fd_theta] total contacts=13799 (added in iters=0)
+[chunk] mu       eps 1e-03  fd -2.3059166243e-03  analytic -2.0175352021e-03  rel_err 1.25e-01 | per chunk 1.5e+00 2.2e-02 7.2e-03 2.0e-02 8.4e-02
+step 0/12  contacts=805 (added in iters=0)
+step 10/12  contacts=1213 (added in iters=0)
+[fd_theta] total contacts=13094 (added in iters=0)
+step 0/12  contacts=805 (added in iters=0)
+step 10/12  contacts=1213 (added in iters=0)
+[fd_theta] total contacts=13094 (added in iters=0)
+step 0/12  contacts=1109 (added in iters=0)
+step 10/12  contacts=1408 (added in iters=0)
+[fd_theta] total contacts=15028 (added in iters=0)
+step 0/12  contacts=1109 (added in iters=0)
+step 10/12  contacts=1408 (added in iters=0)
+[fd_theta] total contacts=15028 (added in iters=0)
+step 0/12  contacts=1326 (added in iters=0)
+step 10/12  contacts=1306 (added in iters=0)
+[fd_theta] total contacts=16176 (added in iters=0)
+step 0/12  contacts=1326 (added in iters=0)
+step 10/12  contacts=1306 (added in iters=0)
+[fd_theta] total contacts=16176 (added in iters=0)
+step 0/12  contacts=1383 (added in iters=0)
+step 10/12  contacts=1160 (added in iters=0)
+[fd_theta] total contacts=15188 (added in iters=0)
+step 0/12  contacts=1383 (added in iters=0)
+step 10/12  contacts=1160 (added in iters=0)
+[fd_theta] total contacts=15188 (added in iters=0)
+step 0/12  contacts=1183 (added in iters=0)
+step 10/12  contacts=1157 (added in iters=0)
+[fd_theta] total contacts=13799 (added in iters=0)
+step 0/12  contacts=1183 (added in iters=0)
+step 10/12  contacts=1157 (added in iters=0)
+[fd_theta] total contacts=13799 (added in iters=0)
+[chunk] mu       eps 1e-04  fd -2.1089947581e-03  analytic -2.0175352021e-03  rel_err 4.34e-02 | per chunk 6.6e-03 2.3e-06 9.3e-02 3.8e-06 3.4e-05
+step 0/12  contacts=805 (added in iters=0)
+step 10/12  contacts=1213 (added in iters=0)
+[fd_theta] total contacts=13094 (added in iters=0)
+step 0/12  contacts=805 (added in iters=0)
+step 10/12  contacts=1213 (added in iters=0)
+[fd_theta] total contacts=13094 (added in iters=0)
+step 0/12  contacts=1109 (added in iters=0)
+step 10/12  contacts=1408 (added in iters=0)
+[fd_theta] total contacts=15028 (added in iters=0)
+step 0/12  contacts=1109 (added in iters=0)
+step 10/12  contacts=1408 (added in iters=0)
+[fd_theta] total contacts=15028 (added in iters=0)
+step 0/12  contacts=1326 (added in iters=0)
+step 10/12  contacts=1306 (added in iters=0)
+[fd_theta] total contacts=16176 (added in iters=0)
+step 0/12  contacts=1326 (added in iters=0)
+step 10/12  contacts=1306 (added in iters=0)
+[fd_theta] total contacts=16176 (added in iters=0)
+step 0/12  contacts=1383 (added in iters=0)
+step 10/12  contacts=1160 (added in iters=0)
+[fd_theta] total contacts=15188 (added in iters=0)
+step 0/12  contacts=1383 (added in iters=0)
+step 10/12  contacts=1160 (added in iters=0)
+[fd_theta] total contacts=15188 (added in iters=0)
+step 0/12  contacts=1183 (added in iters=0)
+step 10/12  contacts=1157 (added in iters=0)
+[fd_theta] total contacts=13799 (added in iters=0)
+step 0/12  contacts=1183 (added in iters=0)
+step 10/12  contacts=1157 (added in iters=0)
+[fd_theta] total contacts=13799 (added in iters=0)
+[chunk] mu       eps 1e-05  fd -2.0175421919e-03  analytic -2.0175352021e-03  rel_err 3.46e-06 | per chunk 1.0e-05 1.1e-06 7.3e-06 3.1e-06 5.0e-05

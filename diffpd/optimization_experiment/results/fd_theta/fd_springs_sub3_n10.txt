@@ -1,0 +1,15 @@
+[fd] springs: settled in 25 s, run starts at frame 60, 2098 particles, 1 s, mu 0.3
+[fd] target k (4, 0.02)  guess k (10, 0.002)
+[base] substeps 3 tol 0e+00 | fwd 3.6 s, 500 it/step, tail10 2.4e-07 | adj 3.7 s, 500 it/step | loss 2.2321072526e-04 | dL/dk_s 5.4383475401e-05 dL/dk_b -2.1665546410e-05 dL/dmu 1.8851036657e-04
+[fd] k_spring eps 1e-03  fd +5.7373101890e-05  analytic +5.4383475401e-05  rel_err 5.21e-02  contacts +10649 -10647 base 10649
+[fd] k_spring eps 1e-04  fd +5.4870407705e-05  analytic +5.4383475401e-05  rel_err 8.87e-03  contacts +10649 -10649 base 10649
+[fd] k_spring eps 1e-05  fd +5.0277507243e-05  analytic +5.4383475401e-05  rel_err 7.55e-02  contacts +10649 -10649 base 10649
+[fd] k_spring eps 1e-06  fd +2.7722167721e-05  analytic +5.4383475401e-05  rel_err 4.90e-01  contacts +10649 -10649 base 10649
+[fd] k_bend   eps 1e-03  fd -1.8629746435e-04  analytic -2.1665546410e-05  rel_err 8.84e-01  contacts +10649 -10649 base 10649
+[fd] k_bend   eps 1e-04  fd -2.5235172059e-04  analytic -2.1665546410e-05  rel_err 9.14e-01  contacts +10649 -10649 base 10649
+[fd] k_bend   eps 1e-05  fd -2.4760305100e-02  analytic -2.1665546410e-05  rel_err 9.99e-01  contacts +10649 -10649 base 10649
+[fd] k_bend   eps 1e-06  fd +3.2764904388e-01  analytic -2.1665546410e-05  rel_err 1.00e+00  contacts +10649 -10649 base 10649
+[fd] mu       eps 1e-03  fd +8.6103910000e-05  analytic +1.8851036657e-04  rel_err 5.43e-01  contacts +10649 -10649 base 10649
+[fd] mu       eps 1e-04  fd +1.9110260248e-04  analytic +1.8851036657e-04  rel_err 1.36e-02  contacts +10649 -10649 base 10649
+[fd] mu       eps 1e-05  fd +1.5242324283e-04  analytic +1.8851036657e-04  rel_err 1.91e-01  contacts +10649 -10649 base 10649
+[fd] mu       eps 1e-06  fd -4.3133383977e-04  analytic +1.8851036657e-04  rel_err 1.44e+00  contacts +10649 -10649 base 10649

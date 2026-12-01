@@ -1,0 +1,267 @@
+[skinned] SMPLX-male_simple: 4274 vertices, 8544 triangles, 55 bones, 241 frames
+step 0/360  contacts=0 (added in iters=0) unresolved=0
+step 10/360  contacts=0 (added in iters=0) unresolved=0
+step 20/360  contacts=0 (added in iters=0) unresolved=0
+step 30/360  contacts=0 (added in iters=0) unresolved=0
+step 40/360  contacts=0 (added in iters=0) unresolved=0
+step 50/360  contacts=0 (added in iters=0) unresolved=0
+step 60/360  contacts=0 (added in iters=0) unresolved=0
+step 70/360  contacts=0 (added in iters=0) unresolved=0
+step 80/360  contacts=0 (added in iters=0) unresolved=0
+step 90/360  contacts=0 (added in iters=0) unresolved=0
+step 100/360  contacts=0 (added in iters=0) unresolved=0
+step 110/360  contacts=0 (added in iters=0) unresolved=0
+step 120/360  contacts=0 (added in iters=0) unresolved=0
+step 130/360  contacts=8 (added in iters=0) unresolved=0
+step 140/360  contacts=12 (added in iters=0) unresolved=0
+step 150/360  contacts=12 (added in iters=0) unresolved=0
+step 160/360  contacts=12 (added in iters=0) unresolved=0
+step 170/360  contacts=8 (added in iters=0) unresolved=0
+step 180/360  contacts=6 (added in iters=0) unresolved=0
+step 190/360  contacts=3 (added in iters=0) unresolved=0
+step 200/360  contacts=37 (added in iters=0) unresolved=0
+step 210/360  contacts=60 (added in iters=0) unresolved=0
+step 220/360  contacts=81 (added in iters=0) unresolved=0
+step 230/360  contacts=101 (added in iters=0) unresolved=0
+step 240/360  contacts=109 (added in iters=0) unresolved=0
+step 250/360  contacts=117 (added in iters=0) unresolved=0
+step 260/360  contacts=204 (added in iters=0) unresolved=0
+step 270/360  contacts=287 (added in iters=0) unresolved=0
+step 280/360  contacts=396 (added in iters=0) unresolved=0
+step 290/360  contacts=489 (added in iters=0) unresolved=0
+step 300/360  contacts=624 (added in iters=0) unresolved=0
+step 310/360  contacts=652 (added in iters=0) unresolved=0
+step 320/360  contacts=623 (added in iters=0) unresolved=0
+step 330/360  contacts=670 (added in iters=0) unresolved=0
+step 340/360  contacts=687 (added in iters=0) unresolved=0
+step 350/360  contacts=634 (added in iters=0) unresolved=0
+[settle] total contacts=60948 (added in iters=0) total unresolved=0 (0%)
+step 0/360  contacts=566 (added in iters=0) unresolved=0
+step 10/360  contacts=550 (added in iters=0) unresolved=0
+step 20/360  contacts=540 (added in iters=0) unresolved=0
+step 30/360  contacts=559 (added in iters=0) unresolved=0
+step 40/360  contacts=551 (added in iters=0) unresolved=0
+step 50/360  contacts=543 (added in iters=0) unresolved=0
+step 60/360  contacts=531 (added in iters=0) unresolved=0
+step 70/360  contacts=499 (added in iters=0) unresolved=0
+step 80/360  contacts=480 (added in iters=0) unresolved=0
+step 90/360  contacts=475 (added in iters=0) unresolved=0
+step 100/360  contacts=480 (added in iters=0) unresolved=0
+step 110/360  contacts=490 (added in iters=0) unresolved=0
+step 120/360  contacts=489 (added in iters=0) unresolved=0
+step 130/360  contacts=479 (added in iters=0) unresolved=0
+step 140/360  contacts=506 (added in iters=0) unresolved=0
+step 150/360  contacts=520 (added in iters=0) unresolved=0
+step 160/360  contacts=529 (added in iters=0) unresolved=0
+step 170/360  contacts=544 (added in iters=0) unresolved=0
+step 180/360  contacts=545 (added in iters=0) unresolved=0
+step 190/360  contacts=548 (added in iters=0) unresolved=0
+step 200/360  contacts=546 (added in iters=0) unresolved=0
+step 210/360  contacts=547 (added in iters=0) unresolved=0
+step 220/360  contacts=544 (added in iters=0) unresolved=0
+step 230/360  contacts=547 (added in iters=0) unresolved=0
+step 240/360  contacts=551 (added in iters=0) unresolved=0
+step 250/360  contacts=555 (added in iters=0) unresolved=0
+step 260/360  contacts=569 (added in iters=0) unresolved=0
+step 270/360  contacts=595 (added in iters=0) unresolved=0
+step 280/360  contacts=618 (added in iters=0) unresolved=0
+step 290/360  contacts=650 (added in iters=0) unresolved=0
+step 300/360  contacts=664 (added in iters=0) unresolved=0
+step 310/360  contacts=677 (added in iters=0) unresolved=0
+step 320/360  contacts=680 (added in iters=0) unresolved=0
+step 330/360  contacts=677 (added in iters=0) unresolved=0
+step 340/360  contacts=675 (added in iters=0) unresolved=0
+step 350/360  contacts=657 (added in iters=0) unresolved=0
+[settle] total contacts=202226 (added in iters=0) total unresolved=0 (0%)
+[settle] Settling seams: 720 steps, max speed 0.132281 m/s, projected 66 particles out of the colliders
+[skinned] SMPLX-male_simple: 4274 vertices, 8544 triangles, 55 bones, 241 frames
+step 0/540  contacts=667 (added in iters=0) unresolved=0
+step 10/540  contacts=833 (added in iters=0) unresolved=0
+step 20/540  contacts=1030 (added in iters=0) unresolved=0
+step 30/540  contacts=1100 (added in iters=0) unresolved=0
+step 40/540  contacts=1141 (added in iters=0) unresolved=0
+step 50/540  contacts=1081 (added in iters=0) unresolved=0
+step 60/540  contacts=1017 (added in iters=0) unresolved=0
+step 70/540  contacts=1039 (added in iters=0) unresolved=0
+step 80/540  contacts=1067 (added in iters=0) unresolved=0
+step 90/540  contacts=1121 (added in iters=0) unresolved=0
+step 100/540  contacts=1111 (added in iters=0) unresolved=0
+step 110/540  contacts=1111 (added in iters=0) unresolved=0
+step 120/540  contacts=1098 (added in iters=0) unresolved=0
+step 130/540  contacts=1073 (added in iters=0) unresolved=0
+step 140/540  contacts=1056 (added in iters=0) unresolved=0
+step 150/540  contacts=1071 (added in iters=0) unresolved=0
+step 160/540  contacts=1104 (added in iters=0) unresolved=0
+step 170/540  contacts=1111 (added in iters=0) unresolved=0
+step 180/540  contacts=1090 (added in iters=0) unresolved=0
+step 190/540  contacts=1085 (added in iters=0) unresolved=0
+step 200/540  contacts=1093 (added in iters=0) unresolved=0
+step 210/540  contacts=1101 (added in iters=0) unresolved=0
+step 220/540  contacts=1088 (added in iters=0) unresolved=0
+step 230/540  contacts=1095 (added in iters=0) unresolved=0
+step 240/540  contacts=1080 (added in iters=0) unresolved=0
+step 250/540  contacts=1075 (added in iters=0) unresolved=0
+step 260/540  contacts=1081 (added in iters=0) unresolved=0
+step 270/540  contacts=1093 (added in iters=0) unresolved=0
+step 280/540  contacts=1098 (added in iters=0) unresolved=0
+step 290/540  contacts=1092 (added in iters=0) unresolved=0
+step 300/540  contacts=1095 (added in iters=0) unresolved=0
+step 310/540  contacts=1084 (added in iters=0) unresolved=0
+step 320/540  contacts=1082 (added in iters=0) unresolved=0
+step 330/540  contacts=1087 (added in iters=0) unresolved=0
+step 340/540  contacts=1090 (added in iters=0) unresolved=0
+step 350/540  contacts=1090 (added in iters=0) unresolved=0
+step 360/540  contacts=1085 (added in iters=0) unresolved=0
+step 370/540  contacts=1086 (added in iters=0) unresolved=0
+step 380/540  contacts=1087 (added in iters=0) unresolved=0
+step 390/540  contacts=1084 (added in iters=0) unresolved=0
+step 400/540  contacts=1086 (added in iters=0) unresolved=0
+step 410/540  contacts=1085 (added in iters=0) unresolved=0
+step 420/540  contacts=1084 (added in iters=0) unresolved=0
+step 430/540  contacts=1077 (added in iters=0) unresolved=0
+step 440/540  contacts=1075 (added in iters=0) unresolved=0
+step 450/540  contacts=1077 (added in iters=0) unresolved=0
+step 460/540  contacts=1078 (added in iters=0) unresolved=0
+step 470/540  contacts=1077 (added in iters=0) unresolved=0
+step 480/540  contacts=1078 (added in iters=0) unresolved=0
+step 490/540  contacts=1076 (added in iters=0) unresolved=0
+step 500/540  contacts=1070 (added in iters=0) unresolved=0
+step 510/540  contacts=1069 (added in iters=0) unresolved=0
+step 520/540  contacts=1072 (added in iters=0) unresolved=0
+step 530/540  contacts=1073 (added in iters=0) unresolved=0
+[settle] total contacts=580429 (added in iters=0) total unresolved=0 (0%)
+[settle] Settling cloth: 540 steps, max speed 0.0669882 m/s, projected 329 particles out of the colliders
+[skinned] SMPLX-male_simple: 4274 vertices, 8544 triangles, 55 bones, 241 frames
+step 0/180  contacts=1068 (added in iters=0)
+step 10/180  contacts=1068 (added in iters=0)
+step 20/180  contacts=1062 (added in iters=0)
+step 30/180  contacts=1061 (added in iters=0)
+step 40/180  contacts=1070 (added in iters=0)
+step 50/180  contacts=1076 (added in iters=0)
+step 60/180  contacts=1079 (added in iters=0)
+step 70/180  contacts=1074 (added in iters=0)
+step 80/180  contacts=1069 (added in iters=0)
+step 90/180  contacts=1059 (added in iters=0)
+step 100/180  contacts=1056 (added in iters=0)
+step 110/180  contacts=1055 (added in iters=0)
+step 120/180  contacts=1046 (added in iters=0)
+step 130/180  contacts=1045 (added in iters=0)
+step 140/180  contacts=1051 (added in iters=0)
+step 150/180  contacts=1055 (added in iters=0)
+step 160/180  contacts=1055 (added in iters=0)
+step 170/180  contacts=1056 (added in iters=0)
+[settle] total contacts=190941 (added in iters=0)
+[settle] Settling pose: 180 steps to frame 60, max speed 0.317948 m/s
+[fd] springs: settled in 19 s, run starts at frame 60, 2098 particles, 1 s, mu 0.3
+[skinned] SMPLX-male_simple: 4274 vertices, 8544 triangles, 55 bones, 241 frames
+[fd] target k (4, 0.02)  guess k (10, 0.002)
+step 0/60  contacts=805 (added in iters=0)
+step 10/60  contacts=1090 (added in iters=0)
+step 20/60  contacts=1206 (added in iters=0)
+step 30/60  contacts=1433 (added in iters=0)
+step 40/60  contacts=1307 (added in iters=0)
+step 50/60  contacts=1157 (added in iters=0)
+[fd_theta] total contacts=72032 (added in iters=0)
+step 0/60  contacts=805 (added in iters=0)
+step 10/60  contacts=1213 (added in iters=0)
+step 20/60  contacts=1352 (added in iters=0)
+step 30/60  contacts=1174 (added in iters=0)
+step 40/60  contacts=1118 (added in iters=0)
+step 50/60  contacts=1133 (added in iters=0)
+[fd_theta] total contacts=70672 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+[base] substeps 3 tol 1e-11 | fwd 23.5 s, 522 it/step, tail10 9.6e-12 | adj 58.3 s, 1091 it/step | loss 1.0119755379e-02 | dL/dk_s 1.4547465071e-03 dL/dk_b -6.5942526641e-02 dL/dmu -2.1575147127e-02
+step 0/60  contacts=805 (added in iters=0)
+step 10/60  contacts=1213 (added in iters=0)
+step 20/60  contacts=1352 (added in iters=0)
+step 30/60  contacts=1174 (added in iters=0)
+step 40/60  contacts=1112 (added in iters=0)
+step 50/60  contacts=1132 (added in iters=0)
+[fd_theta] total contacts=70568 (added in iters=0)
+step 0/60  contacts=805 (added in iters=0)
+step 10/60  contacts=1213 (added in iters=0)
+step 20/60  contacts=1352 (added in iters=0)
+step 30/60  contacts=1174 (added in iters=0)
+step 40/60  contacts=1118 (added in iters=0)
+step 50/60  contacts=1133 (added in iters=0)
+[fd_theta] total contacts=70668 (added in iters=0)
+[diff] step 0 contacts 805 805 only_A 0 only_B 0 feature_switch 0 max|dx| 5.799e-08
+[diff] step 1 contacts 899 899 only_A 0 only_B 0 feature_switch 1 max|dx| 9.195e-08
+   A      particle 513 collider 0 edge tri 5188  gap +5.4689e-03  margin-gap -4.69e-04  v-.n -1.409e+00  (v-v_c).n after +2.331e-01
+   B      particle 513 collider 0 edge tri 1630  gap +5.4689e-03  margin-gap -4.69e-04  v-.n -1.409e+00  (v-v_c).n after +2.332e-01
+[diff] step 2 contacts 988 988 only_A 0 only_B 0 feature_switch 2 max|dx| 3.447e-07
+   A      particle 88 collider 0 edge tri 6580  gap -1.3595e-03  margin-gap +6.36e-03  v-.n +2.441e-01  (v-v_c).n after -2.711e-03
+   B      particle 88 collider 0 edge tri 4071  gap -1.3595e-03  margin-gap +6.36e-03  v-.n +2.441e-01  (v-v_c).n after -2.711e-03
+   A      particle 1011 collider 0 edge tri 7890  gap -7.8562e-04  margin-gap +5.79e-03  v-.n +1.182e-01  (v-v_c).n after +9.213e-02
+   B      particle 1011 collider 0 edge tri 8116  gap -7.8563e-04  margin-gap +5.79e-03  v-.n +1.182e-01  (v-v_c).n after +9.212e-02
+[diff] step 3 contacts 1048 1048 only_A 0 only_B 0 feature_switch 2 max|dx| 2.809e-07
+   A      particle 143 collider 0 edge tri 5852  gap +2.5963e-03  margin-gap +2.40e-03  v-.n -4.411e-01  (v-v_c).n after +2.778e-04
+   B      particle 143 collider 0 edge tri 1615  gap +2.5963e-03  margin-gap +2.40e-03  v-.n -4.411e-01  (v-v_c).n after +2.778e-04
+   A      particle 341 collider 0 edge tri 1555  gap +7.6945e-03  margin-gap -2.69e-03  v-.n -1.559e+00  (v-v_c).n after -8.281e-02
+   B      particle 341 collider 0 edge tri 2226  gap +7.6944e-03  margin-gap -2.69e-03  v-.n -1.559e+00  (v-v_c).n after -8.280e-02
+[diff] step 4 contacts 1103 1103 only_A 0 only_B 0 feature_switch 1 max|dx| 2.545e-07
+   A      particle 899 collider 0 edge tri 4486  gap -1.9453e-04  margin-gap +5.19e-03  v-.n +3.181e-01  (v-v_c).n after +1.421e-01
+   B      particle 899 collider 0 edge tri 5855  gap -1.9479e-04  margin-gap +5.19e-03  v-.n +3.182e-01  (v-v_c).n after +1.421e-01
+[diff] step 5 contacts 1132 1132 only_A 0 only_B 0 feature_switch 3 max|dx| 2.834e-07
+[diff] step 6 contacts 1148 1148 only_A 0 only_B 0 feature_switch 6 max|dx| 6.934e-07
+[diff] step 7 contacts 1164 1164 only_A 0 only_B 0 feature_switch 2 max|dx| 3.462e-07
+[diff] step 8 contacts 1177 1177 only_A 0 only_B 0 feature_switch 3 max|dx| 5.286e-07
+[diff] step 9 contacts 1185 1185 only_A 0 only_B 0 feature_switch 2 max|dx| 8.274e-07
+[diff] step 10 contacts 1213 1213 only_A 0 only_B 0 feature_switch 2 max|dx| 1.094e-06
+[diff] step 11 contacts 1232 1232 only_A 0 only_B 0 feature_switch 7 max|dx| 7.029e-07
+[diff] step 12 contacts 1245 1245 only_A 0 only_B 0 feature_switch 7 max|dx| 1.522e-06
+[diff] step 13 contacts 1257 1257 only_A 0 only_B 0 feature_switch 12 max|dx| 2.177e-06
+[diff] step 14 contacts 1274 1274 only_A 0 only_B 0 feature_switch 5 max|dx| 2.426e-06
+[diff] step 15 contacts 1303 1303 only_A 0 only_B 0 feature_switch 4 max|dx| 2.661e-06
+   split particle 1558 x- (0.138034 0.962719 0.197223) x+ (0.137695 0.964453 0.207154) | face tri 1833 gap -6.8433e-03 n (0.7071 0.1991 0.6785) inv_r 0
+   split particle 1558 x- (0.138034 0.962719 0.197223) x+ (0.136928 0.964510 0.206296) | face tri 1479 gap -6.8434e-03 n (0.5861 0.1716 0.7918) inv_r 0
+[diff] step 16 contacts 1312 1312 only_A 0 only_B 0 feature_switch 3 max|dx| 1.152e-03
+[diff] step 17 contacts 1328 1329 only_A 0 only_B 1 feature_switch 3 max|dx| 1.390e-03
+[diff] step 18 contacts 1341 1342 only_A 0 only_B 1 feature_switch 3 max|dx| 1.197e-03
+[diff] step 19 contacts 1351 1351 only_A 0 only_B 0 feature_switch 10 max|dx| 1.005e-03
+[diff] step 20 contacts 1352 1352 only_A 0 only_B 0 feature_switch 4 max|dx| 1.045e-03
+[diff] step 21 contacts 1348 1348 only_A 1 only_B 1 feature_switch 9 max|dx| 1.076e-03
+[diff] step 22 contacts 1331 1332 only_A 0 only_B 1 feature_switch 4 max|dx| 1.689e-03
+[diff] step 23 contacts 1308 1307 only_A 2 only_B 1 feature_switch 1 max|dx| 1.797e-03
+[diff] step 24 contacts 1281 1283 only_A 0 only_B 2 feature_switch 4 max|dx| 2.187e-03
+[diff] step 25 contacts 1264 1266 only_A 0 only_B 2 feature_switch 6 max|dx| 2.683e-03
+[diff] step 26 contacts 1215 1216 only_A 0 only_B 1 feature_switch 5 max|dx| 3.081e-03
+[diff] step 27 contacts 1188 1187 only_A 1 only_B 0 feature_switch 7 max|dx| 3.381e-03
+[diff] step 28 contacts 1189 1188 only_A 2 only_B 1 feature_switch 5 max|dx| 3.761e-03
+[diff] step 29 contacts 1177 1176 only_A 1 only_B 0 feature_switch 9 max|dx| 4.835e-03
+[diff] step 30 contacts 1174 1174 only_A 1 only_B 1 feature_switch 5 max|dx| 5.638e-03
+[diff] step 31 contacts 1174 1176 only_A 1 only_B 3 feature_switch 6 max|dx| 6.114e-03
+[diff] step 32 contacts 1177 1177 only_A 3 only_B 3 feature_switch 7 max|dx| 6.131e-03
+[diff] step 33 contacts 1166 1164 only_A 3 only_B 1 feature_switch 7 max|dx| 7.126e-03
+[diff] step 34 contacts 1165 1164 only_A 3 only_B 2 feature_switch 11 max|dx| 8.592e-03
+[diff] step 35 contacts 1160 1159 only_A 4 only_B 3 feature_switch 10 max|dx| 9.915e-03
+[diff] step 36 contacts 1151 1152 only_A 2 only_B 3 feature_switch 6 max|dx| 1.087e-02
+[diff] step 37 contacts 1138 1141 only_A 3 only_B 6 feature_switch 9 max|dx| 1.139e-02
+[diff] step 38 contacts 1138 1139 only_A 2 only_B 3 feature_switch 7 max|dx| 1.154e-02
+[diff] step 39 contacts 1119 1121 only_A 1 only_B 3 feature_switch 13 max|dx| 1.142e-02
+[diff] step 40 contacts 1112 1118 only_A 1 only_B 7 feature_switch 14 max|dx| 1.112e-02
+[diff] step 41 contacts 1115 1116 only_A 3 only_B 4 feature_switch 10 max|dx| 1.070e-02
+[diff] step 42 contacts 1116 1119 only_A 4 only_B 7 feature_switch 17 max|dx| 1.039e-02
+[diff] step 43 contacts 1121 1119 only_A 6 only_B 4 feature_switch 10 max|dx| 1.020e-02
+[diff] step 44 contacts 1115 1116 only_A 6 only_B 7 feature_switch 12 max|dx| 9.944e-03
+[diff] step 45 contacts 1116 1116 only_A 3 only_B 3 feature_switch 18 max|dx| 9.659e-03
+[diff] step 46 contacts 1118 1113 only_A 6 only_B 1 feature_switch 11 max|dx| 9.335e-03
+[diff] step 47 contacts 1126 1128 only_A 7 only_B 9 feature_switch 19 max|dx| 9.101e-03
+[diff] step 48 contacts 1121 1122 only_A 3 only_B 4 feature_switch 23 max|dx| 9.272e-03
+[diff] step 49 contacts 1129 1129 only_A 8 only_B 8 feature_switch 19 max|dx| 9.507e-03
+[diff] step 50 contacts 1132 1133 only_A 4 only_B 5 feature_switch 23 max|dx| 9.428e-03
+[diff] step 51 contacts 1140 1145 only_A 5 only_B 10 feature_switch 20 max|dx| 8.977e-03
+[diff] step 52 contacts 1145 1160 only_A 3 only_B 18 feature_switch 20 max|dx| 8.209e-03
+[diff] step 53 contacts 1150 1165 only_A 2 only_B 17 feature_switch 17 max|dx| 7.538e-03
+[diff] step 54 contacts 1164 1173 only_A 5 only_B 14 feature_switch 17 max|dx| 8.391e-03
+[diff] step 55 contacts 1160 1174 only_A 3 only_B 17 feature_switch 12 max|dx| 8.247e-03
+[diff] step 56 contacts 1176 1187 only_A 2 only_B 13 feature_switch 20 max|dx| 7.400e-03
+[diff] step 57 contacts 1198 1203 only_A 4 only_B 9 feature_switch 25 max|dx| 6.095e-03
+[diff] step 58 contacts 1198 1200 only_A 5 only_B 7 feature_switch 15 max|dx| 5.305e-03
+[diff] step 59 contacts 1196 1203 only_A 5 only_B 12 feature_switch 18 max|dx| 6.551e-03
+[diff] L 0.010114819899307292 0.010119603257800737
