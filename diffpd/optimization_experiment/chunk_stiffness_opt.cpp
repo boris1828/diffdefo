@@ -216,7 +216,8 @@ VelocityError velocity_error(const Scene& s, const ChunkVelocities& v0)
 }
 
 // frame_err: guess vs target velocity one frame (substeps steps) into each chunk: the part of the v0 error the motion keeps.
-struct Evaluation { Real loss = 0.0, penalty = 0.0; Theta grad{}; ChunkVelocities grad_v; VelocityError frame_err; double fwd_s = 0.0, bwd_s = 0.0; };
+struct Evaluation { Real loss = 0.0, penalty = 0.0; Theta grad{}; ChunkVelocities grad_v; VelocityError frame_err; double fwd_s = 0.0, bwd_s = 0.0;
+                    long fwd_it = 0, adj_it = 0, n_steps = 0; int fwd_max = 0, adj_max = 0, capped = 0; }; // solver iterations per step; capped = steps that hit kForwardCap / kAdjointCap
 
 // The windowed loss, dL/dtheta and dL/dv0 per chunk: every chunk restarts from the target's x with start velocity v0[j].
 Evaluation evaluate(Scene& s, const Theta& th, const ChunkVelocities& v0)
@@ -231,6 +232,10 @@ Evaluation evaluate(Scene& s, const Theta& th, const ChunkVelocities& v0)
         auto t0 = std::chrono::steady_clock::now();
         SimRunResult guess = simulate(s, th, first, kChunkSteps, &s.target_tape, &v0[j]);
         e.fwd_s += seconds_since(t0);
+        for (const StepResidual& r : guess.tape.forward_residual)
+        {
+            e.fwd_it += r.iters; e.fwd_max = std::max(e.fwd_max, r.iters); e.capped += r.iters >= kForwardCap; ++e.n_steps;
+        }
         frame_sum.add(tape_vec(guess.tape.velocities[S]) - tape_vec(s.target_tape.velocities[first + S]), s.target_tape.contacts[first]);
         Loss loss(guess.tape, s.target_tape, s.cfg.solver.frame_substeps, first);
         if (s.centered) // L = sum ||d_i - mean d||^2 / dofs; its gradient is the plain one minus its per-frame mean, and diff = g dofs / 2
@@ -257,6 +262,7 @@ Evaluation evaluate(Scene& s, const Theta& th, const ChunkVelocities& v0)
         const BackwardGradContact g = backward_pd_contact(guess.obj, s.world.collision, guess.tape, loss, s.cfg.solver.gravity, kAdjointCap, s.dt,
                                                           nullptr, false, kTol);
         e.bwd_s += seconds_since(t0);
+        for (int n : g.adjoint_iters) { e.adj_it += n; e.adj_max = std::max(e.adj_max, n); e.capped += n >= kAdjointCap; }
         e.loss += loss.total;
         e.grad[0] += g.dphi_dk.stretch;
         e.grad[1] += g.dphi_dk.bend;
@@ -417,7 +423,7 @@ std::ofstream open_log(const std::string& row, const Scene& s, const Experiment&
         << "# row " << row << "  steps " << ex.steps << "  chunk_steps " << kChunkSteps << "  substeps " << s.cfg.solver.frame_substeps << "  tol " << kTol << "\n";
     for (int i = 0; i < 3; ++i)
         log << "# " << kNames[i] << (ex.optimized[i] ? "" : " (fixed)") << "  target " << s.target[i] << "  initial " << th0[i] << "\n";
-    log << "iter,evals,loss,k_stretch,k_bend,mu,err_stretch,err_bend,err_mu,grad_norm_u,rms_v0_free,rms_v0_contact,rms_vframe_free,rms_vframe_contact,fwd_s,bwd_s,penalty\n";
+    log << "iter,evals,loss,k_stretch,k_bend,mu,err_stretch,err_bend,err_mu,grad_norm_u,rms_v0_free,rms_v0_contact,rms_vframe_free,rms_vframe_contact,fwd_s,bwd_s,penalty,fwd_iters_mean,fwd_iters_max,adj_iters_mean,adj_iters_max,steps_capped\n";
     std::printf("[opt] log %s\n", path.c_str());
     return log;
 }
@@ -427,10 +433,12 @@ void report(std::ofstream& log, int it, int evals, const Theta& th, const Theta&
     log << it << ',' << evals << ',' << e.loss;
     for (Real x : th)  log << ',' << x;
     for (Real x : err) log << ',' << x;
-    log << ',' << gnorm << ',' << ve.free << ',' << ve.contact << ',' << e.frame_err.free << ',' << e.frame_err.contact << ',' << e.fwd_s << ',' << e.bwd_s << ',' << e.penalty << '\n';
+    log << ',' << gnorm << ',' << ve.free << ',' << ve.contact << ',' << e.frame_err.free << ',' << e.frame_err.contact << ',' << e.fwd_s << ',' << e.bwd_s << ',' << e.penalty
+        << ',' << Real(e.fwd_it) / std::max(e.n_steps, 1L) << ',' << e.fwd_max << ',' << Real(e.adj_it) / std::max(e.n_steps, 1L) << ',' << e.adj_max << ',' << e.capped << '\n';
     log.flush();
-    std::printf("[opt] it %3d ev %3d  L %.4e (P %.2e)  theta (%.5g, %.5g, %.4g)  rel err (%+.2e, %+.2e, %+.2e)  |g_u| %.2e  dv0 %.2e/%.2e  dv@frame %.2e/%.2e (free/contact)  fwd %.0fs bwd %.0fs\n",
-                it, evals, e.loss, e.penalty, th[0], th[1], th[2], err[0], err[1], err[2], gnorm, ve.free, ve.contact, e.frame_err.free, e.frame_err.contact, e.fwd_s, e.bwd_s);
+    std::printf("[opt] it %3d ev %3d  L %.4e (P %.2e)  theta (%.5g, %.5g, %.4g)  rel err (%+.2e, %+.2e, %+.2e)  |g_u| %.2e  dv0 %.2e/%.2e  dv@frame %.2e/%.2e (free/contact)  fwd %.0fs bwd %.0fs  iters fwd %.0f/%d adj %.0f/%d (mean/max) capped %d\n",
+                it, evals, e.loss, e.penalty, th[0], th[1], th[2], err[0], err[1], err[2], gnorm, ve.free, ve.contact, e.frame_err.free, e.frame_err.contact, e.fwd_s, e.bwd_s,
+                Real(e.fwd_it) / std::max(e.n_steps, 1L), e.fwd_max, Real(e.adj_it) / std::max(e.n_steps, 1L), e.adj_max, e.capped);
     std::fflush(stdout);
 }
 }
