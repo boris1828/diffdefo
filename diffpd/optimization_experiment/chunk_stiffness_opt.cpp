@@ -3,7 +3,8 @@
 // starting from the TARGET's (x, v) at step j * kChunkSteps, and is compared with the target over those steps. The gradient is
 // the sum of the per-chunk backward passes. One plan row (EXPERIMENTS below) = one optimization.
 // Rows 14-15 fix theta at the target and optimize each chunk's START VELOCITY instead (dphi/dv0 of the same backward pass).
-// usage: chunk_stiffness_opt <config.conf> <row 1..25|15a|15b|17b> [evaluations=row budget]
+// usage: chunk_stiffness_opt <config.conf> <row 1..30|15a|15b|17b> [evaluations=row budget | fd]
+// fd: central-difference check of the gradient (theta and v0) along one random direction at the row's start, then exit.
 // shortcut: the chunks run one after the other (diffpd.cpp has file-scope globals); parallel chunks need one process each.
 #define main diffpd_main
 #include "diffpd.cpp"
@@ -18,7 +19,7 @@ using Theta = std::array<Real, 3>; // stretch k, bend k, mu
 const char* kNames[3] = { "k_stretch", "k_bend", "mu" };
 
 constexpr int  kChunkSteps = 12;
-constexpr Real kTol        = 1e-8;                // early stop of every forward and adjoint step
+Real kTol = 1e-8; // early stop of every forward and adjoint step (fd mode: 1e-11, FD needs a converged forward)
 constexpr int  kForwardCap = 3000, kAdjointCap = 3000;
 constexpr Real kStopRelErr = 1e-3;
 // Adam: k in log space (a step is a relative change), mu in linear space (it may start at 0); 0.015 ~ 5% of mu = 0.3
@@ -45,6 +46,11 @@ constexpr int kInnerVelEvals = 3;
 // what observed data gives; a one-STEP difference would be exact (x+ = x- + h v+), so it would test nothing.
 enum class VelInit { Target, Zero, Frame };
 
+// Penalty 1/2 beta sum_j ||v0_j - r_j||^2 on the chunk start velocities (beta in units of the free-particle curvature lambda).
+// Frame: r_j = the frame-difference estimate (fixed). Continuity: r_j = the guess velocity at the end of chunk j-1 (chunk 0 has none);
+// its gradient also reaches chunk j-1 through v_end = (x_T - x_{T-1}) / h, as a loss on the last two positions (exact: x+ = x- + h v+).
+enum class VelPrior { None, Frame, Continuity };
+
 // One row of the plan: horizon, which theta are optimized (the others stay at the target), initial guess = mult * target.
 struct Experiment
 {
@@ -55,6 +61,8 @@ struct Experiment
     Real noise = 0.0;           // target position noise sigma (m, per coordinate), seed fixed; velocities stay clean (they score the fit)
     bool rigid = false;         // true: one offset per frame for the whole cloth (registration error); false: per particle (scanner noise)
     bool centered = false;      // loss blind to a whole-cloth shift per frame: the mean error of each loss frame is removed
+    Real beta = 0.0;            // velocity penalty weight, in units of lambda (free_curvature)
+    VelPrior prior = VelPrior::None;
 };
 const Experiment EXPERIMENTS[] = {
     {  60, { 1, 0, 0 }, { 0.5, 1, 1 } },   //  1 k_s x0.5
@@ -85,6 +93,11 @@ const Experiment EXPERIMENTS[] = {
     {  60, { 1, 1, 1 }, { 2, 0.5, 2 }, VelInit::Frame, VelOpt::Joint, "23", 400 }, // 23 = row 17 with one joint L-BFGS over (theta, v)
     {  60, { 1, 1, 1 }, { 2, 0.5, 2 }, VelInit::Frame, VelOpt::Joint, "24", 400, 3e-3 },       // 24 = row 19 with the joint L-BFGS
     {  60, { 1, 1, 1 }, { 2, 0.5, 2 }, VelInit::Frame, VelOpt::Joint, "25", 400, 3e-3, true,  true }, // 25 = row 22 with the joint L-BFGS
+    {  60, { 1, 1, 1 }, { 2, 0.5, 2 }, VelInit::Frame, VelOpt::Joint, "26", 250, 3e-3, false, false, 0.1, VelPrior::Continuity }, // 26-28 = row 24 + continuity penalty
+    {  60, { 1, 1, 1 }, { 2, 0.5, 2 }, VelInit::Frame, VelOpt::Joint, "27", 250, 3e-3, false, false, 1.0, VelPrior::Continuity },
+    {  60, { 1, 1, 1 }, { 2, 0.5, 2 }, VelInit::Frame, VelOpt::Joint, "28", 250, 3e-3, false, false, 10., VelPrior::Continuity },
+    {  60, { 1, 1, 1 }, { 2, 0.5, 2 }, VelInit::Frame, VelOpt::Joint, "29", 400, 0.0,  false, false, 1.0, VelPrior::Continuity }, // 29 = row 23 + continuity penalty (no noise)
+    {  60, { 1, 1, 1 }, { 2, 0.5, 2 }, VelInit::Frame, VelOpt::Joint, "30", 250, 3e-3, false, false, 1.0, VelPrior::Frame },      // 30 = row 27 pulling toward the noisy frame difference
 };
 
 std::string row_name(int index) { return EXPERIMENTS[index].name ? EXPERIMENTS[index].name : std::to_string(index + 1); }
@@ -99,6 +112,9 @@ struct Scene
     Tape       target_tape;
     Real       dt = 0.0;
     bool       centered = false; // Experiment::centered
+    Real       beta = 0.0;       // absolute penalty weight (Experiment::beta * lambda); 0 = off
+    VelPrior   prior = VelPrior::None;
+    std::vector<RealVecX> v_ref; // VelPrior::Frame references
 };
 
 Stiffness stiffness_of(const AppConfig& cfg, const Theta& th)
@@ -200,13 +216,14 @@ VelocityError velocity_error(const Scene& s, const ChunkVelocities& v0)
 }
 
 // frame_err: guess vs target velocity one frame (substeps steps) into each chunk: the part of the v0 error the motion keeps.
-struct Evaluation { Real loss = 0.0; Theta grad{}; ChunkVelocities grad_v; VelocityError frame_err; double fwd_s = 0.0, bwd_s = 0.0; };
+struct Evaluation { Real loss = 0.0, penalty = 0.0; Theta grad{}; ChunkVelocities grad_v; VelocityError frame_err; double fwd_s = 0.0, bwd_s = 0.0; };
 
 // The windowed loss, dL/dtheta and dL/dv0 per chunk: every chunk restarts from the target's x with start velocity v0[j].
 Evaluation evaluate(Scene& s, const Theta& th, const ChunkVelocities& v0)
 {
     Evaluation e;
     VelocityErrorSum frame_sum;
+    std::vector<RealVecX> continuity_grad;
     const int S = s.cfg.solver.frame_substeps;
     for (int j = 0; j < n_chunks(s); ++j)
     {
@@ -226,6 +243,15 @@ Evaluation evaluate(Scene& s, const Theta& th, const ChunkVelocities& v0)
                 loss.total += g.squaredNorm() * Real(g.size()) / 4.0;
             }
         }
+        if (s.beta > 0.0 && s.prior == VelPrior::Continuity && j + 1 < n_chunks(s))
+        {
+            const int T = kChunkSteps;
+            const RealVecX c = v0[j + 1] - (tape_vec(guess.tape.positions[T]) - tape_vec(guess.tape.positions[T - 1])) / s.dt;
+            e.penalty += 0.5 * s.beta * c.squaredNorm();
+            loss.dloss_dx[T]     -= (s.beta / s.dt) * c; // dP/dv_end = -beta c, v_end = (x_T - x_{T-1}) / h
+            loss.dloss_dx[T - 1] += (s.beta / s.dt) * c;
+            continuity_grad.push_back(s.beta * c);       // dP/dv0[j+1], added after the loop
+        }
         t0 = std::chrono::steady_clock::now();
         s.world.collision.contact.friction = th[2];
         const BackwardGradContact g = backward_pd_contact(guess.obj, s.world.collision, guess.tape, loss, s.cfg.solver.gravity, kAdjointCap, s.dt,
@@ -237,6 +263,15 @@ Evaluation evaluate(Scene& s, const Theta& th, const ChunkVelocities& v0)
         e.grad[2] += g.dphi_dmu;
         e.grad_v.push_back(g.dphi_dv);
     }
+    for (size_t j = 0; j < continuity_grad.size(); ++j) e.grad_v[j + 1] += continuity_grad[j];
+    if (s.beta > 0.0 && s.prior == VelPrior::Frame)
+        for (size_t j = 0; j < v0.size(); ++j)
+        {
+            const RealVecX c = v0[j] - s.v_ref[j];
+            e.penalty += 0.5 * s.beta * c.squaredNorm();
+            e.grad_v[j] += s.beta * c;
+        }
+    e.loss += e.penalty; // e.loss is what the optimizer minimizes; data loss = loss - penalty
     e.frame_err = frame_sum.rms();
     return e;
 }
@@ -382,7 +417,7 @@ std::ofstream open_log(const std::string& row, const Scene& s, const Experiment&
         << "# row " << row << "  steps " << ex.steps << "  chunk_steps " << kChunkSteps << "  substeps " << s.cfg.solver.frame_substeps << "  tol " << kTol << "\n";
     for (int i = 0; i < 3; ++i)
         log << "# " << kNames[i] << (ex.optimized[i] ? "" : " (fixed)") << "  target " << s.target[i] << "  initial " << th0[i] << "\n";
-    log << "iter,evals,loss,k_stretch,k_bend,mu,err_stretch,err_bend,err_mu,grad_norm_u,rms_v0_free,rms_v0_contact,rms_vframe_free,rms_vframe_contact,fwd_s,bwd_s\n";
+    log << "iter,evals,loss,k_stretch,k_bend,mu,err_stretch,err_bend,err_mu,grad_norm_u,rms_v0_free,rms_v0_contact,rms_vframe_free,rms_vframe_contact,fwd_s,bwd_s,penalty\n";
     std::printf("[opt] log %s\n", path.c_str());
     return log;
 }
@@ -392,25 +427,27 @@ void report(std::ofstream& log, int it, int evals, const Theta& th, const Theta&
     log << it << ',' << evals << ',' << e.loss;
     for (Real x : th)  log << ',' << x;
     for (Real x : err) log << ',' << x;
-    log << ',' << gnorm << ',' << ve.free << ',' << ve.contact << ',' << e.frame_err.free << ',' << e.frame_err.contact << ',' << e.fwd_s << ',' << e.bwd_s << '\n';
+    log << ',' << gnorm << ',' << ve.free << ',' << ve.contact << ',' << e.frame_err.free << ',' << e.frame_err.contact << ',' << e.fwd_s << ',' << e.bwd_s << ',' << e.penalty << '\n';
     log.flush();
-    std::printf("[opt] it %3d ev %3d  L %.4e  theta (%.5g, %.5g, %.4g)  rel err (%+.2e, %+.2e, %+.2e)  |g_u| %.2e  dv0 %.2e/%.2e  dv@frame %.2e/%.2e (free/contact)  fwd %.0fs bwd %.0fs\n",
-                it, evals, e.loss, th[0], th[1], th[2], err[0], err[1], err[2], gnorm, ve.free, ve.contact, e.frame_err.free, e.frame_err.contact, e.fwd_s, e.bwd_s);
+    std::printf("[opt] it %3d ev %3d  L %.4e (P %.2e)  theta (%.5g, %.5g, %.4g)  rel err (%+.2e, %+.2e, %+.2e)  |g_u| %.2e  dv0 %.2e/%.2e  dv@frame %.2e/%.2e (free/contact)  fwd %.0fs bwd %.0fs\n",
+                it, evals, e.loss, e.penalty, th[0], th[1], th[2], err[0], err[1], err[2], gnorm, ve.free, ve.contact, e.frame_err.free, e.frame_err.contact, e.fwd_s, e.bwd_s);
     std::fflush(stdout);
 }
 }
 
 int main(int argc, char** argv)
 {
-    ASSERT(argc >= 3, "usage: chunk_stiffness_opt <config.conf> <row 1..25|15a|15b|17b> [evaluations=row budget]");
+    ASSERT(argc >= 3, "usage: chunk_stiffness_opt <config.conf> <row 1..30|15a|15b|17b> [evaluations=row budget | fd]");
     const std::string row = argv[2];
     int index = -1;
     for (int i = 0; i < (int)std::size(EXPERIMENTS); ++i) if (row_name(i) == row) index = i;
     ASSERT(index >= 0, "unknown row " << row);
     const Experiment& ex = EXPERIMENTS[index];
-    const int iters = argc > 3 ? std::stoi(argv[3]) : ex.budget; // budget of loss + gradient evaluations after the first
+    const bool fd_check = argc > 3 && std::string(argv[3]) == "fd";
+    if (fd_check) kTol = 1e-11;
+    const int iters = argc > 3 && !fd_check ? std::stoi(argv[3]) : ex.budget; // budget of loss + gradient evaluations after the first
 
-    Scene s = load_scene(argv[1], ex.steps);
+    Scene s = load_scene(argv[1], fd_check ? 2 * kChunkSteps : ex.steps); // fd: two chunks, one continuity term, fewer contact-feature jumps to straddle
     s.centered = ex.centered;
     std::printf("[opt] row %s: %d steps = %d chunks of %d, target theta (%.5g, %.5g, %.4g)\n", row.c_str(), ex.steps, ex.steps / kChunkSteps, kChunkSteps,
                 s.target[0], s.target[1], s.target[2]);
@@ -439,6 +476,41 @@ int main(int argc, char** argv)
     VelocityOptimizer adam_v;
     const Real lambda = free_curvature(s);
     Lbfgs lbfgs{ 1.0 / lambda };
+    s.beta = ex.beta * lambda;
+    s.prior = ex.prior;
+    s.v_ref = initial_velocities(s, VelInit::Frame); // after the noise: what the data gives
+    if (s.beta > 0.0) std::printf("[opt] velocity penalty %s, beta %.3g lambda\n", ex.prior == VelPrior::Frame ? "toward the frame difference" : "continuity", ex.beta);
+    if (fd_check)
+    {
+        std::mt19937_64 rng(7);
+        std::normal_distribution<Real> n01;
+        Theta dth;
+        for (Real& x : dth) x = n01(rng);
+        ChunkVelocities dv = v0;
+        for (RealVecX& x : dv) for (Index i = 0; i < x.size(); ++i) x[i] = n01(rng);
+        const Evaluation e0 = evaluate(s, th, v0);
+        Real analytic = 0.0; // along u = (log k_s, log k_b, mu) for theta and v0 directly
+        const Theta gu = Optimizer::grad_u(th, e0.grad);
+        for (int i = 0; i < 3; ++i) analytic += gu[i] * dth[i];
+        for (size_t j = 0; j < v0.size(); ++j) analytic += e0.grad_v[j].dot(dv[j]);
+        for (Real eps : { 1e-4, 1e-5, 1e-6, 1e-7 })
+        {
+            Real l[2];
+            for (int sg = 0; sg < 2; ++sg)
+            {
+                const Real h = sg ? -eps : eps;
+                Theta u = Optimizer::to_u(th);
+                for (int i = 0; i < 3; ++i) u[i] += h * dth[i];
+                ChunkVelocities v = v0;
+                for (size_t j = 0; j < v.size(); ++j) v[j] += h * dv[j];
+                l[sg] = evaluate(s, Optimizer::to_th(u), v).loss;
+            }
+            const Real fd = (l[0] - l[1]) / (2 * eps);
+            std::printf("[fd] eps %.0e  fd %+.10e  analytic %+.10e  rel_err %.2e  (penalty %.3e of L %.3e)\n", eps, fd, analytic,
+                        std::abs(fd - analytic) / std::abs(analytic), e0.penalty, e0.loss);
+        }
+        return 0;
+    }
     if (fit_v) std::printf("[opt] velocity optimizer %s, free-particle curvature lambda %.4e (GD step 1/lambda %.4e)\n",
                            ex.vel_opt == VelOpt::Adam ? "Adam" : ex.vel_opt == VelOpt::GD ? "GD" : ex.vel_opt == VelOpt::Joint ? "joint L-BFGS (theta + v)" : "L-BFGS", lambda, 1.0 / lambda);
 
