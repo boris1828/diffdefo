@@ -3,7 +3,7 @@
 // starting from the TARGET's (x, v) at step j * kChunkSteps, and is compared with the target over those steps. The gradient is
 // the sum of the per-chunk backward passes. One plan row (EXPERIMENTS below) = one optimization.
 // Rows 14-15 fix theta at the target and optimize each chunk's START VELOCITY instead (dphi/dv0 of the same backward pass).
-// usage: chunk_stiffness_opt <config.conf> <row 1..30|15a|15b|17b> [evaluations=row budget | fd]
+// usage: chunk_stiffness_opt <config.conf> <row 1..35|15a|15b|17b> [evaluations=row budget | fd]
 // fd: central-difference check of the gradient (theta and v0) along one random direction at the row's start, then exit.
 // shortcut: the chunks run one after the other (diffpd.cpp has file-scope globals); parallel chunks need one process each.
 #define main diffpd_main
@@ -18,9 +18,9 @@ namespace
 using Theta = std::array<Real, 3>; // stretch k, bend k, mu
 const char* kNames[3] = { "k_stretch", "k_bend", "mu" };
 
-constexpr int  kChunkSteps = 12;
+int kChunkSteps = 12; // set from the row (Experiment::chunk)
 Real kTol = 1e-8; // early stop of every forward and adjoint step (fd mode: 1e-11, FD needs a converged forward)
-constexpr int  kForwardCap = 3000, kAdjointCap = 3000;
+int kForwardCap = 3000, kAdjointCap = 3000; // iteration caps of the forward / adjoint step, set from the row (Experiment::cap)
 constexpr Real kStopRelErr = 1e-3;
 // Adam: k in log space (a step is a relative change), mu in linear space (it may start at 0); 0.015 ~ 5% of mu = 0.3
 constexpr Theta kLr        = { 0.05, 0.05, 0.015 };
@@ -63,6 +63,8 @@ struct Experiment
     bool centered = false;      // loss blind to a whole-cloth shift per frame: the mean error of each loss frame is removed
     Real beta = 0.0;            // velocity penalty weight, in units of lambda (free_curvature)
     VelPrior prior = VelPrior::None;
+    int chunk = 12;             // steps per chunk
+    int cap = 3000;             // forward and adjoint iteration cap per step
 };
 const Experiment EXPERIMENTS[] = {
     {  60, { 1, 0, 0 }, { 0.5, 1, 1 } },   //  1 k_s x0.5
@@ -98,6 +100,12 @@ const Experiment EXPERIMENTS[] = {
     {  60, { 1, 1, 1 }, { 2, 0.5, 2 }, VelInit::Frame, VelOpt::Joint, "28", 250, 3e-3, false, false, 10., VelPrior::Continuity },
     {  60, { 1, 1, 1 }, { 2, 0.5, 2 }, VelInit::Frame, VelOpt::Joint, "29", 400, 0.0,  false, false, 1.0, VelPrior::Continuity }, // 29 = row 23 + continuity penalty (no noise)
     {  60, { 1, 1, 1 }, { 2, 0.5, 2 }, VelInit::Frame, VelOpt::Joint, "30", 250, 3e-3, false, false, 1.0, VelPrior::Frame },      // 30 = row 27 pulling toward the noisy frame difference
+    // 31-35: the plain joint L-BFGS of rows 23/24 (no penalty) on longer horizons / longer chunks, cap 1000
+    { 180, { 1, 1, 1 }, { 2, 0.5, 2 }, VelInit::Frame, VelOpt::Joint, "31", 300, 0.0,  false, false, 0.0, VelPrior::None, 12, 1000 }, // 180 steps, no noise
+    { 180, { 1, 1, 1 }, { 2, 0.5, 2 }, VelInit::Frame, VelOpt::Joint, "32", 300, 3e-3, false, false, 0.0, VelPrior::None, 12, 1000 }, // 180 steps, 3 mm
+    {  60, { 1, 1, 1 }, { 2, 0.5, 2 }, VelInit::Frame, VelOpt::Joint, "33", 300, 3e-3, false, false, 0.0, VelPrior::None, 30, 1000 }, // chunk 30 (24 does not tile 60 or 180), 3 mm
+    { 180, { 1, 1, 1 }, { 2, 0.5, 2 }, VelInit::Frame, VelOpt::Joint, "34", 300, 3e-3, false, false, 0.0, VelPrior::None, 30, 1000 }, // 180 steps + chunk 30, 3 mm
+    { 180, { 1, 1, 1 }, { 2, 0.5, 2 }, VelInit::Frame, VelOpt::Joint, "35", 300, 1e-3, false, false, 0.0, VelPrior::None, 12, 1000 }, // 180 steps, 1 mm
 };
 
 std::string row_name(int index) { return EXPERIMENTS[index].name ? EXPERIMENTS[index].name : std::to_string(index + 1); }
@@ -445,7 +453,7 @@ void report(std::ofstream& log, int it, int evals, const Theta& th, const Theta&
 
 int main(int argc, char** argv)
 {
-    ASSERT(argc >= 3, "usage: chunk_stiffness_opt <config.conf> <row 1..30|15a|15b|17b> [evaluations=row budget | fd]");
+    ASSERT(argc >= 3, "usage: chunk_stiffness_opt <config.conf> <row 1..35|15a|15b|17b> [evaluations=row budget | fd]");
     const std::string row = argv[2];
     int index = -1;
     for (int i = 0; i < (int)std::size(EXPERIMENTS); ++i) if (row_name(i) == row) index = i;
@@ -453,6 +461,8 @@ int main(int argc, char** argv)
     const Experiment& ex = EXPERIMENTS[index];
     const bool fd_check = argc > 3 && std::string(argv[3]) == "fd";
     if (fd_check) kTol = 1e-11;
+    kChunkSteps = ex.chunk;
+    kForwardCap = kAdjointCap = ex.cap;
     const int iters = argc > 3 && !fd_check ? std::stoi(argv[3]) : ex.budget; // budget of loss + gradient evaluations after the first
 
     Scene s = load_scene(argv[1], fd_check ? 2 * kChunkSteps : ex.steps); // fd: two chunks, one continuity term, fewer contact-feature jumps to straddle
