@@ -1,6 +1,7 @@
 #pragma once
 
 #include "core/diffpd_core.h"
+#include "energy/scatter.h"
 
 // ----------------
 //     SPRINGS
@@ -128,16 +129,18 @@ struct SpringEnergy
     // Adds each constraint's elastic force contribution to `b` in place, scaled by `scale`.
     void add_forces(const RealVecX& x, const std::vector<Vec3>& pinned, RealVecX& b, Real scale) const
     {
-        for (const Constraint& c : constraints)
+        prepare_scatter(b.size() / 3);
+        scatter.run(b, [&](int ci, Vec3* v)
         {
+            const Constraint& c = constraints[ci];
             if (c.type == SpringType::Spring2)
             {
                 const Index i1 = c.spring2.i1;
                 const Index i2 = c.spring2.i2;
                 const Vec3 e   = x.segment<3>(3*i1) - x.segment<3>(3*i2);
                 const Vec3 p   = c.l * e / e.norm();
-                b.segment<3>(3*i1) += scale * c.k * p;
-                b.segment<3>(3*i2) -= scale * c.k * p;
+                v[0] = scale * c.k * p;
+                v[1] = -(scale * c.k * p);
             }
             else // SpringType::Spring1
             {
@@ -145,9 +148,10 @@ struct SpringEnergy
                 const Index i    = c.spring1.i;
                 const Vec3 e     = x.segment<3>(3*i) - xbar;
                 const Vec3 p     = c.l * e / e.norm();
-                b.segment<3>(3*i) += scale * c.k * (xbar + p);
+                v[0] = scale * c.k * (xbar + p);
             }
-        }
+            return true;
+        });
     }
 
     // Caches e, p_star and gamma = k * dp/de at x (= x+ of the step being differentiated).
@@ -191,22 +195,25 @@ struct SpringEnergy
     // out += (sum_i G_i^T Gamma_i G_i) v. Needs precompute_local_derivative for this step.
     void add_jacobian_product(const RealVecX& v, RealVecX& out) const
     {
-        for (const Constraint& c : constraints)
+        prepare_scatter(out.size() / 3);
+        scatter.run(out, [&](int ci, Vec3* s)
         {
+            const Constraint& c = constraints[ci];
             if (c.type == SpringType::Spring2)
             {
                 const Index i1 = c.spring2.i1;
                 const Index i2 = c.spring2.i2;
                 const Vec3 d   = c.gamma * (v.segment<3>(3*i1) - v.segment<3>(3*i2));
-                out.segment<3>(3*i1) += d;
-                out.segment<3>(3*i2) -= d;
+                s[0] = d;
+                s[1] = -d;
             }
             else // SpringType::Spring1
             {
                 const Index i = c.spring1.i;
-                out.segment<3>(3*i) += c.gamma * v.segment<3>(3*i);
+                s[0] = c.gamma * v.segment<3>(3*i);
             }
-        }
+            return true;
+        });
     }
 
     // grad[kind] += dphi/dk for this step. Needs precompute_local_derivative (p_star) for this step.
@@ -238,5 +245,17 @@ struct SpringEnergy
                 grad[c.kind] += zi.dot(h * (c.p_star - e_minus) - h2_eff * vi);
             }
         }
+    }
+
+private:
+    mutable Scatter<2> scatter; // mutable: scratch of the const force / Jacobian products
+    void prepare_scatter(Index n_particles) const
+    {
+        scatter.build_if_needed((int)constraints.size(), (int)n_particles, [&](int ci, int a) -> int
+        {
+            const Constraint& c = constraints[ci];
+            if (c.type == SpringType::Spring2) return int(a == 0 ? c.spring2.i1 : c.spring2.i2);
+            return a == 0 ? int(c.spring1.i) : -1;
+        });
     }
 };

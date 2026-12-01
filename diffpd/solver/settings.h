@@ -29,4 +29,5 @@ struct SolverSettings
     int n_iters_adjoint = 300; // backward adjoint-vector iterations per step
     GlobalSolve global_solve = GlobalSolve::ScalarAvx2; // solve L_d as 3N x 3N (Full), or N x N with 3 right-hand sides (Scalar, ScalarAvx2)
     int anderson_m      = 0;   // Anderson acceleration history of the forward and adjoint iterations (solver/anderson.h); 0 = off
+    int cpu_threads     = 0;   // OpenMP threads of the iteration (energies, C_d products): 0 = OMP_NUM_THREADS or all cores, 1 = serial; same bits for any count
 };

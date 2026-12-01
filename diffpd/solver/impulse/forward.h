@@ -110,7 +110,8 @@ inline void pd_contact(Object& obj, CollisionWorld& world, Real dt, const Vec3& 
             TIMER_END("elastic");
 
             TIMER_START("contact");
-            const RealVecX f = b_tilde - obj.C_d * obj.v; // damped Jacobi split (C_d == C when undamped)
+            RealVecX f = b_tilde; // f = b_tilde - C_d v: damped Jacobi split (C_d == C when undamped)
+            add_C_d_product(obj, obj.v, f, -1.0);
             RealVecX g = b_tilde;
             for (Contact& c : contacts)
             {

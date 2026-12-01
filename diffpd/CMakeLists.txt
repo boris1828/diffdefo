@@ -39,7 +39,8 @@ add_subdirectory(${CMAKE_SOURCE_DIR}/../external/raylib ${CMAKE_BINARY_DIR}/rayl
 # core: the include root, Eigen, the output folders, the warning / optimisation flags every module is built with.
 add_library(diffpd_core INTERFACE)
 target_include_directories(diffpd_core INTERFACE ${CMAKE_SOURCE_DIR})
-target_link_libraries(diffpd_core INTERFACE eigen)
+find_package(OpenMP REQUIRED) # threaded energy loops (energy/scatter.h) and the C_d products; SolverSettings::cpu_threads picks the count
+target_link_libraries(diffpd_core INTERFACE eigen OpenMP::OpenMP_CXX)
 target_compile_definitions(diffpd_core INTERFACE
     ANIM_DIR_DEFAULT="${CMAKE_SOURCE_DIR}/../animation"
     RECORDINGS_DIR_DEFAULT="${CMAKE_SOURCE_DIR}/../recordings"

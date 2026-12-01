@@ -104,7 +104,11 @@ inline RealVecX construct_backward_contact_rhs(
 
     RealVecX b = h2 * apply_spring_jacobian(obj, split.z_perp);
     if (!contacts.empty())
-        b += obj.C_d * split.Pz; // damped: the adjoint's P-coupling uses C_d (C_d == C when undamped)
+    { // b += C_d Pz, damped: the adjoint's P-coupling uses C_d (C_d == C when undamped); from zero, then one add: the old expression's bits
+        RealVecX t = RealVecX::Zero(b.size());
+        add_C_d_product(obj, split.Pz, t, 1.0);
+        b += t;
+    }
 
     return b + dloss_dv + dloss_dv_t;
 }

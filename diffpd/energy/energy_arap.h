@@ -1,6 +1,7 @@
 #pragma once
 
 #include "core/diffpd_core.h"
+#include "energy/scatter.h"
 
 // ----------------
 //   ARAP TRIANGLES
@@ -81,8 +82,10 @@ struct ArapEnergy
     // b += scale * w * (R ghat^T) on the free vertices, minus the constant pinned-vertex coupling w gg_ac x_c.
     void add_forces(const RealVecX& x, const std::vector<Vec3>& pinned, RealVecX& b, Real scale) const
     {
-        for (const Tri& t : tris)
+        prepare_scatter(b.size() / 3);
+        scatter.run(b, [&](int ti, Vec3* v)
         {
+            const Tri& t = tris[ti];
             Mat3 X;
             for (int a = 0; a < 3; ++a)
                 X.col(a) = t.dof[a] >= 0 ? Vec3(x.segment<3>(3 * t.dof[a])) : pinned[-(t.dof[a] + 1)];
@@ -95,9 +98,10 @@ struct ArapEnergy
                 if (t.has_pinned)
                     for (int c = 0; c < 3; ++c)
                         if (t.dof[c] < 0) f -= t.gg(a, c) * X.col(c);
-                b.segment<3>(3 * t.dof[a]) += scale * t.w * f;
+                v[a] = scale * t.w * f;
             }
-        }
+            return true;
+        });
     }
 
     // Caches R (= p_i) and Gam = w dp/dq (6x6, vec order S11 S21 S31 S12 S22 S32) at x (= x+ of the step being differentiated):
@@ -135,8 +139,10 @@ struct ArapEnergy
     // out += (sum_t G^T Gam G) v: dS = [v_a v_b v_c] Ghat (pinned columns 0), dR = mat(Gam vec dS), out_a += (dR Ghat^T)_a.
     void add_jacobian_product(const RealVecX& v, RealVecX& out) const
     {
-        for (const Tri& t : tris)
+        prepare_scatter(out.size() / 3);
+        scatter.run(out, [&](int ti, Vec3* o)
         {
+            const Tri& t = tris[ti];
             Mat3 Y = Mat3::Zero();
             for (int a = 0; a < 3; ++a)
                 if (t.dof[a] >= 0) Y.col(a) = v.segment<3>(3 * t.dof[a]);
@@ -145,8 +151,9 @@ struct ArapEnergy
             Eigen::Matrix<Real, 6, 1> dR = t.Gam * Eigen::Map<const Eigen::Matrix<Real, 6, 1>>(dS.data());
             const Mat3 f = Eigen::Map<const Mat32>(dR.data()) * t.ghat.transpose();
             for (int a = 0; a < 3; ++a)
-                if (t.dof[a] >= 0) out.segment<3>(3 * t.dof[a]) += f.col(a);
-        }
+                if (t.dof[a] >= 0) o[a] = f.col(a);
+            return true;
+        });
     }
 
     // grad[kind] += dphi/dk for this step = A0 <Z Ghat, h (R - X- Ghat) - h2_eff V+ Ghat>_F (arap3.pdf, Sec. 5, written like the
@@ -202,5 +209,12 @@ struct ArapEnergy
             a22 + s, -a12,
             -a12,    a11 + s;
         return S * adj * inv;
+    }
+
+private:
+    mutable Scatter<3> scatter; // mutable: scratch of the const force / Jacobian products
+    void prepare_scatter(Index n_particles) const
+    {
+        scatter.build_if_needed((int)tris.size(), (int)n_particles, [&](int ti, int a) { return int(tris[ti].dof[a]); });
     }
 };

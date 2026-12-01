@@ -92,6 +92,7 @@ struct Object
     Real      damp_alpha = 0.0;        // 1/s, mass-proportional
     Real      damp_beta  = 0.0;        // s,   Laplacian-proportional
     SparseMat C_d;                     // C + h*D; only set by construct_pd_lhs
+    Eigen::SparseMatrix<Real, Eigen::RowMajor> C_d_rm; // row-major copy of C_d, for the threaded per-iteration products (add_C_d_product)
     std::unique_ptr<Cholesky> solver;  // factor of L_d (== L when undamped); heap-allocated so Object stays moveable
     GlobalSolve global_solve = GlobalSolve::ScalarAvx2; // set by build_cloth(AppConfig); read by construct_pd_lhs / solve_global
     std::unique_ptr<Cholesky> solver_scalar; // factor of the N x N block of L_d (global_solve != Full); `solver` is always factored (checks)

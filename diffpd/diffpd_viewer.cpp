@@ -3322,6 +3322,7 @@ void draw_config_fields(PanelCursor& cur, AppConfig& cfg, int& selected_collider
     static FloatTextState seam_k_state(cfg.cloth.seam_stiffness);
     static FloatTextState rail_k_state(cfg.cloth.rail_k), rail_spacer_k_state(cfg.cloth.rail_spacer_k);
     static bool edit_rail_stride = false;
+    static bool edit_cpu_threads = false;
     static FloatTextState size_x_state(cfg.cloth.size_x), size_y_state(cfg.cloth.size_y);
     static FloatTextState arap_k_state(cfg.arap_stiffness), target_arap_k_state(cfg.target_arap_stiffness);
     static FloatTextState arap_bend_state(cfg.arap_bend_stiffness), target_arap_bend_state(cfg.target_arap_bend_stiffness);
@@ -3643,6 +3644,7 @@ void draw_config_fields(PanelCursor& cur, AppConfig& cfg, int& selected_collider
     if (!ncp) cur.int_spinner("Solver Iters",    &cfg.solver.n_iters,          1, 1000, &edit_n_iters);
     if (backward) cur.int_spinner("Adjoint Iters", &cfg.solver.n_iters_adjoint, 1, 1000, &edit_n_iters_adjoint);
     if (!ncp) cur.int_spinner("Anderson m (0 off)", &cfg.solver.anderson_m, 0, 10, &edit_anderson_m);
+    cur.int_spinner("CPU Threads (0 auto)", &cfg.solver.cpu_threads, 0, 64, &edit_cpu_threads);
     cur.global_solve_field(cfg.solver.global_solve);
 
     cur.section("Extra Data");

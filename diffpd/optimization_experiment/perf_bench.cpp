@@ -12,7 +12,7 @@ namespace
 const Real kTol = 1e-8;
 const int  kCap = 3000;
 
-struct Variant { const char* name; GlobalSolve global_solve; };
+struct Variant { const char* name; int cpu_threads; GlobalSolve global_solve; };
 
 struct Result
 {
@@ -43,7 +43,7 @@ int main(int argc, char** argv)
     cfg.run_mode = RunMode::GuessTargetBackward; // settle with the target k
     cfg.solver.contact_method = ContactMethod::Impulse;
 
-    const std::vector<Variant> variants = { { "serial", GlobalSolve::ScalarAvx2 } };
+    const std::vector<Variant> variants = { { "serial", 1, GlobalSolve::ScalarAvx2 }, { "threads", 0, GlobalSolve::ScalarAvx2 } };
 
     settle_all(cfg, /*headless=*/true);
     settle_pose(cfg, /*headless=*/true);
@@ -59,7 +59,7 @@ int main(int argc, char** argv)
     };
     Tape target;
     {
-        AppConfig c = cfg; c.solver.global_solve = variants[0].global_solve;
+        AppConfig c = cfg; c.solver.cpu_threads = variants[0].cpu_threads; c.solver.global_solve = variants[0].global_solve;
         Object obj = build_run_cloth(c, kt);
         construct_pd_lhs(obj, dt);
         attach_waist(obj, world, c.start_frame());
@@ -71,7 +71,7 @@ int main(int argc, char** argv)
     for (int rep = 0; rep < reps; ++rep)
         for (size_t vi = 0; vi < variants.size(); ++vi)
         {
-            AppConfig c = cfg; c.solver.global_solve = variants[vi].global_solve;
+            AppConfig c = cfg; c.solver.cpu_threads = variants[vi].cpu_threads; c.solver.global_solve = variants[vi].global_solve;
             Result& r = res[vi];
             Object obj = build_run_cloth(c, kg);
             auto t0 = std::chrono::steady_clock::now();

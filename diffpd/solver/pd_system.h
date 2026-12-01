@@ -63,6 +63,7 @@ inline void construct_pd_lhs(Object& obj, Real dt)
     M_sp.setFromTriplets(triplets_M.begin(), triplets_M.end());
 
     obj.C_d = (1.0 + obj.damp_beta / dt) * obj.C + (dt * obj.damp_alpha) * M_sp;
+    obj.C_d_rm = obj.C_d;
     const SparseMat L_d = M_sp + obj.C_d;
 
     obj.solver = std::make_unique<Cholesky>();
@@ -169,6 +170,17 @@ inline RealVecX solve_global(const Object& obj, const RealVecX& g)
     llt_solve_inplace<3>(ch.matrixL().nestedExpression(), y.data());
     y = ch.permutationPinv() * y;
     return Eigen::Map<const RealVecX>(y.data(), g.size());
+}
+
+// y += s C_d x (s = +-1), threaded over the rows of obj.C_d_rm, each y_i accumulated term by term in column order: the order of
+// Eigen's column-major kernel the code used before, so the bits are unchanged (Eigen's row-major kernel splits a row into two
+// interleaved sums). Eigen ran y = a - A x as y = a; y -= A x, but y += A x as t = A x (from 0); y += t: callers mimic that.
+inline void add_C_d_product(const Object& obj, const RealVecX& x, RealVecX& y, Real s)
+{
+    const auto& A = obj.C_d_rm;
+    #pragma omp parallel for schedule(static) if (A.rows() > 3000)
+    for (int i = 0; i < (int)A.rows(); ++i)
+        for (Eigen::SparseMatrix<Real, Eigen::RowMajor>::InnerIterator it(A, i); it; ++it) y[i] += it.value() * (s * x[it.col()]);
 }
 
 // L_x_minus = obj.L * x_minus: constant over the iterations of a step (x_minus is the position at its start), so the caller computes it once.

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "core/diffpd_core.h"
+#include "energy/scatter.h"
 
 // ----------------
 //  HINGE BENDING
@@ -95,9 +96,11 @@ struct HingeEnergy
     // b += scale * w * (ghat_a p) on the free vertices, minus the constant pinned-vertex coupling w gg_ac x_c.
     void add_forces(const RealVecX& x, const std::vector<Vec3>& pinned, RealVecX& b, Real scale) const
     {
-        for (const Elem& e : elems)
+        prepare_scatter(b.size() / 3);
+        scatter.run(b, [&](int ei, Vec3* v)
         {
-            if (e.l0 == 0.0 && !e.has_pinned) continue; // flat rest, all free: p = 0 and no pinned term, the force is exactly 0
+            const Elem& e = elems[ei];
+            if (e.l0 == 0.0 && !e.has_pinned) return false; // flat rest, all free: p = 0 and no pinned term, the force is exactly 0
             Vec3 X[4];
             for (int a = 0; a < 4; ++a)
                 X[a] = e.dof[a] >= 0 ? Vec3(x.segment<3>(3 * e.dof[a])) : pinned[-(e.dof[a] + 1)];
@@ -116,9 +119,10 @@ struct HingeEnergy
                 Vec3 f = e.ghat[a] * p;
                 for (int c = 0; c < 4; ++c)
                     if (e.dof[c] < 0) f -= e.gg(a, c) * X[c];
-                b.segment<3>(3 * e.dof[a]) += scale * e.w * f;
+                v[a] = scale * e.w * f;
             }
-        }
+            return true;
+        });
     }
 
     // Caches p, s = S/||S|| and coef = w l0/||S|| at x (= x+ of the step being differentiated), so that
@@ -141,16 +145,19 @@ struct HingeEnergy
     // out += (sum_e G^T Gamma G) v: dS = sum_a ghat_a v_a (pinned 0), out_a += ghat_a coef (dS - s (s.dS)).
     void add_jacobian_product(const RealVecX& v, RealVecX& out) const
     {
-        for (const Elem& e : elems)
+        prepare_scatter(out.size() / 3);
+        scatter.run(out, [&](int ei, Vec3* o)
         {
-            if (e.coef == 0.0) continue; // Gamma = 0 (flat rest)
+            const Elem& e = elems[ei];
+            if (e.coef == 0.0) return false; // Gamma = 0 (flat rest)
             Vec3 dS = Vec3::Zero();
             for (int a = 0; a < 4; ++a)
                 if (e.dof[a] >= 0) dS += e.ghat[a] * v.segment<3>(3 * e.dof[a]);
             const Vec3 r = e.coef * (dS - e.s * e.s.dot(dS));
             for (int a = 0; a < 4; ++a)
-                if (e.dof[a] >= 0) out.segment<3>(3 * e.dof[a]) += e.ghat[a] * r;
-        }
+                if (e.dof[a] >= 0) o[a] = e.ghat[a] * r;
+            return true;
+        });
     }
 
     // grad[kind] += dphi/dk for this step = c <Gz, h (p - S-) - h2_eff Gv+> (arap3.pdf Sec. 5 pattern, dw/dk = c).
@@ -172,6 +179,12 @@ struct HingeEnergy
     }
 
 private:
+    mutable Scatter<4> scatter; // mutable: scratch of the const force / Jacobian products
+    void prepare_scatter(Index n_particles) const
+    {
+        scatter.build_if_needed((int)elems.size(), (int)n_particles, [&](int ei, int a) { return int(elems[ei].dof[a]); });
+    }
+
     // S = sum_a ghat_a x_a with the pinned vertices read from `pinned`.
     static Vec3 stencil(const Elem& e, const RealVecX& x, const std::vector<Vec3>& pinned)
     {

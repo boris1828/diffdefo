@@ -7,6 +7,7 @@
 #include "cloth/build.h"
 #include "collision/world_spec.h"
 #include "solver/settings.h"
+#include <omp.h>
 
 #include <iomanip>
 #include <sstream>
@@ -143,6 +144,8 @@ inline Object build_cloth(const AppConfig& cfg, const Stiffness& stiffness, Vec3
     obj.damp_alpha = cfg.solver.damping_enabled ? cfg.solver.damping_alpha : 0.0;
     obj.damp_beta  = cfg.solver.damping_enabled ? cfg.solver.damping_beta  : 0.0;
     obj.global_solve = cfg.solver.global_solve;
+    static const int omp_default = omp_get_max_threads(); // OMP_NUM_THREADS or all cores, captured before the first override
+    omp_set_num_threads(cfg.solver.cpu_threads > 0 ? cfg.solver.cpu_threads : omp_default); // process-global: one run at a time
     return obj;
 }
 
