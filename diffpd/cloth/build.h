@@ -125,7 +125,7 @@ struct ClothSpec
 
     bool use_tri() const { return mesh_gen == MeshGen::Tri || cloth_type == ClothType::Pattern; }
     bool use_arap() const { return use_tri() && tri_energy == TriEnergy::ARAP; }
-    Real tri_edge() const { return std::max(tri_h, 0.02); } // edge length h of the generated mesh, floored
+    Real tri_edge() const { return std::max(tri_h, 0.01); } // edge length h of the generated mesh, floored
     // The cone chart rejects cylinders (|dr| < 1e-3), degenerate sizes and an h that leaves fewer than 6 samples on a ring;
     // the rectangle chart needs at least 3 segments per edge.
     bool tri_ok() const; // defined below, after tri_surface_for
