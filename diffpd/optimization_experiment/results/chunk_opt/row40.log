@@ -1,0 +1,4614 @@
+[skinned] SMPLX-male_simple: 4274 vertices, 8544 triangles, 55 bones, 241 frames
+step 0/360  contacts=0 (added in iters=0) unresolved=0
+step 10/360  contacts=0 (added in iters=0) unresolved=0
+step 20/360  contacts=0 (added in iters=0) unresolved=0
+step 30/360  contacts=0 (added in iters=0) unresolved=0
+step 40/360  contacts=0 (added in iters=0) unresolved=0
+step 50/360  contacts=0 (added in iters=0) unresolved=0
+step 60/360  contacts=0 (added in iters=0) unresolved=0
+step 70/360  contacts=0 (added in iters=0) unresolved=0
+step 80/360  contacts=0 (added in iters=0) unresolved=0
+step 90/360  contacts=0 (added in iters=0) unresolved=0
+step 100/360  contacts=1 (added in iters=0) unresolved=0
+step 110/360  contacts=6 (added in iters=0) unresolved=0
+step 120/360  contacts=20 (added in iters=0) unresolved=0
+step 130/360  contacts=23 (added in iters=0) unresolved=0
+step 140/360  contacts=25 (added in iters=0) unresolved=0
+step 150/360  contacts=23 (added in iters=0) unresolved=0
+step 160/360  contacts=18 (added in iters=0) unresolved=0
+step 170/360  contacts=14 (added in iters=0) unresolved=0
+step 180/360  contacts=6 (added in iters=0) unresolved=0
+step 190/360  contacts=0 (added in iters=0) unresolved=0
+step 200/360  contacts=30 (added in iters=0) unresolved=0
+step 210/360  contacts=65 (added in iters=0) unresolved=0
+step 220/360  contacts=84 (added in iters=0) unresolved=0
+step 230/360  contacts=106 (added in iters=0) unresolved=0
+step 240/360  contacts=118 (added in iters=0) unresolved=0
+step 250/360  contacts=115 (added in iters=0) unresolved=0
+step 260/360  contacts=191 (added in iters=0) unresolved=0
+step 270/360  contacts=274 (added in iters=0) unresolved=0
+step 280/360  contacts=410 (added in iters=0) unresolved=0
+step 290/360  contacts=524 (added in iters=0) unresolved=0
+step 300/360  contacts=597 (added in iters=0) unresolved=0
+step 310/360  contacts=587 (added in iters=0) unresolved=0
+step 320/360  contacts=523 (added in iters=0) unresolved=0
+step 330/360  contacts=571 (added in iters=0) unresolved=0
+step 340/360  contacts=605 (added in iters=0) unresolved=0
+step 350/360  contacts=610 (added in iters=0) unresolved=0
+[settle] total contacts=57821 (added in iters=0) total unresolved=0 (0%)
+step 0/360  contacts=562 (added in iters=0) unresolved=0
+step 10/360  contacts=542 (added in iters=0) unresolved=0
+step 20/360  contacts=532 (added in iters=0) unresolved=0
+step 30/360  contacts=545 (added in iters=0) unresolved=0
+step 40/360  contacts=543 (added in iters=0) unresolved=0
+step 50/360  contacts=529 (added in iters=0) unresolved=0
+step 60/360  contacts=517 (added in iters=0) unresolved=0
+step 70/360  contacts=504 (added in iters=0) unresolved=0
+step 80/360  contacts=518 (added in iters=0) unresolved=0
+step 90/360  contacts=511 (added in iters=0) unresolved=0
+step 100/360  contacts=520 (added in iters=0) unresolved=0
+step 110/360  contacts=524 (added in iters=0) unresolved=0
+step 120/360  contacts=544 (added in iters=0) unresolved=0
+step 130/360  contacts=552 (added in iters=0) unresolved=0
+step 140/360  contacts=557 (added in iters=0) unresolved=0
+step 150/360  contacts=568 (added in iters=0) unresolved=0
+step 160/360  contacts=547 (added in iters=0) unresolved=0
+step 170/360  contacts=541 (added in iters=0) unresolved=0
+step 180/360  contacts=536 (added in iters=0) unresolved=0
+step 190/360  contacts=534 (added in iters=0) unresolved=0
+step 200/360  contacts=537 (added in iters=0) unresolved=0
+step 210/360  contacts=538 (added in iters=0) unresolved=0
+step 220/360  contacts=545 (added in iters=0) unresolved=0
+step 230/360  contacts=570 (added in iters=0) unresolved=0
+step 240/360  contacts=595 (added in iters=0) unresolved=0
+step 250/360  contacts=633 (added in iters=0) unresolved=0
+step 260/360  contacts=677 (added in iters=0) unresolved=0
+step 270/360  contacts=676 (added in iters=0) unresolved=0
+step 280/360  contacts=702 (added in iters=0) unresolved=0
+step 290/360  contacts=713 (added in iters=0) unresolved=0
+step 300/360  contacts=718 (added in iters=0) unresolved=0
+step 310/360  contacts=722 (added in iters=0) unresolved=0
+step 320/360  contacts=728 (added in iters=0) unresolved=0
+step 330/360  contacts=725 (added in iters=0) unresolved=0
+step 340/360  contacts=718 (added in iters=0) unresolved=0
+step 350/360  contacts=710 (added in iters=0) unresolved=0
+[settle] total contacts=213049 (added in iters=0) total unresolved=0 (0%)
+[settle] Settling seams: 720 steps, max speed 0.0604544 m/s, projected 90 particles out of the colliders
+[skinned] SMPLX-male_simple: 4274 vertices, 8544 triangles, 55 bones, 241 frames
+step 0/540  contacts=712 (added in iters=0) unresolved=0
+step 10/540  contacts=870 (added in iters=0) unresolved=0
+step 20/540  contacts=1051 (added in iters=0) unresolved=0
+step 30/540  contacts=1161 (added in iters=0) unresolved=0
+step 40/540  contacts=1121 (added in iters=0) unresolved=0
+step 50/540  contacts=1092 (added in iters=0) unresolved=0
+step 60/540  contacts=1066 (added in iters=0) unresolved=0
+step 70/540  contacts=1129 (added in iters=0) unresolved=0
+step 80/540  contacts=1121 (added in iters=0) unresolved=0
+step 90/540  contacts=1094 (added in iters=0) unresolved=0
+step 100/540  contacts=1059 (added in iters=0) unresolved=0
+step 110/540  contacts=1076 (added in iters=0) unresolved=0
+step 120/540  contacts=1116 (added in iters=0) unresolved=0
+step 130/540  contacts=1129 (added in iters=0) unresolved=0
+step 140/540  contacts=1117 (added in iters=0) unresolved=0
+step 150/540  contacts=1078 (added in iters=0) unresolved=0
+step 160/540  contacts=1052 (added in iters=0) unresolved=0
+step 170/540  contacts=1075 (added in iters=0) unresolved=0
+step 180/540  contacts=1110 (added in iters=0) unresolved=0
+step 190/540  contacts=1108 (added in iters=0) unresolved=0
+step 200/540  contacts=1097 (added in iters=0) unresolved=0
+step 210/540  contacts=1078 (added in iters=0) unresolved=0
+step 220/540  contacts=1071 (added in iters=0) unresolved=0
+step 230/540  contacts=1087 (added in iters=0) unresolved=0
+step 240/540  contacts=1095 (added in iters=0) unresolved=0
+step 250/540  contacts=1094 (added in iters=0) unresolved=0
+step 260/540  contacts=1092 (added in iters=0) unresolved=0
+step 270/540  contacts=1085 (added in iters=0) unresolved=0
+step 280/540  contacts=1079 (added in iters=0) unresolved=0
+step 290/540  contacts=1087 (added in iters=0) unresolved=0
+step 300/540  contacts=1094 (added in iters=0) unresolved=0
+step 310/540  contacts=1087 (added in iters=0) unresolved=0
+step 320/540  contacts=1090 (added in iters=0) unresolved=0
+step 330/540  contacts=1087 (added in iters=0) unresolved=0
+step 340/540  contacts=1086 (added in iters=0) unresolved=0
+step 350/540  contacts=1089 (added in iters=0) unresolved=0
+step 360/540  contacts=1088 (added in iters=0) unresolved=0
+step 370/540  contacts=1079 (added in iters=0) unresolved=0
+step 380/540  contacts=1081 (added in iters=0) unresolved=0
+step 390/540  contacts=1084 (added in iters=0) unresolved=0
+step 400/540  contacts=1086 (added in iters=0) unresolved=0
+step 410/540  contacts=1085 (added in iters=0) unresolved=0
+step 420/540  contacts=1082 (added in iters=0) unresolved=0
+step 430/540  contacts=1076 (added in iters=0) unresolved=0
+step 440/540  contacts=1080 (added in iters=0) unresolved=0
+step 450/540  contacts=1081 (added in iters=0) unresolved=0
+step 460/540  contacts=1080 (added in iters=0) unresolved=0
+step 470/540  contacts=1081 (added in iters=0) unresolved=0
+step 480/540  contacts=1079 (added in iters=0) unresolved=0
+step 490/540  contacts=1081 (added in iters=0) unresolved=0
+step 500/540  contacts=1081 (added in iters=0) unresolved=0
+step 510/540  contacts=1084 (added in iters=0) unresolved=0
+step 520/540  contacts=1085 (added in iters=0) unresolved=0
+step 530/540  contacts=1084 (added in iters=0) unresolved=0
+[settle] total contacts=583908 (added in iters=0) total unresolved=0 (0%)
+[settle] Settling cloth: 540 steps, max speed 0.0297994 m/s, projected 352 particles out of the colliders
+[skinned] SMPLX-male_simple: 4274 vertices, 8544 triangles, 55 bones, 241 frames
+step 0/180  contacts=1082 (added in iters=0)
+step 10/180  contacts=1081 (added in iters=0)
+step 20/180  contacts=1079 (added in iters=0)
+step 30/180  contacts=1091 (added in iters=0)
+step 40/180  contacts=1096 (added in iters=0)
+step 50/180  contacts=1090 (added in iters=0)
+step 60/180  contacts=1086 (added in iters=0)
+step 70/180  contacts=1074 (added in iters=0)
+step 80/180  contacts=1055 (added in iters=0)
+step 90/180  contacts=1049 (added in iters=0)
+step 100/180  contacts=1032 (added in iters=0)
+step 110/180  contacts=1037 (added in iters=0)
+step 120/180  contacts=1032 (added in iters=0)
+step 130/180  contacts=1040 (added in iters=0)
+step 140/180  contacts=1026 (added in iters=0)
+step 150/180  contacts=1029 (added in iters=0)
+step 160/180  contacts=1026 (added in iters=0)
+step 170/180  contacts=1025 (added in iters=0)
+[settle] total contacts=189934 (added in iters=0)
+[settle] Settling pose: 180 steps to frame 60, max speed 0.246254 m/s
+[skinned] SMPLX-male_simple: 4274 vertices, 8544 triangles, 55 bones, 241 frames
+step 0/180  contacts=809 (added in iters=0)
+step 10/180  contacts=1200 (added in iters=0)
+step 20/180  contacts=1409 (added in iters=0)
+step 30/180  contacts=1329 (added in iters=0)
+step 40/180  contacts=1213 (added in iters=0)
+step 50/180  contacts=1186 (added in iters=0)
+step 60/180  contacts=1166 (added in iters=0)
+step 70/180  contacts=1097 (added in iters=0)
+step 80/180  contacts=1057 (added in iters=0)
+step 90/180  contacts=1079 (added in iters=0)
+step 100/180  contacts=1036 (added in iters=0)
+step 110/180  contacts=1018 (added in iters=0)
+step 120/180  contacts=1030 (added in iters=0)
+step 130/180  contacts=1118 (added in iters=0)
+step 140/180  contacts=1130 (added in iters=0)
+step 150/180  contacts=1102 (added in iters=0)
+step 160/180  contacts=1139 (added in iters=0)
+step 170/180  contacts=1116 (added in iters=0)
+[chunk_opt] total contacts=203851 (added in iters=0)
+[opt] row 40: 180 steps = 3 chunks of 60, target theta (8, 0.02, 0.3)
+step 0/60  contacts=809 (added in iters=0)
+step 10/60  contacts=1200 (added in iters=0)
+step 20/60  contacts=1409 (added in iters=0)
+step 30/60  contacts=1329 (added in iters=0)
+step 40/60  contacts=1213 (added in iters=0)
+step 50/60  contacts=1186 (added in iters=0)
+[chunk_opt] total contacts=73423 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1166 (added in iters=0)
+step 10/60  contacts=1097 (added in iters=0)
+step 20/60  contacts=1057 (added in iters=0)
+step 30/60  contacts=1079 (added in iters=0)
+step 40/60  contacts=1036 (added in iters=0)
+step 50/60  contacts=1018 (added in iters=0)
+[chunk_opt] total contacts=63963 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1118 (added in iters=0)
+step 20/60  contacts=1130 (added in iters=0)
+step 30/60  contacts=1102 (added in iters=0)
+step 40/60  contacts=1139 (added in iters=0)
+step 50/60  contacts=1116 (added in iters=0)
+[chunk_opt] total contacts=66465 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+[opt] windowed loss at the target theta (must be 0): 0.000e+00
+step 0/60  contacts=815 (added in iters=0)
+step 10/60  contacts=1196 (added in iters=0)
+step 20/60  contacts=1414 (added in iters=0)
+step 30/60  contacts=1325 (added in iters=0)
+step 40/60  contacts=1211 (added in iters=0)
+step 50/60  contacts=1184 (added in iters=0)
+[chunk_opt] total contacts=73385 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1088 (added in iters=0)
+step 10/60  contacts=1089 (added in iters=0)
+step 20/60  contacts=1063 (added in iters=0)
+step 30/60  contacts=1077 (added in iters=0)
+step 40/60  contacts=1040 (added in iters=0)
+step 50/60  contacts=1033 (added in iters=0)
+[chunk_opt] total contacts=63765 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=967 (added in iters=0)
+step 10/60  contacts=1063 (added in iters=0)
+step 20/60  contacts=1125 (added in iters=0)
+step 30/60  contacts=1105 (added in iters=0)
+step 40/60  contacts=1138 (added in iters=0)
+step 50/60  contacts=1113 (added in iters=0)
+[chunk_opt] total contacts=65507 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+[opt] noise 3.0 mm per particle; loss at the target theta and true v (the noise floor): 5.839e-04
+[opt] log /home/matteo/diffdefo/diffpd/optimization_experiment/results/chunk_opt/row40.csv
+[opt] velocity optimizer joint L-BFGS (theta + v), free-particle curvature lambda 2.5333e-04 (GD step 1/lambda 3.9475e+03)
+step 0/60  contacts=832 (added in iters=0)
+step 10/60  contacts=1268 (added in iters=0)
+step 20/60  contacts=1250 (added in iters=0)
+step 30/60  contacts=1203 (added in iters=0)
+step 40/60  contacts=1162 (added in iters=0)
+step 50/60  contacts=1211 (added in iters=0)
+[chunk_opt] total contacts=71807 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1039 (added in iters=0)
+step 10/60  contacts=1087 (added in iters=0)
+step 20/60  contacts=1104 (added in iters=0)
+step 30/60  contacts=1073 (added in iters=0)
+step 40/60  contacts=1033 (added in iters=0)
+step 50/60  contacts=1040 (added in iters=0)
+[chunk_opt] total contacts=64298 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=935 (added in iters=0)
+step 10/60  contacts=1092 (added in iters=0)
+step 20/60  contacts=1143 (added in iters=0)
+step 30/60  contacts=1136 (added in iters=0)
+step 40/60  contacts=1189 (added in iters=0)
+step 50/60  contacts=1148 (added in iters=0)
+[chunk_opt] total contacts=67748 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+[opt] it   0 ev   0  L 7.7227e-03 (P 0.00e+00)  theta (16, 0.01, 0.6)  rel err (+1.00e+00, -5.00e-01, +1.00e+00)  |g_u| 1.03e-02  dv0 5.04e-01/7.27e-01  dv@frame 3.44e-01/2.36e-01 (free/contact)  fwd 21s bwd 16s  iters fwd 508/1000 adj 409/1000 (mean/max) capped 34
+step 0/60  contacts=829 (added in iters=0)
+step 10/60  contacts=1265 (added in iters=0)
+step 20/60  contacts=1273 (added in iters=0)
+step 30/60  contacts=1217 (added in iters=0)
+step 40/60  contacts=1139 (added in iters=0)
+step 50/60  contacts=1219 (added in iters=0)
+[chunk_opt] total contacts=71840 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1038 (added in iters=0)
+step 10/60  contacts=1097 (added in iters=0)
+step 20/60  contacts=1096 (added in iters=0)
+step 30/60  contacts=1079 (added in iters=0)
+step 40/60  contacts=1036 (added in iters=0)
+step 50/60  contacts=1040 (added in iters=0)
+[chunk_opt] total contacts=64378 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1109 (added in iters=0)
+step 20/60  contacts=1143 (added in iters=0)
+step 30/60  contacts=1124 (added in iters=0)
+step 40/60  contacts=1180 (added in iters=0)
+step 50/60  contacts=1180 (added in iters=0)
+[chunk_opt] total contacts=67886 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+[opt] it   1 ev   1  L 6.5912e-03 (P 0.00e+00)  theta (14.553, 0.010019, 0.5632)  rel err (+8.19e-01, -4.99e-01, +8.77e-01)  |g_u| 1.11e-02  dv0 5.09e-01/7.27e-01  dv@frame 3.22e-01/2.26e-01 (free/contact)  fwd 21s bwd 18s  iters fwd 481/1000 adj 440/1000 (mean/max) capped 26
+step 0/60  contacts=829 (added in iters=0)
+step 10/60  contacts=1266 (added in iters=0)
+step 20/60  contacts=1300 (added in iters=0)
+step 30/60  contacts=1237 (added in iters=0)
+step 40/60  contacts=1148 (added in iters=0)
+step 50/60  contacts=1223 (added in iters=0)
+[chunk_opt] total contacts=72771 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1037 (added in iters=0)
+step 10/60  contacts=1102 (added in iters=0)
+step 20/60  contacts=1095 (added in iters=0)
+step 30/60  contacts=1080 (added in iters=0)
+step 40/60  contacts=1041 (added in iters=0)
+step 50/60  contacts=1021 (added in iters=0)
+[chunk_opt] total contacts=64158 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=935 (added in iters=0)
+step 10/60  contacts=1106 (added in iters=0)
+step 20/60  contacts=1155 (added in iters=0)
+step 30/60  contacts=1132 (added in iters=0)
+step 40/60  contacts=1155 (added in iters=0)
+step 50/60  contacts=1161 (added in iters=0)
+[chunk_opt] total contacts=67670 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+[opt] it   2 ev   2  L 4.8630e-03 (P 0.00e+00)  theta (12.517, 0.010049, 0.5217)  rel err (+5.65e-01, -4.98e-01, +7.39e-01)  |g_u| 9.76e-03  dv0 5.12e-01/7.27e-01  dv@frame 2.92e-01/2.11e-01 (free/contact)  fwd 23s bwd 19s  iters fwd 456/1000 adj 426/1000 (mean/max) capped 25
+step 0/60  contacts=834 (added in iters=0)
+step 10/60  contacts=1002 (added in iters=0)
+step 20/60  contacts=1072 (added in iters=0)
+step 30/60  contacts=1296 (added in iters=0)
+step 40/60  contacts=1475 (added in iters=0)
+step 50/60  contacts=1239 (added in iters=0)
+[chunk_opt] total contacts=70623 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1029 (added in iters=0)
+step 10/60  contacts=1077 (added in iters=0)
+step 20/60  contacts=1025 (added in iters=0)
+step 30/60  contacts=937 (added in iters=0)
+step 40/60  contacts=1007 (added in iters=0)
+step 50/60  contacts=1011 (added in iters=0)
+[chunk_opt] total contacts=60421 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=937 (added in iters=0)
+step 10/60  contacts=978 (added in iters=0)
+step 20/60  contacts=1021 (added in iters=0)
+step 30/60  contacts=976 (added in iters=0)
+step 40/60  contacts=979 (added in iters=0)
+step 50/60  contacts=851 (added in iters=0)
+[chunk_opt] total contacts=55669 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=836 (added in iters=0)
+step 10/60  contacts=1151 (added in iters=0)
+step 20/60  contacts=1342 (added in iters=0)
+step 30/60  contacts=1431 (added in iters=0)
+step 40/60  contacts=1293 (added in iters=0)
+step 50/60  contacts=1166 (added in iters=0)
+[chunk_opt] total contacts=74203 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1129 (added in iters=0)
+step 20/60  contacts=1058 (added in iters=0)
+step 30/60  contacts=1086 (added in iters=0)
+step 40/60  contacts=1130 (added in iters=0)
+step 50/60  contacts=1120 (added in iters=0)
+[chunk_opt] total contacts=66032 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=935 (added in iters=0)
+step 10/60  contacts=1075 (added in iters=0)
+step 20/60  contacts=1084 (added in iters=0)
+step 30/60  contacts=1096 (added in iters=0)
+step 40/60  contacts=1151 (added in iters=0)
+step 50/60  contacts=1090 (added in iters=0)
+[chunk_opt] total contacts=64967 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=835 (added in iters=0)
+step 10/60  contacts=1216 (added in iters=0)
+step 20/60  contacts=1376 (added in iters=0)
+step 30/60  contacts=1285 (added in iters=0)
+step 40/60  contacts=1215 (added in iters=0)
+step 50/60  contacts=1191 (added in iters=0)
+[chunk_opt] total contacts=73598 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1125 (added in iters=0)
+step 20/60  contacts=1070 (added in iters=0)
+step 30/60  contacts=1099 (added in iters=0)
+step 40/60  contacts=1081 (added in iters=0)
+step 50/60  contacts=1055 (added in iters=0)
+[chunk_opt] total contacts=65087 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=934 (added in iters=0)
+step 10/60  contacts=1103 (added in iters=0)
+step 20/60  contacts=1138 (added in iters=0)
+step 30/60  contacts=1133 (added in iters=0)
+step 40/60  contacts=1145 (added in iters=0)
+step 50/60  contacts=1111 (added in iters=0)
+[chunk_opt] total contacts=66647 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+[opt] it   3 ev   5  L 1.1561e-03 (P 0.00e+00)  theta (8.5278, 0.010114, 0.3988)  rel err (+6.60e-02, -4.94e-01, +3.29e-01)  |g_u| 6.23e-03  dv0 5.25e-01/7.28e-01  dv@frame 2.43e-01/1.89e-01 (free/contact)  fwd 20s bwd 21s  iters fwd 464/1000 adj 526/1000 (mean/max) capped 37
+step 0/60  contacts=834 (added in iters=0)
+step 10/60  contacts=1082 (added in iters=0)
+step 20/60  contacts=1273 (added in iters=0)
+step 30/60  contacts=1547 (added in iters=0)
+step 40/60  contacts=1180 (added in iters=0)
+step 50/60  contacts=1067 (added in iters=0)
+[chunk_opt] total contacts=71430 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1111 (added in iters=0)
+step 20/60  contacts=1025 (added in iters=0)
+step 30/60  contacts=1085 (added in iters=0)
+step 40/60  contacts=1242 (added in iters=0)
+step 50/60  contacts=1289 (added in iters=0)
+[chunk_opt] total contacts=68031 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=935 (added in iters=0)
+step 10/60  contacts=1056 (added in iters=0)
+step 20/60  contacts=1037 (added in iters=0)
+step 30/60  contacts=1061 (added in iters=0)
+step 40/60  contacts=1068 (added in iters=0)
+step 50/60  contacts=1025 (added in iters=0)
+[chunk_opt] total contacts=62220 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=833 (added in iters=0)
+step 10/60  contacts=1160 (added in iters=0)
+step 20/60  contacts=1368 (added in iters=0)
+step 30/60  contacts=1383 (added in iters=0)
+step 40/60  contacts=1228 (added in iters=0)
+step 50/60  contacts=1127 (added in iters=0)
+[chunk_opt] total contacts=73254 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1121 (added in iters=0)
+step 20/60  contacts=1067 (added in iters=0)
+step 30/60  contacts=1099 (added in iters=0)
+step 40/60  contacts=1125 (added in iters=0)
+step 50/60  contacts=1119 (added in iters=0)
+[chunk_opt] total contacts=65929 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=933 (added in iters=0)
+step 10/60  contacts=1077 (added in iters=0)
+step 20/60  contacts=1091 (added in iters=0)
+step 30/60  contacts=1104 (added in iters=0)
+step 40/60  contacts=1133 (added in iters=0)
+step 50/60  contacts=1091 (added in iters=0)
+[chunk_opt] total contacts=64884 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=834 (added in iters=0)
+step 10/60  contacts=1192 (added in iters=0)
+step 20/60  contacts=1381 (added in iters=0)
+step 30/60  contacts=1349 (added in iters=0)
+step 40/60  contacts=1244 (added in iters=0)
+step 50/60  contacts=1178 (added in iters=0)
+[chunk_opt] total contacts=73939 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1118 (added in iters=0)
+step 20/60  contacts=1064 (added in iters=0)
+step 30/60  contacts=1097 (added in iters=0)
+step 40/60  contacts=1109 (added in iters=0)
+step 50/60  contacts=1084 (added in iters=0)
+[chunk_opt] total contacts=65207 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=935 (added in iters=0)
+step 10/60  contacts=1092 (added in iters=0)
+step 20/60  contacts=1116 (added in iters=0)
+step 30/60  contacts=1105 (added in iters=0)
+step 40/60  contacts=1157 (added in iters=0)
+step 50/60  contacts=1107 (added in iters=0)
+[chunk_opt] total contacts=65751 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+[opt] it   4 ev   8  L 8.3297e-04 (P 0.00e+00)  theta (7.5443, 0.010143, 0.2969)  rel err (-5.70e-02, -4.93e-01, -1.05e-02)  |g_u| 3.72e-03  dv0 5.30e-01/7.28e-01  dv@frame 2.37e-01/1.92e-01 (free/contact)  fwd 16s bwd 22s  iters fwd 356/1000 adj 551/1000 (mean/max) capped 14
+step 0/60  contacts=834 (added in iters=0)
+step 10/60  contacts=1203 (added in iters=0)
+step 20/60  contacts=1392 (added in iters=0)
+step 30/60  contacts=1312 (added in iters=0)
+step 40/60  contacts=1242 (added in iters=0)
+step 50/60  contacts=1181 (added in iters=0)
+[chunk_opt] total contacts=73879 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1114 (added in iters=0)
+step 20/60  contacts=1064 (added in iters=0)
+step 30/60  contacts=1083 (added in iters=0)
+step 40/60  contacts=1104 (added in iters=0)
+step 50/60  contacts=1062 (added in iters=0)
+[chunk_opt] total contacts=65038 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1092 (added in iters=0)
+step 20/60  contacts=1127 (added in iters=0)
+step 30/60  contacts=1116 (added in iters=0)
+step 40/60  contacts=1163 (added in iters=0)
+step 50/60  contacts=1116 (added in iters=0)
+[chunk_opt] total contacts=66183 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+[opt] it   5 ev   9  L 7.1854e-04 (P 0.00e+00)  theta (8.0205, 0.010146, 0.3196)  rel err (+2.57e-03, -4.93e-01, +6.53e-02)  |g_u| 1.60e-03  dv0 5.28e-01/7.28e-01  dv@frame 2.37e-01/1.89e-01 (free/contact)  fwd 18s bwd 20s  iters fwd 396/1000 adj 514/1000 (mean/max) capped 19
+step 0/60  contacts=833 (added in iters=0)
+step 10/60  contacts=1197 (added in iters=0)
+step 20/60  contacts=1388 (added in iters=0)
+step 30/60  contacts=1313 (added in iters=0)
+step 40/60  contacts=1236 (added in iters=0)
+step 50/60  contacts=1180 (added in iters=0)
+[chunk_opt] total contacts=73787 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1110 (added in iters=0)
+step 20/60  contacts=1069 (added in iters=0)
+step 30/60  contacts=1078 (added in iters=0)
+step 40/60  contacts=1096 (added in iters=0)
+step 50/60  contacts=1059 (added in iters=0)
+[chunk_opt] total contacts=65007 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1096 (added in iters=0)
+step 20/60  contacts=1127 (added in iters=0)
+step 30/60  contacts=1113 (added in iters=0)
+step 40/60  contacts=1164 (added in iters=0)
+step 50/60  contacts=1115 (added in iters=0)
+[chunk_opt] total contacts=66074 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+[opt] it   6 ev  10  L 7.1017e-04 (P 0.00e+00)  theta (8.0176, 0.010157, 0.3043)  rel err (+2.21e-03, -4.92e-01, +1.42e-02)  |g_u| 2.41e-03  dv0 5.27e-01/7.27e-01  dv@frame 2.36e-01/1.89e-01 (free/contact)  fwd 16s bwd 21s  iters fwd 359/1000 adj 527/1000 (mean/max) capped 13
+step 0/60  contacts=826 (added in iters=0)
+step 10/60  contacts=1177 (added in iters=0)
+step 20/60  contacts=1386 (added in iters=0)
+step 30/60  contacts=1339 (added in iters=0)
+step 40/60  contacts=1176 (added in iters=0)
+step 50/60  contacts=1156 (added in iters=0)
+[chunk_opt] total contacts=72937 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1033 (added in iters=0)
+step 10/60  contacts=1115 (added in iters=0)
+step 20/60  contacts=1066 (added in iters=0)
+step 30/60  contacts=1097 (added in iters=0)
+step 40/60  contacts=1124 (added in iters=0)
+step 50/60  contacts=1090 (added in iters=0)
+[chunk_opt] total contacts=65498 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=937 (added in iters=0)
+step 10/60  contacts=1096 (added in iters=0)
+step 20/60  contacts=1096 (added in iters=0)
+step 30/60  contacts=1102 (added in iters=0)
+step 40/60  contacts=1135 (added in iters=0)
+step 50/60  contacts=1103 (added in iters=0)
+[chunk_opt] total contacts=65323 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=830 (added in iters=0)
+step 10/60  contacts=1193 (added in iters=0)
+step 20/60  contacts=1392 (added in iters=0)
+step 30/60  contacts=1318 (added in iters=0)
+step 40/60  contacts=1230 (added in iters=0)
+step 50/60  contacts=1159 (added in iters=0)
+[chunk_opt] total contacts=73362 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1112 (added in iters=0)
+step 20/60  contacts=1065 (added in iters=0)
+step 30/60  contacts=1089 (added in iters=0)
+step 40/60  contacts=1106 (added in iters=0)
+step 50/60  contacts=1075 (added in iters=0)
+[chunk_opt] total contacts=65095 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=937 (added in iters=0)
+step 10/60  contacts=1097 (added in iters=0)
+step 20/60  contacts=1115 (added in iters=0)
+step 30/60  contacts=1104 (added in iters=0)
+step 40/60  contacts=1150 (added in iters=0)
+step 50/60  contacts=1113 (added in iters=0)
+[chunk_opt] total contacts=65570 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=832 (added in iters=0)
+step 10/60  contacts=1200 (added in iters=0)
+step 20/60  contacts=1391 (added in iters=0)
+step 30/60  contacts=1316 (added in iters=0)
+step 40/60  contacts=1237 (added in iters=0)
+step 50/60  contacts=1176 (added in iters=0)
+[chunk_opt] total contacts=73604 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1110 (added in iters=0)
+step 20/60  contacts=1063 (added in iters=0)
+step 30/60  contacts=1092 (added in iters=0)
+step 40/60  contacts=1104 (added in iters=0)
+step 50/60  contacts=1071 (added in iters=0)
+[chunk_opt] total contacts=64958 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=937 (added in iters=0)
+step 10/60  contacts=1093 (added in iters=0)
+step 20/60  contacts=1120 (added in iters=0)
+step 30/60  contacts=1111 (added in iters=0)
+step 40/60  contacts=1155 (added in iters=0)
+step 50/60  contacts=1102 (added in iters=0)
+[chunk_opt] total contacts=65813 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=832 (added in iters=0)
+step 10/60  contacts=1192 (added in iters=0)
+step 20/60  contacts=1384 (added in iters=0)
+step 30/60  contacts=1314 (added in iters=0)
+step 40/60  contacts=1242 (added in iters=0)
+step 50/60  contacts=1172 (added in iters=0)
+[chunk_opt] total contacts=73687 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1109 (added in iters=0)
+step 20/60  contacts=1068 (added in iters=0)
+step 30/60  contacts=1081 (added in iters=0)
+step 40/60  contacts=1101 (added in iters=0)
+step 50/60  contacts=1064 (added in iters=0)
+[chunk_opt] total contacts=64958 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1091 (added in iters=0)
+step 20/60  contacts=1122 (added in iters=0)
+step 30/60  contacts=1114 (added in iters=0)
+step 40/60  contacts=1156 (added in iters=0)
+step 50/60  contacts=1109 (added in iters=0)
+[chunk_opt] total contacts=65961 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=832 (added in iters=0)
+step 10/60  contacts=1196 (added in iters=0)
+step 20/60  contacts=1379 (added in iters=0)
+step 30/60  contacts=1313 (added in iters=0)
+step 40/60  contacts=1237 (added in iters=0)
+step 50/60  contacts=1173 (added in iters=0)
+[chunk_opt] total contacts=73722 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1110 (added in iters=0)
+step 20/60  contacts=1068 (added in iters=0)
+step 30/60  contacts=1080 (added in iters=0)
+step 40/60  contacts=1096 (added in iters=0)
+step 50/60  contacts=1064 (added in iters=0)
+[chunk_opt] total contacts=65014 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=935 (added in iters=0)
+step 10/60  contacts=1093 (added in iters=0)
+step 20/60  contacts=1126 (added in iters=0)
+step 30/60  contacts=1114 (added in iters=0)
+step 40/60  contacts=1166 (added in iters=0)
+step 50/60  contacts=1112 (added in iters=0)
+[chunk_opt] total contacts=66027 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=833 (added in iters=0)
+step 10/60  contacts=1196 (added in iters=0)
+step 20/60  contacts=1386 (added in iters=0)
+step 30/60  contacts=1313 (added in iters=0)
+step 40/60  contacts=1240 (added in iters=0)
+step 50/60  contacts=1171 (added in iters=0)
+[chunk_opt] total contacts=73747 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1110 (added in iters=0)
+step 20/60  contacts=1069 (added in iters=0)
+step 30/60  contacts=1081 (added in iters=0)
+step 40/60  contacts=1095 (added in iters=0)
+step 50/60  contacts=1062 (added in iters=0)
+[chunk_opt] total contacts=65006 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1096 (added in iters=0)
+step 20/60  contacts=1127 (added in iters=0)
+step 30/60  contacts=1113 (added in iters=0)
+step 40/60  contacts=1165 (added in iters=0)
+step 50/60  contacts=1113 (added in iters=0)
+[chunk_opt] total contacts=66044 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=833 (added in iters=0)
+step 10/60  contacts=1196 (added in iters=0)
+step 20/60  contacts=1386 (added in iters=0)
+step 30/60  contacts=1315 (added in iters=0)
+step 40/60  contacts=1236 (added in iters=0)
+step 50/60  contacts=1172 (added in iters=0)
+[chunk_opt] total contacts=73778 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1110 (added in iters=0)
+step 20/60  contacts=1068 (added in iters=0)
+step 30/60  contacts=1080 (added in iters=0)
+step 40/60  contacts=1099 (added in iters=0)
+step 50/60  contacts=1058 (added in iters=0)
+[chunk_opt] total contacts=65023 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1096 (added in iters=0)
+step 20/60  contacts=1126 (added in iters=0)
+step 30/60  contacts=1113 (added in iters=0)
+step 40/60  contacts=1165 (added in iters=0)
+step 50/60  contacts=1114 (added in iters=0)
+[chunk_opt] total contacts=66063 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+[opt] it   7 ev  17  L 7.0777e-04 (P 0.00e+00)  theta (8.0099, 0.010158, 0.3021)  rel err (+1.23e-03, -4.92e-01, +7.15e-03)  |g_u| 1.44e-02  dv0 5.27e-01/7.27e-01  dv@frame 2.36e-01/1.89e-01 (free/contact)  fwd 16s bwd 20s  iters fwd 365/1000 adj 495/1000 (mean/max) capped 15
+step 0/60  contacts=833 (added in iters=0)
+step 10/60  contacts=1195 (added in iters=0)
+step 20/60  contacts=1384 (added in iters=0)
+step 30/60  contacts=1313 (added in iters=0)
+step 40/60  contacts=1242 (added in iters=0)
+step 50/60  contacts=1173 (added in iters=0)
+[chunk_opt] total contacts=73771 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1110 (added in iters=0)
+step 20/60  contacts=1068 (added in iters=0)
+step 30/60  contacts=1079 (added in iters=0)
+step 40/60  contacts=1099 (added in iters=0)
+step 50/60  contacts=1061 (added in iters=0)
+[chunk_opt] total contacts=65036 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1093 (added in iters=0)
+step 20/60  contacts=1126 (added in iters=0)
+step 30/60  contacts=1113 (added in iters=0)
+step 40/60  contacts=1165 (added in iters=0)
+step 50/60  contacts=1113 (added in iters=0)
+[chunk_opt] total contacts=66018 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=833 (added in iters=0)
+step 10/60  contacts=1196 (added in iters=0)
+step 20/60  contacts=1385 (added in iters=0)
+step 30/60  contacts=1313 (added in iters=0)
+step 40/60  contacts=1240 (added in iters=0)
+step 50/60  contacts=1176 (added in iters=0)
+[chunk_opt] total contacts=73786 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1110 (added in iters=0)
+step 20/60  contacts=1068 (added in iters=0)
+step 30/60  contacts=1082 (added in iters=0)
+step 40/60  contacts=1101 (added in iters=0)
+step 50/60  contacts=1061 (added in iters=0)
+[chunk_opt] total contacts=65031 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1096 (added in iters=0)
+step 20/60  contacts=1126 (added in iters=0)
+step 30/60  contacts=1113 (added in iters=0)
+step 40/60  contacts=1163 (added in iters=0)
+step 50/60  contacts=1115 (added in iters=0)
+[chunk_opt] total contacts=66036 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+[opt] it   8 ev  19  L 7.0559e-04 (P 0.00e+00)  theta (7.989, 0.010156, 0.3024)  rel err (-1.37e-03, -4.92e-01, +8.04e-03)  |g_u| 2.14e-03  dv0 5.28e-01/7.27e-01  dv@frame 2.36e-01/1.89e-01 (free/contact)  fwd 17s bwd 21s  iters fwd 363/1000 adj 513/1000 (mean/max) capped 16
+step 0/60  contacts=833 (added in iters=0)
+step 10/60  contacts=1197 (added in iters=0)
+step 20/60  contacts=1386 (added in iters=0)
+step 30/60  contacts=1311 (added in iters=0)
+step 40/60  contacts=1239 (added in iters=0)
+step 50/60  contacts=1173 (added in iters=0)
+[chunk_opt] total contacts=73772 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1110 (added in iters=0)
+step 20/60  contacts=1068 (added in iters=0)
+step 30/60  contacts=1082 (added in iters=0)
+step 40/60  contacts=1102 (added in iters=0)
+step 50/60  contacts=1058 (added in iters=0)
+[chunk_opt] total contacts=65033 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1096 (added in iters=0)
+step 20/60  contacts=1127 (added in iters=0)
+step 30/60  contacts=1111 (added in iters=0)
+step 40/60  contacts=1164 (added in iters=0)
+step 50/60  contacts=1115 (added in iters=0)
+[chunk_opt] total contacts=66057 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=833 (added in iters=0)
+step 10/60  contacts=1197 (added in iters=0)
+step 20/60  contacts=1385 (added in iters=0)
+step 30/60  contacts=1312 (added in iters=0)
+step 40/60  contacts=1239 (added in iters=0)
+step 50/60  contacts=1178 (added in iters=0)
+[chunk_opt] total contacts=73787 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1110 (added in iters=0)
+step 20/60  contacts=1068 (added in iters=0)
+step 30/60  contacts=1082 (added in iters=0)
+step 40/60  contacts=1102 (added in iters=0)
+step 50/60  contacts=1059 (added in iters=0)
+[chunk_opt] total contacts=65039 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1096 (added in iters=0)
+step 20/60  contacts=1127 (added in iters=0)
+step 30/60  contacts=1112 (added in iters=0)
+step 40/60  contacts=1164 (added in iters=0)
+step 50/60  contacts=1114 (added in iters=0)
+[chunk_opt] total contacts=66052 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+[opt] it   9 ev  21  L 7.0458e-04 (P 0.00e+00)  theta (7.9936, 0.010157, 0.303)  rel err (-7.96e-04, -4.92e-01, +9.86e-03)  |g_u| 8.32e-04  dv0 5.28e-01/7.27e-01  dv@frame 2.36e-01/1.89e-01 (free/contact)  fwd 16s bwd 21s  iters fwd 369/1000 adj 532/1000 (mean/max) capped 16
+step 0/60  contacts=831 (added in iters=0)
+step 10/60  contacts=1201 (added in iters=0)
+step 20/60  contacts=1392 (added in iters=0)
+step 30/60  contacts=1314 (added in iters=0)
+step 40/60  contacts=1226 (added in iters=0)
+step 50/60  contacts=1178 (added in iters=0)
+[chunk_opt] total contacts=73827 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1115 (added in iters=0)
+step 20/60  contacts=1069 (added in iters=0)
+step 30/60  contacts=1085 (added in iters=0)
+step 40/60  contacts=1094 (added in iters=0)
+step 50/60  contacts=1062 (added in iters=0)
+[chunk_opt] total contacts=64973 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=937 (added in iters=0)
+step 10/60  contacts=1095 (added in iters=0)
+step 20/60  contacts=1129 (added in iters=0)
+step 30/60  contacts=1115 (added in iters=0)
+step 40/60  contacts=1157 (added in iters=0)
+step 50/60  contacts=1119 (added in iters=0)
+[chunk_opt] total contacts=66282 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=833 (added in iters=0)
+step 10/60  contacts=1201 (added in iters=0)
+step 20/60  contacts=1390 (added in iters=0)
+step 30/60  contacts=1315 (added in iters=0)
+step 40/60  contacts=1231 (added in iters=0)
+step 50/60  contacts=1176 (added in iters=0)
+[chunk_opt] total contacts=73794 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1113 (added in iters=0)
+step 20/60  contacts=1065 (added in iters=0)
+step 30/60  contacts=1081 (added in iters=0)
+step 40/60  contacts=1101 (added in iters=0)
+step 50/60  contacts=1061 (added in iters=0)
+[chunk_opt] total contacts=64979 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1094 (added in iters=0)
+step 20/60  contacts=1129 (added in iters=0)
+step 30/60  contacts=1114 (added in iters=0)
+step 40/60  contacts=1161 (added in iters=0)
+step 50/60  contacts=1116 (added in iters=0)
+[chunk_opt] total contacts=66189 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+[opt] it  10 ev  23  L 7.0165e-04 (P 0.00e+00)  theta (8.0807, 0.010163, 0.309)  rel err (+1.01e-02, -4.92e-01, +3.00e-02)  |g_u| 1.77e-02  dv0 5.27e-01/7.27e-01  dv@frame 2.36e-01/1.89e-01 (free/contact)  fwd 16s bwd 19s  iters fwd 363/1000 adj 482/1000 (mean/max) capped 12
+step 0/60  contacts=831 (added in iters=0)
+step 10/60  contacts=1206 (added in iters=0)
+step 20/60  contacts=1391 (added in iters=0)
+step 30/60  contacts=1310 (added in iters=0)
+step 40/60  contacts=1233 (added in iters=0)
+step 50/60  contacts=1180 (added in iters=0)
+[chunk_opt] total contacts=73733 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1116 (added in iters=0)
+step 20/60  contacts=1072 (added in iters=0)
+step 30/60  contacts=1086 (added in iters=0)
+step 40/60  contacts=1091 (added in iters=0)
+step 50/60  contacts=1061 (added in iters=0)
+[chunk_opt] total contacts=64883 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=937 (added in iters=0)
+step 10/60  contacts=1095 (added in iters=0)
+step 20/60  contacts=1131 (added in iters=0)
+step 30/60  contacts=1119 (added in iters=0)
+step 40/60  contacts=1157 (added in iters=0)
+step 50/60  contacts=1116 (added in iters=0)
+[chunk_opt] total contacts=66308 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=831 (added in iters=0)
+step 10/60  contacts=1201 (added in iters=0)
+step 20/60  contacts=1391 (added in iters=0)
+step 30/60  contacts=1309 (added in iters=0)
+step 40/60  contacts=1230 (added in iters=0)
+step 50/60  contacts=1182 (added in iters=0)
+[chunk_opt] total contacts=73813 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1114 (added in iters=0)
+step 20/60  contacts=1068 (added in iters=0)
+step 30/60  contacts=1084 (added in iters=0)
+step 40/60  contacts=1094 (added in iters=0)
+step 50/60  contacts=1059 (added in iters=0)
+[chunk_opt] total contacts=64886 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=937 (added in iters=0)
+step 10/60  contacts=1094 (added in iters=0)
+step 20/60  contacts=1128 (added in iters=0)
+step 30/60  contacts=1115 (added in iters=0)
+step 40/60  contacts=1155 (added in iters=0)
+step 50/60  contacts=1115 (added in iters=0)
+[chunk_opt] total contacts=66230 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=833 (added in iters=0)
+step 10/60  contacts=1201 (added in iters=0)
+step 20/60  contacts=1389 (added in iters=0)
+step 30/60  contacts=1313 (added in iters=0)
+step 40/60  contacts=1229 (added in iters=0)
+step 50/60  contacts=1175 (added in iters=0)
+[chunk_opt] total contacts=73821 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1114 (added in iters=0)
+step 20/60  contacts=1063 (added in iters=0)
+step 30/60  contacts=1082 (added in iters=0)
+step 40/60  contacts=1097 (added in iters=0)
+step 50/60  contacts=1056 (added in iters=0)
+[chunk_opt] total contacts=64919 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1094 (added in iters=0)
+step 20/60  contacts=1128 (added in iters=0)
+step 30/60  contacts=1115 (added in iters=0)
+step 40/60  contacts=1156 (added in iters=0)
+step 50/60  contacts=1118 (added in iters=0)
+[chunk_opt] total contacts=66222 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=833 (added in iters=0)
+step 10/60  contacts=1201 (added in iters=0)
+step 20/60  contacts=1390 (added in iters=0)
+step 30/60  contacts=1313 (added in iters=0)
+step 40/60  contacts=1229 (added in iters=0)
+step 50/60  contacts=1173 (added in iters=0)
+[chunk_opt] total contacts=73794 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1113 (added in iters=0)
+step 20/60  contacts=1064 (added in iters=0)
+step 30/60  contacts=1081 (added in iters=0)
+step 40/60  contacts=1096 (added in iters=0)
+step 50/60  contacts=1057 (added in iters=0)
+[chunk_opt] total contacts=64967 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1094 (added in iters=0)
+step 20/60  contacts=1128 (added in iters=0)
+step 30/60  contacts=1115 (added in iters=0)
+step 40/60  contacts=1159 (added in iters=0)
+step 50/60  contacts=1116 (added in iters=0)
+[chunk_opt] total contacts=66218 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=833 (added in iters=0)
+step 10/60  contacts=1201 (added in iters=0)
+step 20/60  contacts=1390 (added in iters=0)
+step 30/60  contacts=1313 (added in iters=0)
+step 40/60  contacts=1230 (added in iters=0)
+step 50/60  contacts=1174 (added in iters=0)
+[chunk_opt] total contacts=73803 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1113 (added in iters=0)
+step 20/60  contacts=1065 (added in iters=0)
+step 30/60  contacts=1081 (added in iters=0)
+step 40/60  contacts=1099 (added in iters=0)
+step 50/60  contacts=1056 (added in iters=0)
+[chunk_opt] total contacts=64967 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1094 (added in iters=0)
+step 20/60  contacts=1129 (added in iters=0)
+step 30/60  contacts=1115 (added in iters=0)
+step 40/60  contacts=1160 (added in iters=0)
+step 50/60  contacts=1115 (added in iters=0)
+[chunk_opt] total contacts=66208 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=833 (added in iters=0)
+step 10/60  contacts=1201 (added in iters=0)
+step 20/60  contacts=1390 (added in iters=0)
+step 30/60  contacts=1315 (added in iters=0)
+step 40/60  contacts=1229 (added in iters=0)
+step 50/60  contacts=1173 (added in iters=0)
+[chunk_opt] total contacts=73793 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1113 (added in iters=0)
+step 20/60  contacts=1065 (added in iters=0)
+step 30/60  contacts=1082 (added in iters=0)
+step 40/60  contacts=1100 (added in iters=0)
+step 50/60  contacts=1059 (added in iters=0)
+[chunk_opt] total contacts=64977 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1094 (added in iters=0)
+step 20/60  contacts=1129 (added in iters=0)
+step 30/60  contacts=1114 (added in iters=0)
+step 40/60  contacts=1161 (added in iters=0)
+step 50/60  contacts=1116 (added in iters=0)
+[chunk_opt] total contacts=66197 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=833 (added in iters=0)
+step 10/60  contacts=1201 (added in iters=0)
+step 20/60  contacts=1390 (added in iters=0)
+step 30/60  contacts=1315 (added in iters=0)
+step 40/60  contacts=1232 (added in iters=0)
+step 50/60  contacts=1176 (added in iters=0)
+[chunk_opt] total contacts=73793 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1113 (added in iters=0)
+step 20/60  contacts=1065 (added in iters=0)
+step 30/60  contacts=1081 (added in iters=0)
+step 40/60  contacts=1100 (added in iters=0)
+step 50/60  contacts=1061 (added in iters=0)
+[chunk_opt] total contacts=64979 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1094 (added in iters=0)
+step 20/60  contacts=1129 (added in iters=0)
+step 30/60  contacts=1114 (added in iters=0)
+step 40/60  contacts=1161 (added in iters=0)
+step 50/60  contacts=1116 (added in iters=0)
+[chunk_opt] total contacts=66195 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+[opt] it  11 ev  30  L 6.9993e-04 (P 0.00e+00)  theta (8.083, 0.010163, 0.3091)  rel err (+1.04e-02, -4.92e-01, +3.03e-02)  |g_u| 8.41e-01  dv0 5.27e-01/7.27e-01  dv@frame 2.36e-01/1.89e-01 (free/contact)  fwd 16s bwd 19s  iters fwd 363/1000 adj 462/1000 (mean/max) capped 14
+step 0/60  contacts=822 (added in iters=0)
+step 10/60  contacts=1270 (added in iters=0)
+step 20/60  contacts=1164 (added in iters=0)
+step 30/60  contacts=1207 (added in iters=0)
+step 40/60  contacts=1135 (added in iters=0)
+step 50/60  contacts=1217 (added in iters=0)
+[chunk_opt] total contacts=70793 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1048 (added in iters=0)
+step 10/60  contacts=1102 (added in iters=0)
+step 20/60  contacts=1103 (added in iters=0)
+step 30/60  contacts=1118 (added in iters=0)
+step 40/60  contacts=1084 (added in iters=0)
+step 50/60  contacts=1100 (added in iters=0)
+[chunk_opt] total contacts=66375 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=947 (added in iters=0)
+step 10/60  contacts=1138 (added in iters=0)
+step 20/60  contacts=1140 (added in iters=0)
+step 30/60  contacts=1176 (added in iters=0)
+step 40/60  contacts=1186 (added in iters=0)
+step 50/60  contacts=1165 (added in iters=0)
+[chunk_opt] total contacts=68892 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=824 (added in iters=0)
+step 10/60  contacts=1281 (added in iters=0)
+step 20/60  contacts=1301 (added in iters=0)
+step 30/60  contacts=1216 (added in iters=0)
+step 40/60  contacts=1174 (added in iters=0)
+step 50/60  contacts=1228 (added in iters=0)
+[chunk_opt] total contacts=72501 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1039 (added in iters=0)
+step 10/60  contacts=1110 (added in iters=0)
+step 20/60  contacts=1094 (added in iters=0)
+step 30/60  contacts=1086 (added in iters=0)
+step 40/60  contacts=1054 (added in iters=0)
+step 50/60  contacts=1032 (added in iters=0)
+[chunk_opt] total contacts=64651 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=941 (added in iters=0)
+step 10/60  contacts=1132 (added in iters=0)
+step 20/60  contacts=1129 (added in iters=0)
+step 30/60  contacts=1137 (added in iters=0)
+step 40/60  contacts=1141 (added in iters=0)
+step 50/60  contacts=1174 (added in iters=0)
+[chunk_opt] total contacts=67913 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=825 (added in iters=0)
+step 10/60  contacts=1249 (added in iters=0)
+step 20/60  contacts=1346 (added in iters=0)
+step 30/60  contacts=1253 (added in iters=0)
+step 40/60  contacts=1167 (added in iters=0)
+step 50/60  contacts=1198 (added in iters=0)
+[chunk_opt] total contacts=73284 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1040 (added in iters=0)
+step 10/60  contacts=1119 (added in iters=0)
+step 20/60  contacts=1091 (added in iters=0)
+step 30/60  contacts=1089 (added in iters=0)
+step 40/60  contacts=1043 (added in iters=0)
+step 50/60  contacts=1026 (added in iters=0)
+[chunk_opt] total contacts=64430 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=937 (added in iters=0)
+step 10/60  contacts=1124 (added in iters=0)
+step 20/60  contacts=1159 (added in iters=0)
+step 30/60  contacts=1138 (added in iters=0)
+step 40/60  contacts=1138 (added in iters=0)
+step 50/60  contacts=1126 (added in iters=0)
+[chunk_opt] total contacts=67521 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=827 (added in iters=0)
+step 10/60  contacts=1224 (added in iters=0)
+step 20/60  contacts=1368 (added in iters=0)
+step 30/60  contacts=1273 (added in iters=0)
+step 40/60  contacts=1192 (added in iters=0)
+step 50/60  contacts=1209 (added in iters=0)
+[chunk_opt] total contacts=73465 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1034 (added in iters=0)
+step 10/60  contacts=1122 (added in iters=0)
+step 20/60  contacts=1073 (added in iters=0)
+step 30/60  contacts=1084 (added in iters=0)
+step 40/60  contacts=1059 (added in iters=0)
+step 50/60  contacts=1031 (added in iters=0)
+[chunk_opt] total contacts=64356 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=937 (added in iters=0)
+step 10/60  contacts=1107 (added in iters=0)
+step 20/60  contacts=1142 (added in iters=0)
+step 30/60  contacts=1126 (added in iters=0)
+step 40/60  contacts=1141 (added in iters=0)
+step 50/60  contacts=1122 (added in iters=0)
+[chunk_opt] total contacts=66868 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=829 (added in iters=0)
+step 10/60  contacts=1211 (added in iters=0)
+step 20/60  contacts=1386 (added in iters=0)
+step 30/60  contacts=1288 (added in iters=0)
+step 40/60  contacts=1212 (added in iters=0)
+step 50/60  contacts=1193 (added in iters=0)
+[chunk_opt] total contacts=73560 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1033 (added in iters=0)
+step 10/60  contacts=1123 (added in iters=0)
+step 20/60  contacts=1075 (added in iters=0)
+step 30/60  contacts=1085 (added in iters=0)
+step 40/60  contacts=1089 (added in iters=0)
+step 50/60  contacts=1045 (added in iters=0)
+[chunk_opt] total contacts=64761 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1103 (added in iters=0)
+step 20/60  contacts=1140 (added in iters=0)
+step 30/60  contacts=1124 (added in iters=0)
+step 40/60  contacts=1145 (added in iters=0)
+step 50/60  contacts=1110 (added in iters=0)
+[chunk_opt] total contacts=66452 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=830 (added in iters=0)
+step 10/60  contacts=1208 (added in iters=0)
+step 20/60  contacts=1387 (added in iters=0)
+step 30/60  contacts=1303 (added in iters=0)
+step 40/60  contacts=1222 (added in iters=0)
+step 50/60  contacts=1192 (added in iters=0)
+[chunk_opt] total contacts=73729 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1117 (added in iters=0)
+step 20/60  contacts=1070 (added in iters=0)
+step 30/60  contacts=1087 (added in iters=0)
+step 40/60  contacts=1087 (added in iters=0)
+step 50/60  contacts=1061 (added in iters=0)
+[chunk_opt] total contacts=64881 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1099 (added in iters=0)
+step 20/60  contacts=1129 (added in iters=0)
+step 30/60  contacts=1126 (added in iters=0)
+step 40/60  contacts=1153 (added in iters=0)
+step 50/60  contacts=1102 (added in iters=0)
+[chunk_opt] total contacts=66306 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=831 (added in iters=0)
+step 10/60  contacts=1205 (added in iters=0)
+step 20/60  contacts=1391 (added in iters=0)
+step 30/60  contacts=1310 (added in iters=0)
+step 40/60  contacts=1233 (added in iters=0)
+step 50/60  contacts=1182 (added in iters=0)
+[chunk_opt] total contacts=73748 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1116 (added in iters=0)
+step 20/60  contacts=1072 (added in iters=0)
+step 30/60  contacts=1086 (added in iters=0)
+step 40/60  contacts=1096 (added in iters=0)
+step 50/60  contacts=1061 (added in iters=0)
+[chunk_opt] total contacts=64893 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=937 (added in iters=0)
+step 10/60  contacts=1095 (added in iters=0)
+step 20/60  contacts=1131 (added in iters=0)
+step 30/60  contacts=1118 (added in iters=0)
+step 40/60  contacts=1155 (added in iters=0)
+step 50/60  contacts=1116 (added in iters=0)
+[chunk_opt] total contacts=66296 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=831 (added in iters=0)
+step 10/60  contacts=1201 (added in iters=0)
+step 20/60  contacts=1391 (added in iters=0)
+step 30/60  contacts=1309 (added in iters=0)
+step 40/60  contacts=1227 (added in iters=0)
+step 50/60  contacts=1175 (added in iters=0)
+[chunk_opt] total contacts=73807 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1114 (added in iters=0)
+step 20/60  contacts=1068 (added in iters=0)
+step 30/60  contacts=1084 (added in iters=0)
+step 40/60  contacts=1097 (added in iters=0)
+step 50/60  contacts=1056 (added in iters=0)
+[chunk_opt] total contacts=64883 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=937 (added in iters=0)
+step 10/60  contacts=1094 (added in iters=0)
+step 20/60  contacts=1128 (added in iters=0)
+step 30/60  contacts=1115 (added in iters=0)
+step 40/60  contacts=1155 (added in iters=0)
+step 50/60  contacts=1115 (added in iters=0)
+[chunk_opt] total contacts=66228 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=833 (added in iters=0)
+step 10/60  contacts=1201 (added in iters=0)
+step 20/60  contacts=1389 (added in iters=0)
+step 30/60  contacts=1313 (added in iters=0)
+step 40/60  contacts=1229 (added in iters=0)
+step 50/60  contacts=1175 (added in iters=0)
+[chunk_opt] total contacts=73823 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1114 (added in iters=0)
+step 20/60  contacts=1063 (added in iters=0)
+step 30/60  contacts=1083 (added in iters=0)
+step 40/60  contacts=1098 (added in iters=0)
+step 50/60  contacts=1052 (added in iters=0)
+[chunk_opt] total contacts=64894 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1094 (added in iters=0)
+step 20/60  contacts=1128 (added in iters=0)
+step 30/60  contacts=1115 (added in iters=0)
+step 40/60  contacts=1157 (added in iters=0)
+step 50/60  contacts=1118 (added in iters=0)
+[chunk_opt] total contacts=66222 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=833 (added in iters=0)
+step 10/60  contacts=1201 (added in iters=0)
+step 20/60  contacts=1390 (added in iters=0)
+step 30/60  contacts=1314 (added in iters=0)
+step 40/60  contacts=1229 (added in iters=0)
+step 50/60  contacts=1176 (added in iters=0)
+[chunk_opt] total contacts=73818 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1113 (added in iters=0)
+step 20/60  contacts=1064 (added in iters=0)
+step 30/60  contacts=1081 (added in iters=0)
+step 40/60  contacts=1096 (added in iters=0)
+step 50/60  contacts=1057 (added in iters=0)
+[chunk_opt] total contacts=64966 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1094 (added in iters=0)
+step 20/60  contacts=1128 (added in iters=0)
+step 30/60  contacts=1115 (added in iters=0)
+step 40/60  contacts=1158 (added in iters=0)
+step 50/60  contacts=1116 (added in iters=0)
+[chunk_opt] total contacts=66222 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+[lbfgs] no Armijo step in 10 halvings, memory reset
+[opt] it  12 ev  40  L 6.9993e-04 (P 0.00e+00)  theta (8.083, 0.010163, 0.3091)  rel err (+1.04e-02, -4.92e-01, +3.03e-02)  |g_u| 8.41e-01  dv0 5.27e-01/7.27e-01  dv@frame 2.36e-01/1.89e-01 (free/contact)  fwd 16s bwd 19s  iters fwd 363/1000 adj 462/1000 (mean/max) capped 14
+step 0/60  contacts=1069 (added in iters=0)
+step 10/60  contacts=1163 (added in iters=0)
+step 20/60  contacts=1134 (added in iters=0)
+step 30/60  contacts=1195 (added in iters=0)
+step 40/60  contacts=1225 (added in iters=0)
+step 50/60  contacts=1267 (added in iters=0)
+[chunk_opt] total contacts=72149 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1091 (added in iters=0)
+step 20/60  contacts=1110 (added in iters=0)
+step 30/60  contacts=1186 (added in iters=0)
+step 40/60  contacts=1245 (added in iters=0)
+step 50/60  contacts=1275 (added in iters=0)
+[chunk_opt] total contacts=70579 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1103 (added in iters=0)
+step 20/60  contacts=1085 (added in iters=0)
+step 30/60  contacts=1113 (added in iters=0)
+step 40/60  contacts=1120 (added in iters=0)
+step 50/60  contacts=1123 (added in iters=0)
+[chunk_opt] total contacts=65487 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=997 (added in iters=0)
+step 10/60  contacts=1219 (added in iters=0)
+step 20/60  contacts=1221 (added in iters=0)
+step 30/60  contacts=1234 (added in iters=0)
+step 40/60  contacts=1229 (added in iters=0)
+step 50/60  contacts=1263 (added in iters=0)
+[chunk_opt] total contacts=73925 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1130 (added in iters=0)
+step 20/60  contacts=1105 (added in iters=0)
+step 30/60  contacts=1196 (added in iters=0)
+step 40/60  contacts=1259 (added in iters=0)
+step 50/60  contacts=1266 (added in iters=0)
+[chunk_opt] total contacts=71411 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=937 (added in iters=0)
+step 10/60  contacts=1084 (added in iters=0)
+step 20/60  contacts=1112 (added in iters=0)
+step 30/60  contacts=1132 (added in iters=0)
+step 40/60  contacts=1150 (added in iters=0)
+step 50/60  contacts=1137 (added in iters=0)
+[chunk_opt] total contacts=66676 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=943 (added in iters=0)
+step 10/60  contacts=1219 (added in iters=0)
+step 20/60  contacts=1170 (added in iters=0)
+step 30/60  contacts=1251 (added in iters=0)
+step 40/60  contacts=1229 (added in iters=0)
+step 50/60  contacts=1228 (added in iters=0)
+[chunk_opt] total contacts=72410 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1128 (added in iters=0)
+step 20/60  contacts=1100 (added in iters=0)
+step 30/60  contacts=1149 (added in iters=0)
+step 40/60  contacts=1197 (added in iters=0)
+step 50/60  contacts=1152 (added in iters=0)
+[chunk_opt] total contacts=68738 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1097 (added in iters=0)
+step 20/60  contacts=1140 (added in iters=0)
+step 30/60  contacts=1188 (added in iters=0)
+step 40/60  contacts=1225 (added in iters=0)
+step 50/60  contacts=1208 (added in iters=0)
+[chunk_opt] total contacts=69281 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=910 (added in iters=0)
+step 10/60  contacts=1272 (added in iters=0)
+step 20/60  contacts=1233 (added in iters=0)
+step 30/60  contacts=1303 (added in iters=0)
+step 40/60  contacts=1215 (added in iters=0)
+step 50/60  contacts=1169 (added in iters=0)
+[chunk_opt] total contacts=72687 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1134 (added in iters=0)
+step 20/60  contacts=1087 (added in iters=0)
+step 30/60  contacts=1143 (added in iters=0)
+step 40/60  contacts=1200 (added in iters=0)
+step 50/60  contacts=1157 (added in iters=0)
+[chunk_opt] total contacts=68286 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1119 (added in iters=0)
+step 20/60  contacts=1173 (added in iters=0)
+step 30/60  contacts=1185 (added in iters=0)
+step 40/60  contacts=1205 (added in iters=0)
+step 50/60  contacts=1174 (added in iters=0)
+[chunk_opt] total contacts=69130 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=884 (added in iters=0)
+step 10/60  contacts=1242 (added in iters=0)
+step 20/60  contacts=1342 (added in iters=0)
+step 30/60  contacts=1290 (added in iters=0)
+step 40/60  contacts=1224 (added in iters=0)
+step 50/60  contacts=1172 (added in iters=0)
+[chunk_opt] total contacts=73710 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1142 (added in iters=0)
+step 20/60  contacts=1091 (added in iters=0)
+step 30/60  contacts=1116 (added in iters=0)
+step 40/60  contacts=1135 (added in iters=0)
+step 50/60  contacts=1091 (added in iters=0)
+[chunk_opt] total contacts=66430 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1108 (added in iters=0)
+step 20/60  contacts=1155 (added in iters=0)
+step 30/60  contacts=1168 (added in iters=0)
+step 40/60  contacts=1158 (added in iters=0)
+step 50/60  contacts=1151 (added in iters=0)
+[chunk_opt] total contacts=68009 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=859 (added in iters=0)
+step 10/60  contacts=1232 (added in iters=0)
+step 20/60  contacts=1358 (added in iters=0)
+step 30/60  contacts=1270 (added in iters=0)
+step 40/60  contacts=1217 (added in iters=0)
+step 50/60  contacts=1203 (added in iters=0)
+[chunk_opt] total contacts=74021 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1132 (added in iters=0)
+step 20/60  contacts=1071 (added in iters=0)
+step 30/60  contacts=1104 (added in iters=0)
+step 40/60  contacts=1096 (added in iters=0)
+step 50/60  contacts=1058 (added in iters=0)
+[chunk_opt] total contacts=65425 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1107 (added in iters=0)
+step 20/60  contacts=1140 (added in iters=0)
+step 30/60  contacts=1148 (added in iters=0)
+step 40/60  contacts=1151 (added in iters=0)
+step 50/60  contacts=1132 (added in iters=0)
+[chunk_opt] total contacts=67177 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=851 (added in iters=0)
+step 10/60  contacts=1215 (added in iters=0)
+step 20/60  contacts=1360 (added in iters=0)
+step 30/60  contacts=1274 (added in iters=0)
+step 40/60  contacts=1192 (added in iters=0)
+step 50/60  contacts=1199 (added in iters=0)
+[chunk_opt] total contacts=73437 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1122 (added in iters=0)
+step 20/60  contacts=1073 (added in iters=0)
+step 30/60  contacts=1090 (added in iters=0)
+step 40/60  contacts=1089 (added in iters=0)
+step 50/60  contacts=1058 (added in iters=0)
+[chunk_opt] total contacts=65190 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1100 (added in iters=0)
+step 20/60  contacts=1140 (added in iters=0)
+step 30/60  contacts=1119 (added in iters=0)
+step 40/60  contacts=1153 (added in iters=0)
+step 50/60  contacts=1113 (added in iters=0)
+[chunk_opt] total contacts=66650 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=840 (added in iters=0)
+step 10/60  contacts=1214 (added in iters=0)
+step 20/60  contacts=1371 (added in iters=0)
+step 30/60  contacts=1288 (added in iters=0)
+step 40/60  contacts=1214 (added in iters=0)
+step 50/60  contacts=1201 (added in iters=0)
+[chunk_opt] total contacts=73487 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1123 (added in iters=0)
+step 20/60  contacts=1068 (added in iters=0)
+step 30/60  contacts=1086 (added in iters=0)
+step 40/60  contacts=1088 (added in iters=0)
+step 50/60  contacts=1060 (added in iters=0)
+[chunk_opt] total contacts=65040 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1101 (added in iters=0)
+step 20/60  contacts=1132 (added in iters=0)
+step 30/60  contacts=1125 (added in iters=0)
+step 40/60  contacts=1161 (added in iters=0)
+step 50/60  contacts=1113 (added in iters=0)
+[chunk_opt] total contacts=66518 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=839 (added in iters=0)
+step 10/60  contacts=1213 (added in iters=0)
+step 20/60  contacts=1384 (added in iters=0)
+step 30/60  contacts=1307 (added in iters=0)
+step 40/60  contacts=1226 (added in iters=0)
+step 50/60  contacts=1191 (added in iters=0)
+[chunk_opt] total contacts=73809 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1119 (added in iters=0)
+step 20/60  contacts=1068 (added in iters=0)
+step 30/60  contacts=1087 (added in iters=0)
+step 40/60  contacts=1089 (added in iters=0)
+step 50/60  contacts=1064 (added in iters=0)
+[chunk_opt] total contacts=64979 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1096 (added in iters=0)
+step 20/60  contacts=1126 (added in iters=0)
+step 30/60  contacts=1122 (added in iters=0)
+step 40/60  contacts=1159 (added in iters=0)
+step 50/60  contacts=1114 (added in iters=0)
+[chunk_opt] total contacts=66314 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=834 (added in iters=0)
+step 10/60  contacts=1207 (added in iters=0)
+step 20/60  contacts=1392 (added in iters=0)
+step 30/60  contacts=1312 (added in iters=0)
+step 40/60  contacts=1231 (added in iters=0)
+step 50/60  contacts=1189 (added in iters=0)
+[chunk_opt] total contacts=73812 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1116 (added in iters=0)
+step 20/60  contacts=1068 (added in iters=0)
+step 30/60  contacts=1083 (added in iters=0)
+step 40/60  contacts=1098 (added in iters=0)
+step 50/60  contacts=1056 (added in iters=0)
+[chunk_opt] total contacts=64911 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1095 (added in iters=0)
+step 20/60  contacts=1127 (added in iters=0)
+step 30/60  contacts=1117 (added in iters=0)
+step 40/60  contacts=1156 (added in iters=0)
+step 50/60  contacts=1117 (added in iters=0)
+[chunk_opt] total contacts=66280 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+[lbfgs] no Armijo step in 10 halvings, memory reset
+[opt] it  13 ev  50  L 6.9993e-04 (P 0.00e+00)  theta (8.083, 0.010163, 0.3091)  rel err (+1.04e-02, -4.92e-01, +3.03e-02)  |g_u| 8.41e-01  dv0 5.27e-01/7.27e-01  dv@frame 2.36e-01/1.89e-01 (free/contact)  fwd 16s bwd 19s  iters fwd 363/1000 adj 462/1000 (mean/max) capped 14
+step 0/60  contacts=1069 (added in iters=0)
+step 10/60  contacts=1163 (added in iters=0)
+step 20/60  contacts=1134 (added in iters=0)
+step 30/60  contacts=1195 (added in iters=0)
+step 40/60  contacts=1225 (added in iters=0)
+step 50/60  contacts=1267 (added in iters=0)
+[chunk_opt] total contacts=72149 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1091 (added in iters=0)
+step 20/60  contacts=1110 (added in iters=0)
+step 30/60  contacts=1186 (added in iters=0)
+step 40/60  contacts=1245 (added in iters=0)
+step 50/60  contacts=1275 (added in iters=0)
+[chunk_opt] total contacts=70579 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1103 (added in iters=0)
+step 20/60  contacts=1085 (added in iters=0)
+step 30/60  contacts=1113 (added in iters=0)
+step 40/60  contacts=1120 (added in iters=0)
+step 50/60  contacts=1123 (added in iters=0)
+[chunk_opt] total contacts=65487 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=997 (added in iters=0)
+step 10/60  contacts=1219 (added in iters=0)
+step 20/60  contacts=1221 (added in iters=0)
+step 30/60  contacts=1234 (added in iters=0)
+step 40/60  contacts=1229 (added in iters=0)
+step 50/60  contacts=1263 (added in iters=0)
+[chunk_opt] total contacts=73925 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1130 (added in iters=0)
+step 20/60  contacts=1105 (added in iters=0)
+step 30/60  contacts=1196 (added in iters=0)
+step 40/60  contacts=1259 (added in iters=0)
+step 50/60  contacts=1266 (added in iters=0)
+[chunk_opt] total contacts=71411 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=937 (added in iters=0)
+step 10/60  contacts=1084 (added in iters=0)
+step 20/60  contacts=1112 (added in iters=0)
+step 30/60  contacts=1132 (added in iters=0)
+step 40/60  contacts=1150 (added in iters=0)
+step 50/60  contacts=1137 (added in iters=0)
+[chunk_opt] total contacts=66676 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=943 (added in iters=0)
+step 10/60  contacts=1219 (added in iters=0)
+step 20/60  contacts=1170 (added in iters=0)
+step 30/60  contacts=1251 (added in iters=0)
+step 40/60  contacts=1229 (added in iters=0)
+step 50/60  contacts=1228 (added in iters=0)
+[chunk_opt] total contacts=72410 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1128 (added in iters=0)
+step 20/60  contacts=1100 (added in iters=0)
+step 30/60  contacts=1149 (added in iters=0)
+step 40/60  contacts=1197 (added in iters=0)
+step 50/60  contacts=1152 (added in iters=0)
+[chunk_opt] total contacts=68738 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1097 (added in iters=0)
+step 20/60  contacts=1140 (added in iters=0)
+step 30/60  contacts=1188 (added in iters=0)
+step 40/60  contacts=1225 (added in iters=0)
+step 50/60  contacts=1208 (added in iters=0)
+[chunk_opt] total contacts=69281 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=910 (added in iters=0)
+step 10/60  contacts=1272 (added in iters=0)
+step 20/60  contacts=1233 (added in iters=0)
+step 30/60  contacts=1303 (added in iters=0)
+step 40/60  contacts=1215 (added in iters=0)
+step 50/60  contacts=1169 (added in iters=0)
+[chunk_opt] total contacts=72687 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1134 (added in iters=0)
+step 20/60  contacts=1087 (added in iters=0)
+step 30/60  contacts=1143 (added in iters=0)
+step 40/60  contacts=1200 (added in iters=0)
+step 50/60  contacts=1157 (added in iters=0)
+[chunk_opt] total contacts=68286 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1119 (added in iters=0)
+step 20/60  contacts=1173 (added in iters=0)
+step 30/60  contacts=1185 (added in iters=0)
+step 40/60  contacts=1205 (added in iters=0)
+step 50/60  contacts=1174 (added in iters=0)
+[chunk_opt] total contacts=69130 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=884 (added in iters=0)
+step 10/60  contacts=1242 (added in iters=0)
+step 20/60  contacts=1342 (added in iters=0)
+step 30/60  contacts=1290 (added in iters=0)
+step 40/60  contacts=1224 (added in iters=0)
+step 50/60  contacts=1172 (added in iters=0)
+[chunk_opt] total contacts=73710 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1142 (added in iters=0)
+step 20/60  contacts=1091 (added in iters=0)
+step 30/60  contacts=1116 (added in iters=0)
+step 40/60  contacts=1135 (added in iters=0)
+step 50/60  contacts=1091 (added in iters=0)
+[chunk_opt] total contacts=66430 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1108 (added in iters=0)
+step 20/60  contacts=1155 (added in iters=0)
+step 30/60  contacts=1168 (added in iters=0)
+step 40/60  contacts=1158 (added in iters=0)
+step 50/60  contacts=1151 (added in iters=0)
+[chunk_opt] total contacts=68009 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=859 (added in iters=0)
+step 10/60  contacts=1232 (added in iters=0)
+step 20/60  contacts=1358 (added in iters=0)
+step 30/60  contacts=1270 (added in iters=0)
+step 40/60  contacts=1217 (added in iters=0)
+step 50/60  contacts=1203 (added in iters=0)
+[chunk_opt] total contacts=74021 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1132 (added in iters=0)
+step 20/60  contacts=1071 (added in iters=0)
+step 30/60  contacts=1104 (added in iters=0)
+step 40/60  contacts=1096 (added in iters=0)
+step 50/60  contacts=1058 (added in iters=0)
+[chunk_opt] total contacts=65425 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1107 (added in iters=0)
+step 20/60  contacts=1140 (added in iters=0)
+step 30/60  contacts=1148 (added in iters=0)
+step 40/60  contacts=1151 (added in iters=0)
+step 50/60  contacts=1132 (added in iters=0)
+[chunk_opt] total contacts=67177 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=851 (added in iters=0)
+step 10/60  contacts=1215 (added in iters=0)
+step 20/60  contacts=1360 (added in iters=0)
+step 30/60  contacts=1274 (added in iters=0)
+step 40/60  contacts=1192 (added in iters=0)
+step 50/60  contacts=1199 (added in iters=0)
+[chunk_opt] total contacts=73437 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1122 (added in iters=0)
+step 20/60  contacts=1073 (added in iters=0)
+step 30/60  contacts=1090 (added in iters=0)
+step 40/60  contacts=1089 (added in iters=0)
+step 50/60  contacts=1058 (added in iters=0)
+[chunk_opt] total contacts=65190 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1100 (added in iters=0)
+step 20/60  contacts=1140 (added in iters=0)
+step 30/60  contacts=1119 (added in iters=0)
+step 40/60  contacts=1153 (added in iters=0)
+step 50/60  contacts=1113 (added in iters=0)
+[chunk_opt] total contacts=66650 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=840 (added in iters=0)
+step 10/60  contacts=1214 (added in iters=0)
+step 20/60  contacts=1371 (added in iters=0)
+step 30/60  contacts=1288 (added in iters=0)
+step 40/60  contacts=1214 (added in iters=0)
+step 50/60  contacts=1201 (added in iters=0)
+[chunk_opt] total contacts=73487 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1123 (added in iters=0)
+step 20/60  contacts=1068 (added in iters=0)
+step 30/60  contacts=1086 (added in iters=0)
+step 40/60  contacts=1088 (added in iters=0)
+step 50/60  contacts=1060 (added in iters=0)
+[chunk_opt] total contacts=65040 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1101 (added in iters=0)
+step 20/60  contacts=1132 (added in iters=0)
+step 30/60  contacts=1125 (added in iters=0)
+step 40/60  contacts=1161 (added in iters=0)
+step 50/60  contacts=1113 (added in iters=0)
+[chunk_opt] total contacts=66518 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=839 (added in iters=0)
+step 10/60  contacts=1213 (added in iters=0)
+step 20/60  contacts=1384 (added in iters=0)
+step 30/60  contacts=1307 (added in iters=0)
+step 40/60  contacts=1226 (added in iters=0)
+step 50/60  contacts=1191 (added in iters=0)
+[chunk_opt] total contacts=73809 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1119 (added in iters=0)
+step 20/60  contacts=1068 (added in iters=0)
+step 30/60  contacts=1087 (added in iters=0)
+step 40/60  contacts=1089 (added in iters=0)
+step 50/60  contacts=1064 (added in iters=0)
+[chunk_opt] total contacts=64979 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1096 (added in iters=0)
+step 20/60  contacts=1126 (added in iters=0)
+step 30/60  contacts=1122 (added in iters=0)
+step 40/60  contacts=1159 (added in iters=0)
+step 50/60  contacts=1114 (added in iters=0)
+[chunk_opt] total contacts=66314 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=834 (added in iters=0)
+step 10/60  contacts=1207 (added in iters=0)
+step 20/60  contacts=1392 (added in iters=0)
+step 30/60  contacts=1312 (added in iters=0)
+step 40/60  contacts=1231 (added in iters=0)
+step 50/60  contacts=1189 (added in iters=0)
+[chunk_opt] total contacts=73812 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1116 (added in iters=0)
+step 20/60  contacts=1068 (added in iters=0)
+step 30/60  contacts=1083 (added in iters=0)
+step 40/60  contacts=1098 (added in iters=0)
+step 50/60  contacts=1056 (added in iters=0)
+[chunk_opt] total contacts=64911 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1095 (added in iters=0)
+step 20/60  contacts=1127 (added in iters=0)
+step 30/60  contacts=1117 (added in iters=0)
+step 40/60  contacts=1156 (added in iters=0)
+step 50/60  contacts=1117 (added in iters=0)
+[chunk_opt] total contacts=66280 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+[lbfgs] no Armijo step in 10 halvings, memory reset
+[opt] it  14 ev  60  L 6.9993e-04 (P 0.00e+00)  theta (8.083, 0.010163, 0.3091)  rel err (+1.04e-02, -4.92e-01, +3.03e-02)  |g_u| 8.41e-01  dv0 5.27e-01/7.27e-01  dv@frame 2.36e-01/1.89e-01 (free/contact)  fwd 16s bwd 19s  iters fwd 363/1000 adj 462/1000 (mean/max) capped 14
+step 0/60  contacts=1069 (added in iters=0)
+step 10/60  contacts=1163 (added in iters=0)
+step 20/60  contacts=1134 (added in iters=0)
+step 30/60  contacts=1195 (added in iters=0)
+step 40/60  contacts=1225 (added in iters=0)
+step 50/60  contacts=1267 (added in iters=0)
+[chunk_opt] total contacts=72149 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1091 (added in iters=0)
+step 20/60  contacts=1110 (added in iters=0)
+step 30/60  contacts=1186 (added in iters=0)
+step 40/60  contacts=1245 (added in iters=0)
+step 50/60  contacts=1275 (added in iters=0)
+[chunk_opt] total contacts=70579 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1103 (added in iters=0)
+step 20/60  contacts=1085 (added in iters=0)
+step 30/60  contacts=1113 (added in iters=0)
+step 40/60  contacts=1120 (added in iters=0)
+step 50/60  contacts=1123 (added in iters=0)
+[chunk_opt] total contacts=65487 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=997 (added in iters=0)
+step 10/60  contacts=1219 (added in iters=0)
+step 20/60  contacts=1221 (added in iters=0)
+step 30/60  contacts=1234 (added in iters=0)
+step 40/60  contacts=1229 (added in iters=0)
+step 50/60  contacts=1263 (added in iters=0)
+[chunk_opt] total contacts=73925 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1130 (added in iters=0)
+step 20/60  contacts=1105 (added in iters=0)
+step 30/60  contacts=1196 (added in iters=0)
+step 40/60  contacts=1259 (added in iters=0)
+step 50/60  contacts=1266 (added in iters=0)
+[chunk_opt] total contacts=71411 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=937 (added in iters=0)
+step 10/60  contacts=1084 (added in iters=0)
+step 20/60  contacts=1112 (added in iters=0)
+step 30/60  contacts=1132 (added in iters=0)
+step 40/60  contacts=1150 (added in iters=0)
+step 50/60  contacts=1137 (added in iters=0)
+[chunk_opt] total contacts=66676 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=943 (added in iters=0)
+step 10/60  contacts=1219 (added in iters=0)
+step 20/60  contacts=1170 (added in iters=0)
+step 30/60  contacts=1251 (added in iters=0)
+step 40/60  contacts=1229 (added in iters=0)
+step 50/60  contacts=1228 (added in iters=0)
+[chunk_opt] total contacts=72410 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1128 (added in iters=0)
+step 20/60  contacts=1100 (added in iters=0)
+step 30/60  contacts=1149 (added in iters=0)
+step 40/60  contacts=1197 (added in iters=0)
+step 50/60  contacts=1152 (added in iters=0)
+[chunk_opt] total contacts=68738 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1097 (added in iters=0)
+step 20/60  contacts=1140 (added in iters=0)
+step 30/60  contacts=1188 (added in iters=0)
+step 40/60  contacts=1225 (added in iters=0)
+step 50/60  contacts=1208 (added in iters=0)
+[chunk_opt] total contacts=69281 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=910 (added in iters=0)
+step 10/60  contacts=1272 (added in iters=0)
+step 20/60  contacts=1233 (added in iters=0)
+step 30/60  contacts=1303 (added in iters=0)
+step 40/60  contacts=1215 (added in iters=0)
+step 50/60  contacts=1169 (added in iters=0)
+[chunk_opt] total contacts=72687 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1134 (added in iters=0)
+step 20/60  contacts=1087 (added in iters=0)
+step 30/60  contacts=1143 (added in iters=0)
+step 40/60  contacts=1200 (added in iters=0)
+step 50/60  contacts=1157 (added in iters=0)
+[chunk_opt] total contacts=68286 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1119 (added in iters=0)
+step 20/60  contacts=1173 (added in iters=0)
+step 30/60  contacts=1185 (added in iters=0)
+step 40/60  contacts=1205 (added in iters=0)
+step 50/60  contacts=1174 (added in iters=0)
+[chunk_opt] total contacts=69130 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=884 (added in iters=0)
+step 10/60  contacts=1242 (added in iters=0)
+step 20/60  contacts=1342 (added in iters=0)
+step 30/60  contacts=1290 (added in iters=0)
+step 40/60  contacts=1224 (added in iters=0)
+step 50/60  contacts=1172 (added in iters=0)
+[chunk_opt] total contacts=73710 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1142 (added in iters=0)
+step 20/60  contacts=1091 (added in iters=0)
+step 30/60  contacts=1116 (added in iters=0)
+step 40/60  contacts=1135 (added in iters=0)
+step 50/60  contacts=1091 (added in iters=0)
+[chunk_opt] total contacts=66430 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1108 (added in iters=0)
+step 20/60  contacts=1155 (added in iters=0)
+step 30/60  contacts=1168 (added in iters=0)
+step 40/60  contacts=1158 (added in iters=0)
+step 50/60  contacts=1151 (added in iters=0)
+[chunk_opt] total contacts=68009 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=859 (added in iters=0)
+step 10/60  contacts=1232 (added in iters=0)
+step 20/60  contacts=1358 (added in iters=0)
+step 30/60  contacts=1270 (added in iters=0)
+step 40/60  contacts=1217 (added in iters=0)
+step 50/60  contacts=1203 (added in iters=0)
+[chunk_opt] total contacts=74021 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1132 (added in iters=0)
+step 20/60  contacts=1071 (added in iters=0)
+step 30/60  contacts=1104 (added in iters=0)
+step 40/60  contacts=1096 (added in iters=0)
+step 50/60  contacts=1058 (added in iters=0)
+[chunk_opt] total contacts=65425 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1107 (added in iters=0)
+step 20/60  contacts=1140 (added in iters=0)
+step 30/60  contacts=1148 (added in iters=0)
+step 40/60  contacts=1151 (added in iters=0)
+step 50/60  contacts=1132 (added in iters=0)
+[chunk_opt] total contacts=67177 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=851 (added in iters=0)
+step 10/60  contacts=1215 (added in iters=0)
+step 20/60  contacts=1360 (added in iters=0)
+step 30/60  contacts=1274 (added in iters=0)
+step 40/60  contacts=1192 (added in iters=0)
+step 50/60  contacts=1199 (added in iters=0)
+[chunk_opt] total contacts=73437 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1122 (added in iters=0)
+step 20/60  contacts=1073 (added in iters=0)
+step 30/60  contacts=1090 (added in iters=0)
+step 40/60  contacts=1089 (added in iters=0)
+step 50/60  contacts=1058 (added in iters=0)
+[chunk_opt] total contacts=65190 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1100 (added in iters=0)
+step 20/60  contacts=1140 (added in iters=0)
+step 30/60  contacts=1119 (added in iters=0)
+step 40/60  contacts=1153 (added in iters=0)
+step 50/60  contacts=1113 (added in iters=0)
+[chunk_opt] total contacts=66650 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=840 (added in iters=0)
+step 10/60  contacts=1214 (added in iters=0)
+step 20/60  contacts=1371 (added in iters=0)
+step 30/60  contacts=1288 (added in iters=0)
+step 40/60  contacts=1214 (added in iters=0)
+step 50/60  contacts=1201 (added in iters=0)
+[chunk_opt] total contacts=73487 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1123 (added in iters=0)
+step 20/60  contacts=1068 (added in iters=0)
+step 30/60  contacts=1086 (added in iters=0)
+step 40/60  contacts=1088 (added in iters=0)
+step 50/60  contacts=1060 (added in iters=0)
+[chunk_opt] total contacts=65040 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1101 (added in iters=0)
+step 20/60  contacts=1132 (added in iters=0)
+step 30/60  contacts=1125 (added in iters=0)
+step 40/60  contacts=1161 (added in iters=0)
+step 50/60  contacts=1113 (added in iters=0)
+[chunk_opt] total contacts=66518 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=839 (added in iters=0)
+step 10/60  contacts=1213 (added in iters=0)
+step 20/60  contacts=1384 (added in iters=0)
+step 30/60  contacts=1307 (added in iters=0)
+step 40/60  contacts=1226 (added in iters=0)
+step 50/60  contacts=1191 (added in iters=0)
+[chunk_opt] total contacts=73809 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1119 (added in iters=0)
+step 20/60  contacts=1068 (added in iters=0)
+step 30/60  contacts=1087 (added in iters=0)
+step 40/60  contacts=1089 (added in iters=0)
+step 50/60  contacts=1064 (added in iters=0)
+[chunk_opt] total contacts=64979 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1096 (added in iters=0)
+step 20/60  contacts=1126 (added in iters=0)
+step 30/60  contacts=1122 (added in iters=0)
+step 40/60  contacts=1159 (added in iters=0)
+step 50/60  contacts=1114 (added in iters=0)
+[chunk_opt] total contacts=66314 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=834 (added in iters=0)
+step 10/60  contacts=1207 (added in iters=0)
+step 20/60  contacts=1392 (added in iters=0)
+step 30/60  contacts=1312 (added in iters=0)
+step 40/60  contacts=1231 (added in iters=0)
+step 50/60  contacts=1189 (added in iters=0)
+[chunk_opt] total contacts=73812 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1116 (added in iters=0)
+step 20/60  contacts=1068 (added in iters=0)
+step 30/60  contacts=1083 (added in iters=0)
+step 40/60  contacts=1098 (added in iters=0)
+step 50/60  contacts=1056 (added in iters=0)
+[chunk_opt] total contacts=64911 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1095 (added in iters=0)
+step 20/60  contacts=1127 (added in iters=0)
+step 30/60  contacts=1117 (added in iters=0)
+step 40/60  contacts=1156 (added in iters=0)
+step 50/60  contacts=1117 (added in iters=0)
+[chunk_opt] total contacts=66280 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+[lbfgs] no Armijo step in 10 halvings, memory reset
+[opt] it  15 ev  70  L 6.9993e-04 (P 0.00e+00)  theta (8.083, 0.010163, 0.3091)  rel err (+1.04e-02, -4.92e-01, +3.03e-02)  |g_u| 8.41e-01  dv0 5.27e-01/7.27e-01  dv@frame 2.36e-01/1.89e-01 (free/contact)  fwd 16s bwd 19s  iters fwd 363/1000 adj 462/1000 (mean/max) capped 14
+step 0/60  contacts=1069 (added in iters=0)
+step 10/60  contacts=1163 (added in iters=0)
+step 20/60  contacts=1134 (added in iters=0)
+step 30/60  contacts=1195 (added in iters=0)
+step 40/60  contacts=1225 (added in iters=0)
+step 50/60  contacts=1267 (added in iters=0)
+[chunk_opt] total contacts=72149 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1091 (added in iters=0)
+step 20/60  contacts=1110 (added in iters=0)
+step 30/60  contacts=1186 (added in iters=0)
+step 40/60  contacts=1245 (added in iters=0)
+step 50/60  contacts=1275 (added in iters=0)
+[chunk_opt] total contacts=70579 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1103 (added in iters=0)
+step 20/60  contacts=1085 (added in iters=0)
+step 30/60  contacts=1113 (added in iters=0)
+step 40/60  contacts=1120 (added in iters=0)
+step 50/60  contacts=1123 (added in iters=0)
+[chunk_opt] total contacts=65487 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=997 (added in iters=0)
+step 10/60  contacts=1219 (added in iters=0)
+step 20/60  contacts=1221 (added in iters=0)
+step 30/60  contacts=1234 (added in iters=0)
+step 40/60  contacts=1229 (added in iters=0)
+step 50/60  contacts=1263 (added in iters=0)
+[chunk_opt] total contacts=73925 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1130 (added in iters=0)
+step 20/60  contacts=1105 (added in iters=0)
+step 30/60  contacts=1196 (added in iters=0)
+step 40/60  contacts=1259 (added in iters=0)
+step 50/60  contacts=1266 (added in iters=0)
+[chunk_opt] total contacts=71411 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=937 (added in iters=0)
+step 10/60  contacts=1084 (added in iters=0)
+step 20/60  contacts=1112 (added in iters=0)
+step 30/60  contacts=1132 (added in iters=0)
+step 40/60  contacts=1150 (added in iters=0)
+step 50/60  contacts=1137 (added in iters=0)
+[chunk_opt] total contacts=66676 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=943 (added in iters=0)
+step 10/60  contacts=1219 (added in iters=0)
+step 20/60  contacts=1170 (added in iters=0)
+step 30/60  contacts=1251 (added in iters=0)
+step 40/60  contacts=1229 (added in iters=0)
+step 50/60  contacts=1228 (added in iters=0)
+[chunk_opt] total contacts=72410 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1128 (added in iters=0)
+step 20/60  contacts=1100 (added in iters=0)
+step 30/60  contacts=1149 (added in iters=0)
+step 40/60  contacts=1197 (added in iters=0)
+step 50/60  contacts=1152 (added in iters=0)
+[chunk_opt] total contacts=68738 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1097 (added in iters=0)
+step 20/60  contacts=1140 (added in iters=0)
+step 30/60  contacts=1188 (added in iters=0)
+step 40/60  contacts=1225 (added in iters=0)
+step 50/60  contacts=1208 (added in iters=0)
+[chunk_opt] total contacts=69281 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=910 (added in iters=0)
+step 10/60  contacts=1272 (added in iters=0)
+step 20/60  contacts=1233 (added in iters=0)
+step 30/60  contacts=1303 (added in iters=0)
+step 40/60  contacts=1215 (added in iters=0)
+step 50/60  contacts=1169 (added in iters=0)
+[chunk_opt] total contacts=72687 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1134 (added in iters=0)
+step 20/60  contacts=1087 (added in iters=0)
+step 30/60  contacts=1143 (added in iters=0)
+step 40/60  contacts=1200 (added in iters=0)
+step 50/60  contacts=1157 (added in iters=0)
+[chunk_opt] total contacts=68286 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1119 (added in iters=0)
+step 20/60  contacts=1173 (added in iters=0)
+step 30/60  contacts=1185 (added in iters=0)
+step 40/60  contacts=1205 (added in iters=0)
+step 50/60  contacts=1174 (added in iters=0)
+[chunk_opt] total contacts=69130 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=884 (added in iters=0)
+step 10/60  contacts=1242 (added in iters=0)
+step 20/60  contacts=1342 (added in iters=0)
+step 30/60  contacts=1290 (added in iters=0)
+step 40/60  contacts=1224 (added in iters=0)
+step 50/60  contacts=1172 (added in iters=0)
+[chunk_opt] total contacts=73710 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1142 (added in iters=0)
+step 20/60  contacts=1091 (added in iters=0)
+step 30/60  contacts=1116 (added in iters=0)
+step 40/60  contacts=1135 (added in iters=0)
+step 50/60  contacts=1091 (added in iters=0)
+[chunk_opt] total contacts=66430 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1108 (added in iters=0)
+step 20/60  contacts=1155 (added in iters=0)
+step 30/60  contacts=1168 (added in iters=0)
+step 40/60  contacts=1158 (added in iters=0)
+step 50/60  contacts=1151 (added in iters=0)
+[chunk_opt] total contacts=68009 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=859 (added in iters=0)
+step 10/60  contacts=1232 (added in iters=0)
+step 20/60  contacts=1358 (added in iters=0)
+step 30/60  contacts=1270 (added in iters=0)
+step 40/60  contacts=1217 (added in iters=0)
+step 50/60  contacts=1203 (added in iters=0)
+[chunk_opt] total contacts=74021 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1132 (added in iters=0)
+step 20/60  contacts=1071 (added in iters=0)
+step 30/60  contacts=1104 (added in iters=0)
+step 40/60  contacts=1096 (added in iters=0)
+step 50/60  contacts=1058 (added in iters=0)
+[chunk_opt] total contacts=65425 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1107 (added in iters=0)
+step 20/60  contacts=1140 (added in iters=0)
+step 30/60  contacts=1148 (added in iters=0)
+step 40/60  contacts=1151 (added in iters=0)
+step 50/60  contacts=1132 (added in iters=0)
+[chunk_opt] total contacts=67177 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=851 (added in iters=0)
+step 10/60  contacts=1215 (added in iters=0)
+step 20/60  contacts=1360 (added in iters=0)
+step 30/60  contacts=1274 (added in iters=0)
+step 40/60  contacts=1192 (added in iters=0)
+step 50/60  contacts=1199 (added in iters=0)
+[chunk_opt] total contacts=73437 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1122 (added in iters=0)
+step 20/60  contacts=1073 (added in iters=0)
+step 30/60  contacts=1090 (added in iters=0)
+step 40/60  contacts=1089 (added in iters=0)
+step 50/60  contacts=1058 (added in iters=0)
+[chunk_opt] total contacts=65190 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1100 (added in iters=0)
+step 20/60  contacts=1140 (added in iters=0)
+step 30/60  contacts=1119 (added in iters=0)
+step 40/60  contacts=1153 (added in iters=0)
+step 50/60  contacts=1113 (added in iters=0)
+[chunk_opt] total contacts=66650 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=840 (added in iters=0)
+step 10/60  contacts=1214 (added in iters=0)
+step 20/60  contacts=1371 (added in iters=0)
+step 30/60  contacts=1288 (added in iters=0)
+step 40/60  contacts=1214 (added in iters=0)
+step 50/60  contacts=1201 (added in iters=0)
+[chunk_opt] total contacts=73487 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1123 (added in iters=0)
+step 20/60  contacts=1068 (added in iters=0)
+step 30/60  contacts=1086 (added in iters=0)
+step 40/60  contacts=1088 (added in iters=0)
+step 50/60  contacts=1060 (added in iters=0)
+[chunk_opt] total contacts=65040 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1101 (added in iters=0)
+step 20/60  contacts=1132 (added in iters=0)
+step 30/60  contacts=1125 (added in iters=0)
+step 40/60  contacts=1161 (added in iters=0)
+step 50/60  contacts=1113 (added in iters=0)
+[chunk_opt] total contacts=66518 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=839 (added in iters=0)
+step 10/60  contacts=1213 (added in iters=0)
+step 20/60  contacts=1384 (added in iters=0)
+step 30/60  contacts=1307 (added in iters=0)
+step 40/60  contacts=1226 (added in iters=0)
+step 50/60  contacts=1191 (added in iters=0)
+[chunk_opt] total contacts=73809 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1119 (added in iters=0)
+step 20/60  contacts=1068 (added in iters=0)
+step 30/60  contacts=1087 (added in iters=0)
+step 40/60  contacts=1089 (added in iters=0)
+step 50/60  contacts=1064 (added in iters=0)
+[chunk_opt] total contacts=64979 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1096 (added in iters=0)
+step 20/60  contacts=1126 (added in iters=0)
+step 30/60  contacts=1122 (added in iters=0)
+step 40/60  contacts=1159 (added in iters=0)
+step 50/60  contacts=1114 (added in iters=0)
+[chunk_opt] total contacts=66314 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=834 (added in iters=0)
+step 10/60  contacts=1207 (added in iters=0)
+step 20/60  contacts=1392 (added in iters=0)
+step 30/60  contacts=1312 (added in iters=0)
+step 40/60  contacts=1231 (added in iters=0)
+step 50/60  contacts=1189 (added in iters=0)
+[chunk_opt] total contacts=73812 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1116 (added in iters=0)
+step 20/60  contacts=1068 (added in iters=0)
+step 30/60  contacts=1083 (added in iters=0)
+step 40/60  contacts=1098 (added in iters=0)
+step 50/60  contacts=1056 (added in iters=0)
+[chunk_opt] total contacts=64911 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1095 (added in iters=0)
+step 20/60  contacts=1127 (added in iters=0)
+step 30/60  contacts=1117 (added in iters=0)
+step 40/60  contacts=1156 (added in iters=0)
+step 50/60  contacts=1117 (added in iters=0)
+[chunk_opt] total contacts=66280 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+[lbfgs] no Armijo step in 10 halvings, memory reset
+[opt] it  16 ev  80  L 6.9993e-04 (P 0.00e+00)  theta (8.083, 0.010163, 0.3091)  rel err (+1.04e-02, -4.92e-01, +3.03e-02)  |g_u| 8.41e-01  dv0 5.27e-01/7.27e-01  dv@frame 2.36e-01/1.89e-01 (free/contact)  fwd 16s bwd 19s  iters fwd 363/1000 adj 462/1000 (mean/max) capped 14
+step 0/60  contacts=1069 (added in iters=0)
+step 10/60  contacts=1163 (added in iters=0)
+step 20/60  contacts=1134 (added in iters=0)
+step 30/60  contacts=1195 (added in iters=0)
+step 40/60  contacts=1225 (added in iters=0)
+step 50/60  contacts=1267 (added in iters=0)
+[chunk_opt] total contacts=72149 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1091 (added in iters=0)
+step 20/60  contacts=1110 (added in iters=0)
+step 30/60  contacts=1186 (added in iters=0)
+step 40/60  contacts=1245 (added in iters=0)
+step 50/60  contacts=1275 (added in iters=0)
+[chunk_opt] total contacts=70579 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1103 (added in iters=0)
+step 20/60  contacts=1085 (added in iters=0)
+step 30/60  contacts=1113 (added in iters=0)
+step 40/60  contacts=1120 (added in iters=0)
+step 50/60  contacts=1123 (added in iters=0)
+[chunk_opt] total contacts=65487 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=997 (added in iters=0)
+step 10/60  contacts=1219 (added in iters=0)
+step 20/60  contacts=1221 (added in iters=0)
+step 30/60  contacts=1234 (added in iters=0)
+step 40/60  contacts=1229 (added in iters=0)
+step 50/60  contacts=1263 (added in iters=0)
+[chunk_opt] total contacts=73925 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1130 (added in iters=0)
+step 20/60  contacts=1105 (added in iters=0)
+step 30/60  contacts=1196 (added in iters=0)
+step 40/60  contacts=1259 (added in iters=0)
+step 50/60  contacts=1266 (added in iters=0)
+[chunk_opt] total contacts=71411 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=937 (added in iters=0)
+step 10/60  contacts=1084 (added in iters=0)
+step 20/60  contacts=1112 (added in iters=0)
+step 30/60  contacts=1132 (added in iters=0)
+step 40/60  contacts=1150 (added in iters=0)
+step 50/60  contacts=1137 (added in iters=0)
+[chunk_opt] total contacts=66676 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=943 (added in iters=0)
+step 10/60  contacts=1219 (added in iters=0)
+step 20/60  contacts=1170 (added in iters=0)
+step 30/60  contacts=1251 (added in iters=0)
+step 40/60  contacts=1229 (added in iters=0)
+step 50/60  contacts=1228 (added in iters=0)
+[chunk_opt] total contacts=72410 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1128 (added in iters=0)
+step 20/60  contacts=1100 (added in iters=0)
+step 30/60  contacts=1149 (added in iters=0)
+step 40/60  contacts=1197 (added in iters=0)
+step 50/60  contacts=1152 (added in iters=0)
+[chunk_opt] total contacts=68738 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1097 (added in iters=0)
+step 20/60  contacts=1140 (added in iters=0)
+step 30/60  contacts=1188 (added in iters=0)
+step 40/60  contacts=1225 (added in iters=0)
+step 50/60  contacts=1208 (added in iters=0)
+[chunk_opt] total contacts=69281 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=910 (added in iters=0)
+step 10/60  contacts=1272 (added in iters=0)
+step 20/60  contacts=1233 (added in iters=0)
+step 30/60  contacts=1303 (added in iters=0)
+step 40/60  contacts=1215 (added in iters=0)
+step 50/60  contacts=1169 (added in iters=0)
+[chunk_opt] total contacts=72687 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1134 (added in iters=0)
+step 20/60  contacts=1087 (added in iters=0)
+step 30/60  contacts=1143 (added in iters=0)
+step 40/60  contacts=1200 (added in iters=0)
+step 50/60  contacts=1157 (added in iters=0)
+[chunk_opt] total contacts=68286 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1119 (added in iters=0)
+step 20/60  contacts=1173 (added in iters=0)
+step 30/60  contacts=1185 (added in iters=0)
+step 40/60  contacts=1205 (added in iters=0)
+step 50/60  contacts=1174 (added in iters=0)
+[chunk_opt] total contacts=69130 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=884 (added in iters=0)
+step 10/60  contacts=1242 (added in iters=0)
+step 20/60  contacts=1342 (added in iters=0)
+step 30/60  contacts=1290 (added in iters=0)
+step 40/60  contacts=1224 (added in iters=0)
+step 50/60  contacts=1172 (added in iters=0)
+[chunk_opt] total contacts=73710 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1142 (added in iters=0)
+step 20/60  contacts=1091 (added in iters=0)
+step 30/60  contacts=1116 (added in iters=0)
+step 40/60  contacts=1135 (added in iters=0)
+step 50/60  contacts=1091 (added in iters=0)
+[chunk_opt] total contacts=66430 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1108 (added in iters=0)
+step 20/60  contacts=1155 (added in iters=0)
+step 30/60  contacts=1168 (added in iters=0)
+step 40/60  contacts=1158 (added in iters=0)
+step 50/60  contacts=1151 (added in iters=0)
+[chunk_opt] total contacts=68009 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=859 (added in iters=0)
+step 10/60  contacts=1232 (added in iters=0)
+step 20/60  contacts=1358 (added in iters=0)
+step 30/60  contacts=1270 (added in iters=0)
+step 40/60  contacts=1217 (added in iters=0)
+step 50/60  contacts=1203 (added in iters=0)
+[chunk_opt] total contacts=74021 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1132 (added in iters=0)
+step 20/60  contacts=1071 (added in iters=0)
+step 30/60  contacts=1104 (added in iters=0)
+step 40/60  contacts=1096 (added in iters=0)
+step 50/60  contacts=1058 (added in iters=0)
+[chunk_opt] total contacts=65425 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1107 (added in iters=0)
+step 20/60  contacts=1140 (added in iters=0)
+step 30/60  contacts=1148 (added in iters=0)
+step 40/60  contacts=1151 (added in iters=0)
+step 50/60  contacts=1132 (added in iters=0)
+[chunk_opt] total contacts=67177 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=851 (added in iters=0)
+step 10/60  contacts=1215 (added in iters=0)
+step 20/60  contacts=1360 (added in iters=0)
+step 30/60  contacts=1274 (added in iters=0)
+step 40/60  contacts=1192 (added in iters=0)
+step 50/60  contacts=1199 (added in iters=0)
+[chunk_opt] total contacts=73437 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1122 (added in iters=0)
+step 20/60  contacts=1073 (added in iters=0)
+step 30/60  contacts=1090 (added in iters=0)
+step 40/60  contacts=1089 (added in iters=0)
+step 50/60  contacts=1058 (added in iters=0)
+[chunk_opt] total contacts=65190 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1100 (added in iters=0)
+step 20/60  contacts=1140 (added in iters=0)
+step 30/60  contacts=1119 (added in iters=0)
+step 40/60  contacts=1153 (added in iters=0)
+step 50/60  contacts=1113 (added in iters=0)
+[chunk_opt] total contacts=66650 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=840 (added in iters=0)
+step 10/60  contacts=1214 (added in iters=0)
+step 20/60  contacts=1371 (added in iters=0)
+step 30/60  contacts=1288 (added in iters=0)
+step 40/60  contacts=1214 (added in iters=0)
+step 50/60  contacts=1201 (added in iters=0)
+[chunk_opt] total contacts=73487 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1123 (added in iters=0)
+step 20/60  contacts=1068 (added in iters=0)
+step 30/60  contacts=1086 (added in iters=0)
+step 40/60  contacts=1088 (added in iters=0)
+step 50/60  contacts=1060 (added in iters=0)
+[chunk_opt] total contacts=65040 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1101 (added in iters=0)
+step 20/60  contacts=1132 (added in iters=0)
+step 30/60  contacts=1125 (added in iters=0)
+step 40/60  contacts=1161 (added in iters=0)
+step 50/60  contacts=1113 (added in iters=0)
+[chunk_opt] total contacts=66518 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=839 (added in iters=0)
+step 10/60  contacts=1213 (added in iters=0)
+step 20/60  contacts=1384 (added in iters=0)
+step 30/60  contacts=1307 (added in iters=0)
+step 40/60  contacts=1226 (added in iters=0)
+step 50/60  contacts=1191 (added in iters=0)
+[chunk_opt] total contacts=73809 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1119 (added in iters=0)
+step 20/60  contacts=1068 (added in iters=0)
+step 30/60  contacts=1087 (added in iters=0)
+step 40/60  contacts=1089 (added in iters=0)
+step 50/60  contacts=1064 (added in iters=0)
+[chunk_opt] total contacts=64979 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1096 (added in iters=0)
+step 20/60  contacts=1126 (added in iters=0)
+step 30/60  contacts=1122 (added in iters=0)
+step 40/60  contacts=1159 (added in iters=0)
+step 50/60  contacts=1114 (added in iters=0)
+[chunk_opt] total contacts=66314 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=834 (added in iters=0)
+step 10/60  contacts=1207 (added in iters=0)
+step 20/60  contacts=1392 (added in iters=0)
+step 30/60  contacts=1312 (added in iters=0)
+step 40/60  contacts=1231 (added in iters=0)
+step 50/60  contacts=1189 (added in iters=0)
+[chunk_opt] total contacts=73812 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1116 (added in iters=0)
+step 20/60  contacts=1068 (added in iters=0)
+step 30/60  contacts=1083 (added in iters=0)
+step 40/60  contacts=1098 (added in iters=0)
+step 50/60  contacts=1056 (added in iters=0)
+[chunk_opt] total contacts=64911 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1095 (added in iters=0)
+step 20/60  contacts=1127 (added in iters=0)
+step 30/60  contacts=1117 (added in iters=0)
+step 40/60  contacts=1156 (added in iters=0)
+step 50/60  contacts=1117 (added in iters=0)
+[chunk_opt] total contacts=66280 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+[lbfgs] no Armijo step in 10 halvings, memory reset
+[opt] it  17 ev  90  L 6.9993e-04 (P 0.00e+00)  theta (8.083, 0.010163, 0.3091)  rel err (+1.04e-02, -4.92e-01, +3.03e-02)  |g_u| 8.41e-01  dv0 5.27e-01/7.27e-01  dv@frame 2.36e-01/1.89e-01 (free/contact)  fwd 16s bwd 19s  iters fwd 363/1000 adj 462/1000 (mean/max) capped 14
+step 0/60  contacts=1069 (added in iters=0)
+step 10/60  contacts=1163 (added in iters=0)
+step 20/60  contacts=1134 (added in iters=0)
+step 30/60  contacts=1195 (added in iters=0)
+step 40/60  contacts=1225 (added in iters=0)
+step 50/60  contacts=1267 (added in iters=0)
+[chunk_opt] total contacts=72149 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1091 (added in iters=0)
+step 20/60  contacts=1110 (added in iters=0)
+step 30/60  contacts=1186 (added in iters=0)
+step 40/60  contacts=1245 (added in iters=0)
+step 50/60  contacts=1275 (added in iters=0)
+[chunk_opt] total contacts=70579 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1103 (added in iters=0)
+step 20/60  contacts=1085 (added in iters=0)
+step 30/60  contacts=1113 (added in iters=0)
+step 40/60  contacts=1120 (added in iters=0)
+step 50/60  contacts=1123 (added in iters=0)
+[chunk_opt] total contacts=65487 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=997 (added in iters=0)
+step 10/60  contacts=1219 (added in iters=0)
+step 20/60  contacts=1221 (added in iters=0)
+step 30/60  contacts=1234 (added in iters=0)
+step 40/60  contacts=1229 (added in iters=0)
+step 50/60  contacts=1263 (added in iters=0)
+[chunk_opt] total contacts=73925 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1130 (added in iters=0)
+step 20/60  contacts=1105 (added in iters=0)
+step 30/60  contacts=1196 (added in iters=0)
+step 40/60  contacts=1259 (added in iters=0)
+step 50/60  contacts=1266 (added in iters=0)
+[chunk_opt] total contacts=71411 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=937 (added in iters=0)
+step 10/60  contacts=1084 (added in iters=0)
+step 20/60  contacts=1112 (added in iters=0)
+step 30/60  contacts=1132 (added in iters=0)
+step 40/60  contacts=1150 (added in iters=0)
+step 50/60  contacts=1137 (added in iters=0)
+[chunk_opt] total contacts=66676 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=943 (added in iters=0)
+step 10/60  contacts=1219 (added in iters=0)
+step 20/60  contacts=1170 (added in iters=0)
+step 30/60  contacts=1251 (added in iters=0)
+step 40/60  contacts=1229 (added in iters=0)
+step 50/60  contacts=1228 (added in iters=0)
+[chunk_opt] total contacts=72410 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1128 (added in iters=0)
+step 20/60  contacts=1100 (added in iters=0)
+step 30/60  contacts=1149 (added in iters=0)
+step 40/60  contacts=1197 (added in iters=0)
+step 50/60  contacts=1152 (added in iters=0)
+[chunk_opt] total contacts=68738 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1097 (added in iters=0)
+step 20/60  contacts=1140 (added in iters=0)
+step 30/60  contacts=1188 (added in iters=0)
+step 40/60  contacts=1225 (added in iters=0)
+step 50/60  contacts=1208 (added in iters=0)
+[chunk_opt] total contacts=69281 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=910 (added in iters=0)
+step 10/60  contacts=1272 (added in iters=0)
+step 20/60  contacts=1233 (added in iters=0)
+step 30/60  contacts=1303 (added in iters=0)
+step 40/60  contacts=1215 (added in iters=0)
+step 50/60  contacts=1169 (added in iters=0)
+[chunk_opt] total contacts=72687 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1134 (added in iters=0)
+step 20/60  contacts=1087 (added in iters=0)
+step 30/60  contacts=1143 (added in iters=0)
+step 40/60  contacts=1200 (added in iters=0)
+step 50/60  contacts=1157 (added in iters=0)
+[chunk_opt] total contacts=68286 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1119 (added in iters=0)
+step 20/60  contacts=1173 (added in iters=0)
+step 30/60  contacts=1185 (added in iters=0)
+step 40/60  contacts=1205 (added in iters=0)
+step 50/60  contacts=1174 (added in iters=0)
+[chunk_opt] total contacts=69130 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=884 (added in iters=0)
+step 10/60  contacts=1242 (added in iters=0)
+step 20/60  contacts=1342 (added in iters=0)
+step 30/60  contacts=1290 (added in iters=0)
+step 40/60  contacts=1224 (added in iters=0)
+step 50/60  contacts=1172 (added in iters=0)
+[chunk_opt] total contacts=73710 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1142 (added in iters=0)
+step 20/60  contacts=1091 (added in iters=0)
+step 30/60  contacts=1116 (added in iters=0)
+step 40/60  contacts=1135 (added in iters=0)
+step 50/60  contacts=1091 (added in iters=0)
+[chunk_opt] total contacts=66430 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1108 (added in iters=0)
+step 20/60  contacts=1155 (added in iters=0)
+step 30/60  contacts=1168 (added in iters=0)
+step 40/60  contacts=1158 (added in iters=0)
+step 50/60  contacts=1151 (added in iters=0)
+[chunk_opt] total contacts=68009 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=859 (added in iters=0)
+step 10/60  contacts=1232 (added in iters=0)
+step 20/60  contacts=1358 (added in iters=0)
+step 30/60  contacts=1270 (added in iters=0)
+step 40/60  contacts=1217 (added in iters=0)
+step 50/60  contacts=1203 (added in iters=0)
+[chunk_opt] total contacts=74021 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1132 (added in iters=0)
+step 20/60  contacts=1071 (added in iters=0)
+step 30/60  contacts=1104 (added in iters=0)
+step 40/60  contacts=1096 (added in iters=0)
+step 50/60  contacts=1058 (added in iters=0)
+[chunk_opt] total contacts=65425 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1107 (added in iters=0)
+step 20/60  contacts=1140 (added in iters=0)
+step 30/60  contacts=1148 (added in iters=0)
+step 40/60  contacts=1151 (added in iters=0)
+step 50/60  contacts=1132 (added in iters=0)
+[chunk_opt] total contacts=67177 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=851 (added in iters=0)
+step 10/60  contacts=1215 (added in iters=0)
+step 20/60  contacts=1360 (added in iters=0)
+step 30/60  contacts=1274 (added in iters=0)
+step 40/60  contacts=1192 (added in iters=0)
+step 50/60  contacts=1199 (added in iters=0)
+[chunk_opt] total contacts=73437 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1122 (added in iters=0)
+step 20/60  contacts=1073 (added in iters=0)
+step 30/60  contacts=1090 (added in iters=0)
+step 40/60  contacts=1089 (added in iters=0)
+step 50/60  contacts=1058 (added in iters=0)
+[chunk_opt] total contacts=65190 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1100 (added in iters=0)
+step 20/60  contacts=1140 (added in iters=0)
+step 30/60  contacts=1119 (added in iters=0)
+step 40/60  contacts=1153 (added in iters=0)
+step 50/60  contacts=1113 (added in iters=0)
+[chunk_opt] total contacts=66650 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=840 (added in iters=0)
+step 10/60  contacts=1214 (added in iters=0)
+step 20/60  contacts=1371 (added in iters=0)
+step 30/60  contacts=1288 (added in iters=0)
+step 40/60  contacts=1214 (added in iters=0)
+step 50/60  contacts=1201 (added in iters=0)
+[chunk_opt] total contacts=73487 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1123 (added in iters=0)
+step 20/60  contacts=1068 (added in iters=0)
+step 30/60  contacts=1086 (added in iters=0)
+step 40/60  contacts=1088 (added in iters=0)
+step 50/60  contacts=1060 (added in iters=0)
+[chunk_opt] total contacts=65040 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1101 (added in iters=0)
+step 20/60  contacts=1132 (added in iters=0)
+step 30/60  contacts=1125 (added in iters=0)
+step 40/60  contacts=1161 (added in iters=0)
+step 50/60  contacts=1113 (added in iters=0)
+[chunk_opt] total contacts=66518 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=839 (added in iters=0)
+step 10/60  contacts=1213 (added in iters=0)
+step 20/60  contacts=1384 (added in iters=0)
+step 30/60  contacts=1307 (added in iters=0)
+step 40/60  contacts=1226 (added in iters=0)
+step 50/60  contacts=1191 (added in iters=0)
+[chunk_opt] total contacts=73809 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1119 (added in iters=0)
+step 20/60  contacts=1068 (added in iters=0)
+step 30/60  contacts=1087 (added in iters=0)
+step 40/60  contacts=1089 (added in iters=0)
+step 50/60  contacts=1064 (added in iters=0)
+[chunk_opt] total contacts=64979 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1096 (added in iters=0)
+step 20/60  contacts=1126 (added in iters=0)
+step 30/60  contacts=1122 (added in iters=0)
+step 40/60  contacts=1159 (added in iters=0)
+step 50/60  contacts=1114 (added in iters=0)
+[chunk_opt] total contacts=66314 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=834 (added in iters=0)
+step 10/60  contacts=1207 (added in iters=0)
+step 20/60  contacts=1392 (added in iters=0)
+step 30/60  contacts=1312 (added in iters=0)
+step 40/60  contacts=1231 (added in iters=0)
+step 50/60  contacts=1189 (added in iters=0)
+[chunk_opt] total contacts=73812 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1116 (added in iters=0)
+step 20/60  contacts=1068 (added in iters=0)
+step 30/60  contacts=1083 (added in iters=0)
+step 40/60  contacts=1098 (added in iters=0)
+step 50/60  contacts=1056 (added in iters=0)
+[chunk_opt] total contacts=64911 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1095 (added in iters=0)
+step 20/60  contacts=1127 (added in iters=0)
+step 30/60  contacts=1117 (added in iters=0)
+step 40/60  contacts=1156 (added in iters=0)
+step 50/60  contacts=1117 (added in iters=0)
+[chunk_opt] total contacts=66280 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+[lbfgs] no Armijo step in 10 halvings, memory reset
+[opt] it  18 ev 100  L 6.9993e-04 (P 0.00e+00)  theta (8.083, 0.010163, 0.3091)  rel err (+1.04e-02, -4.92e-01, +3.03e-02)  |g_u| 8.41e-01  dv0 5.27e-01/7.27e-01  dv@frame 2.36e-01/1.89e-01 (free/contact)  fwd 16s bwd 19s  iters fwd 363/1000 adj 462/1000 (mean/max) capped 14
+step 0/60  contacts=1069 (added in iters=0)
+step 10/60  contacts=1163 (added in iters=0)
+step 20/60  contacts=1134 (added in iters=0)
+step 30/60  contacts=1195 (added in iters=0)
+step 40/60  contacts=1225 (added in iters=0)
+step 50/60  contacts=1267 (added in iters=0)
+[chunk_opt] total contacts=72149 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1091 (added in iters=0)
+step 20/60  contacts=1110 (added in iters=0)
+step 30/60  contacts=1186 (added in iters=0)
+step 40/60  contacts=1245 (added in iters=0)
+step 50/60  contacts=1275 (added in iters=0)
+[chunk_opt] total contacts=70579 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1103 (added in iters=0)
+step 20/60  contacts=1085 (added in iters=0)
+step 30/60  contacts=1113 (added in iters=0)
+step 40/60  contacts=1120 (added in iters=0)
+step 50/60  contacts=1123 (added in iters=0)
+[chunk_opt] total contacts=65487 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=997 (added in iters=0)
+step 10/60  contacts=1219 (added in iters=0)
+step 20/60  contacts=1221 (added in iters=0)
+step 30/60  contacts=1234 (added in iters=0)
+step 40/60  contacts=1229 (added in iters=0)
+step 50/60  contacts=1263 (added in iters=0)
+[chunk_opt] total contacts=73925 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1130 (added in iters=0)
+step 20/60  contacts=1105 (added in iters=0)
+step 30/60  contacts=1196 (added in iters=0)
+step 40/60  contacts=1259 (added in iters=0)
+step 50/60  contacts=1266 (added in iters=0)
+[chunk_opt] total contacts=71411 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=937 (added in iters=0)
+step 10/60  contacts=1084 (added in iters=0)
+step 20/60  contacts=1112 (added in iters=0)
+step 30/60  contacts=1132 (added in iters=0)
+step 40/60  contacts=1150 (added in iters=0)
+step 50/60  contacts=1137 (added in iters=0)
+[chunk_opt] total contacts=66676 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=943 (added in iters=0)
+step 10/60  contacts=1219 (added in iters=0)
+step 20/60  contacts=1170 (added in iters=0)
+step 30/60  contacts=1251 (added in iters=0)
+step 40/60  contacts=1229 (added in iters=0)
+step 50/60  contacts=1228 (added in iters=0)
+[chunk_opt] total contacts=72410 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1128 (added in iters=0)
+step 20/60  contacts=1100 (added in iters=0)
+step 30/60  contacts=1149 (added in iters=0)
+step 40/60  contacts=1197 (added in iters=0)
+step 50/60  contacts=1152 (added in iters=0)
+[chunk_opt] total contacts=68738 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1097 (added in iters=0)
+step 20/60  contacts=1140 (added in iters=0)
+step 30/60  contacts=1188 (added in iters=0)
+step 40/60  contacts=1225 (added in iters=0)
+step 50/60  contacts=1208 (added in iters=0)
+[chunk_opt] total contacts=69281 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=910 (added in iters=0)
+step 10/60  contacts=1272 (added in iters=0)
+step 20/60  contacts=1233 (added in iters=0)
+step 30/60  contacts=1303 (added in iters=0)
+step 40/60  contacts=1215 (added in iters=0)
+step 50/60  contacts=1169 (added in iters=0)
+[chunk_opt] total contacts=72687 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1134 (added in iters=0)
+step 20/60  contacts=1087 (added in iters=0)
+step 30/60  contacts=1143 (added in iters=0)
+step 40/60  contacts=1200 (added in iters=0)
+step 50/60  contacts=1157 (added in iters=0)
+[chunk_opt] total contacts=68286 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1119 (added in iters=0)
+step 20/60  contacts=1173 (added in iters=0)
+step 30/60  contacts=1185 (added in iters=0)
+step 40/60  contacts=1205 (added in iters=0)
+step 50/60  contacts=1174 (added in iters=0)
+[chunk_opt] total contacts=69130 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=884 (added in iters=0)
+step 10/60  contacts=1242 (added in iters=0)
+step 20/60  contacts=1342 (added in iters=0)
+step 30/60  contacts=1290 (added in iters=0)
+step 40/60  contacts=1224 (added in iters=0)
+step 50/60  contacts=1172 (added in iters=0)
+[chunk_opt] total contacts=73710 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1142 (added in iters=0)
+step 20/60  contacts=1091 (added in iters=0)
+step 30/60  contacts=1116 (added in iters=0)
+step 40/60  contacts=1135 (added in iters=0)
+step 50/60  contacts=1091 (added in iters=0)
+[chunk_opt] total contacts=66430 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1108 (added in iters=0)
+step 20/60  contacts=1155 (added in iters=0)
+step 30/60  contacts=1168 (added in iters=0)
+step 40/60  contacts=1158 (added in iters=0)
+step 50/60  contacts=1151 (added in iters=0)
+[chunk_opt] total contacts=68009 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=859 (added in iters=0)
+step 10/60  contacts=1232 (added in iters=0)
+step 20/60  contacts=1358 (added in iters=0)
+step 30/60  contacts=1270 (added in iters=0)
+step 40/60  contacts=1217 (added in iters=0)
+step 50/60  contacts=1203 (added in iters=0)
+[chunk_opt] total contacts=74021 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1030 (added in iters=0)
+step 10/60  contacts=1132 (added in iters=0)
+step 20/60  contacts=1071 (added in iters=0)
+step 30/60  contacts=1104 (added in iters=0)
+step 40/60  contacts=1096 (added in iters=0)
+step 50/60  contacts=1058 (added in iters=0)
+[chunk_opt] total contacts=65425 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1107 (added in iters=0)
+step 20/60  contacts=1140 (added in iters=0)
+step 30/60  contacts=1148 (added in iters=0)
+step 40/60  contacts=1151 (added in iters=0)
+step 50/60  contacts=1132 (added in iters=0)
+[chunk_opt] total contacts=67177 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=851 (added in iters=0)
+step 10/60  contacts=1215 (added in iters=0)
+step 20/60  contacts=1360 (added in iters=0)
+step 30/60  contacts=1274 (added in iters=0)
+step 40/60  contacts=1192 (added in iters=0)
+step 50/60  contacts=1199 (added in iters=0)
+[chunk_opt] total contacts=73437 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1122 (added in iters=0)
+step 20/60  contacts=1073 (added in iters=0)
+step 30/60  contacts=1090 (added in iters=0)
+step 40/60  contacts=1089 (added in iters=0)
+step 50/60  contacts=1058 (added in iters=0)
+[chunk_opt] total contacts=65190 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1100 (added in iters=0)
+step 20/60  contacts=1140 (added in iters=0)
+step 30/60  contacts=1119 (added in iters=0)
+step 40/60  contacts=1153 (added in iters=0)
+step 50/60  contacts=1113 (added in iters=0)
+[chunk_opt] total contacts=66650 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=840 (added in iters=0)
+step 10/60  contacts=1214 (added in iters=0)
+step 20/60  contacts=1371 (added in iters=0)
+step 30/60  contacts=1288 (added in iters=0)
+step 40/60  contacts=1214 (added in iters=0)
+step 50/60  contacts=1201 (added in iters=0)
+[chunk_opt] total contacts=73487 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1123 (added in iters=0)
+step 20/60  contacts=1068 (added in iters=0)
+step 30/60  contacts=1086 (added in iters=0)
+step 40/60  contacts=1088 (added in iters=0)
+step 50/60  contacts=1060 (added in iters=0)
+[chunk_opt] total contacts=65040 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1101 (added in iters=0)
+step 20/60  contacts=1132 (added in iters=0)
+step 30/60  contacts=1125 (added in iters=0)
+step 40/60  contacts=1161 (added in iters=0)
+step 50/60  contacts=1113 (added in iters=0)
+[chunk_opt] total contacts=66518 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=839 (added in iters=0)
+step 10/60  contacts=1213 (added in iters=0)
+step 20/60  contacts=1384 (added in iters=0)
+step 30/60  contacts=1307 (added in iters=0)
+step 40/60  contacts=1226 (added in iters=0)
+step 50/60  contacts=1191 (added in iters=0)
+[chunk_opt] total contacts=73809 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1119 (added in iters=0)
+step 20/60  contacts=1068 (added in iters=0)
+step 30/60  contacts=1087 (added in iters=0)
+step 40/60  contacts=1089 (added in iters=0)
+step 50/60  contacts=1064 (added in iters=0)
+[chunk_opt] total contacts=64979 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1096 (added in iters=0)
+step 20/60  contacts=1126 (added in iters=0)
+step 30/60  contacts=1122 (added in iters=0)
+step 40/60  contacts=1159 (added in iters=0)
+step 50/60  contacts=1114 (added in iters=0)
+[chunk_opt] total contacts=66314 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=834 (added in iters=0)
+step 10/60  contacts=1207 (added in iters=0)
+step 20/60  contacts=1392 (added in iters=0)
+step 30/60  contacts=1312 (added in iters=0)
+step 40/60  contacts=1231 (added in iters=0)
+step 50/60  contacts=1189 (added in iters=0)
+[chunk_opt] total contacts=73812 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=1031 (added in iters=0)
+step 10/60  contacts=1116 (added in iters=0)
+step 20/60  contacts=1068 (added in iters=0)
+step 30/60  contacts=1083 (added in iters=0)
+step 40/60  contacts=1098 (added in iters=0)
+step 50/60  contacts=1056 (added in iters=0)
+[chunk_opt] total contacts=64911 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+step 0/60  contacts=936 (added in iters=0)
+step 10/60  contacts=1095 (added in iters=0)
+step 20/60  contacts=1127 (added in iters=0)
+step 30/60  contacts=1117 (added in iters=0)
+step 40/60  contacts=1156 (added in iters=0)
+step 50/60  contacts=1117 (added in iters=0)
+[chunk_opt] total contacts=66280 (added in iters=0)
+backward (contact) step 60/60
+backward (contact) step 50/60
+backward (contact) step 40/60
+backward (contact) step 30/60
+backward (contact) step 20/60
+backward (contact) step 10/60
+[lbfgs] no Armijo step in 10 halvings, memory reset
+[opt] it  19 ev 110  L 6.9993e-04 (P 0.00e+00)  theta (8.083, 0.010163, 0.3091)  rel err (+1.04e-02, -4.92e-01, +3.03e-02)  |g_u| 8.41e-01  dv0 5.27e-01/7.27e-01  dv@frame 2.36e-01/1.89e-01 (free/contact)  fwd 16s bwd 19s  iters fwd 363/1000 adj 462/1000 (mean/max) capped 14

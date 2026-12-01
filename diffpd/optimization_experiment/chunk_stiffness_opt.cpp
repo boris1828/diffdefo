@@ -3,7 +3,7 @@
 // starting from the TARGET's (x, v) at step j * kChunkSteps, and is compared with the target over those steps. The gradient is
 // the sum of the per-chunk backward passes. One plan row (EXPERIMENTS below) = one optimization.
 // Rows 14-15 fix theta at the target and optimize each chunk's START VELOCITY instead (dphi/dv0 of the same backward pass).
-// usage: chunk_stiffness_opt <config.conf> <row 1..35|15a|15b|17b> [evaluations=row budget | fd]
+// usage: chunk_stiffness_opt <config.conf> <row 1..40|15a|15b|17b> [evaluations=row budget | fd]
 // fd: central-difference check of the gradient (theta and v0) along one random direction at the row's start, then exit.
 // shortcut: the chunks run one after the other (diffpd.cpp has file-scope globals); parallel chunks need one process each.
 #define main diffpd_main
@@ -106,6 +106,12 @@ const Experiment EXPERIMENTS[] = {
     {  60, { 1, 1, 1 }, { 2, 0.5, 2 }, VelInit::Frame, VelOpt::Joint, "33", 300, 3e-3, false, false, 0.0, VelPrior::None, 30, 1000 }, // chunk 30 (24 does not tile 60 or 180), 3 mm
     { 180, { 1, 1, 1 }, { 2, 0.5, 2 }, VelInit::Frame, VelOpt::Joint, "34", 300, 3e-3, false, false, 0.0, VelPrior::None, 30, 1000 }, // 180 steps + chunk 30, 3 mm
     { 180, { 1, 1, 1 }, { 2, 0.5, 2 }, VelInit::Frame, VelOpt::Joint, "35", 300, 1e-3, false, false, 0.0, VelPrior::None, 12, 1000 }, // 180 steps, 1 mm
+    // 36-40: chunk 30 at 180 steps; 38/39 start at the true theta (same noisy data as 34/37) to measure the noise floor
+    { 180, { 1, 1, 1 }, { 2, 0.5, 2 }, VelInit::Frame, VelOpt::Joint, "36", 300, 0.0,  false, false, 0.0, VelPrior::None, 30, 1000 }, // no noise
+    { 180, { 1, 1, 1 }, { 2, 0.5, 2 }, VelInit::Frame, VelOpt::Joint, "37", 300, 1e-3, false, false, 0.0, VelPrior::None, 30, 1000 }, // 1 mm
+    { 180, { 1, 1, 1 }, { 1, 1,   1 }, VelInit::Frame, VelOpt::Joint, "38", 300, 3e-3, false, false, 0.0, VelPrior::None, 30, 1000 }, // 3 mm, from the truth
+    { 180, { 1, 1, 1 }, { 1, 1,   1 }, VelInit::Frame, VelOpt::Joint, "39", 300, 1e-3, false, false, 0.0, VelPrior::None, 30, 1000 }, // 1 mm, from the truth
+    { 180, { 1, 1, 1 }, { 2, 0.5, 2 }, VelInit::Frame, VelOpt::Joint, "40", 300, 3e-3, false, false, 0.0, VelPrior::None, 60, 1000 }, // 3 mm, chunk 60
 };
 
 std::string row_name(int index) { return EXPERIMENTS[index].name ? EXPERIMENTS[index].name : std::to_string(index + 1); }
@@ -372,6 +378,7 @@ struct Lbfgs
     Real inv_lambda;
     std::deque<RealVecX> S, Y;
     int evaluations = 0;
+    bool stalled = false; // a step failed with an empty memory: retrying would repeat the same steepest-descent step
 
     RealVecX direction(const RealVecX& g) const
     {
@@ -403,6 +410,7 @@ struct Lbfgs
         if (!ok) // no sufficient decrease in 10 halvings: stay at x and restart from the scaled steepest descent
         {
             std::printf("[lbfgs] no Armijo step in 10 halvings, memory reset\n");
+            stalled = S.empty();
             S.clear(); Y.clear();
             return e;
         }
@@ -461,7 +469,7 @@ void report(std::ofstream& log, int it, int evals, const Theta& th, const Theta&
 
 int main(int argc, char** argv)
 {
-    ASSERT(argc >= 3, "usage: chunk_stiffness_opt <config.conf> <row 1..35|15a|15b|17b> [evaluations=row budget | fd]");
+    ASSERT(argc >= 3, "usage: chunk_stiffness_opt <config.conf> <row 1..40|15a|15b|17b> [evaluations=row budget | fd]");
     const std::string row = argv[2];
     int index = -1;
     for (int i = 0; i < (int)std::size(EXPERIMENTS); ++i) if (row_name(i) == row) index = i;
@@ -547,8 +555,10 @@ int main(int argc, char** argv)
         const Theta err = rel_errors(th, s.target);
         report(log, it, evals, th, err, e, grad_norm_u(th, e, ex.optimized), velocity_error(s, v0));
         // theta rows stop on theta alone (v keeps an unobservable per-step jitter); velocity-only rows on the error one frame in
-        const bool done = theta_on ? max_abs_optimized(err, ex.optimized) < kStopRelErr : (!fit_v || e.frame_err.free < kStopVel);
+        const bool from_truth = ex.mult == Theta{ 1, 1, 1 }; // noise-floor rows run the whole budget
+        const bool done = theta_on ? !from_truth && max_abs_optimized(err, ex.optimized) < kStopRelErr : (!fit_v || e.frame_err.free < kStopVel);
         if (done) { std::printf("[opt] RECOVERED at it %d\n", it); return 0; }
+        if (lbfgs.stalled) { std::printf("[opt] line search failed from steepest descent at it %d, stopping\n", it); break; }
         if (evals >= iters) break;
         if (fit_v && ex.vel_opt == VelOpt::LBFGS)
         {
