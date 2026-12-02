@@ -4139,7 +4139,8 @@ bool viewer_interactive_playback(const SimMesh& mesh, const Tape& guess_tape, co
                                   const ResidualHistory& residuals,
                                   const std::vector<StageShare>& forward_timing,
                                   const WaistAttachment& waist,
-                                  const ArapEnergy* arap)
+                                  const ArapEnergy* arap,
+                                  const Tape* target_only)
 {
     ASSERT(g_viewer.open, "viewer_interactive_playback: viewer_open() was not called");
     ASSERT(!backward || backward->target_tape.positions.size() == guess_tape.positions.size(),
@@ -4147,7 +4148,9 @@ bool viewer_interactive_playback(const SimMesh& mesh, const Tape& guess_tape, co
     ASSERT(frame_substeps > 0, "viewer_interactive_playback: frame_substeps must be positive");
     ASSERT(fps > 0, "viewer_interactive_playback: fps must be positive");
 
-    const bool has_backward = backward != nullptr; // false = forward-only: no target, gradients, FD or adjoint graph
+    const bool has_backward = backward != nullptr; // false = forward-only: no gradients, FD or adjoint graph
+    const Tape* target = has_backward ? &backward->target_tape : target_only; // forward-only may still show a target (--ply-run)
+    ASSERT(!target || target->positions.size() == guess_tape.positions.size(), "viewer_interactive_playback: target tape length mismatch");
 
     const int n_tape_frames = (int)guess_tape.positions.size();
     ASSERT((n_tape_frames - 1) % frame_substeps == 0,
@@ -4165,7 +4168,7 @@ bool viewer_interactive_playback(const SimMesh& mesh, const Tape& guess_tape, co
     double scrub_hold_time   = 0.0; // how long the currently-held arrow key has been down
     double scrub_accumulator = 0.0; // time banked toward the next auto-repeat step
     bool   paused          = false;
-    bool   show_target     = has_backward;
+    bool   show_target     = target != nullptr;
     bool   show_guess      = true;
     bool   show_edges      = true;
     bool   show_particles  = true;
@@ -4222,7 +4225,7 @@ bool viewer_interactive_playback(const SimMesh& mesh, const Tape& guess_tape, co
         {
             const int ti = f * frame_substeps;
             update_waist_attachment_mesh(posed, waist, world, guess_tape.clock.substeps, guess_tape.clock.first_step + ti);
-            for (const Tape* tape : { &guess_tape, has_backward ? &backward->target_tape : nullptr })
+            for (const Tape* tape : { &guess_tape, target })
             {
                 if (!tape) continue;
                 arap->element_strain(Eigen::Map<const RealVecX>(tape->positions[ti].data(), tape->positions[ti].size()), posed.pinned_rest, strain);
@@ -4276,7 +4279,7 @@ bool viewer_interactive_playback(const SimMesh& mesh, const Tape& guess_tape, co
             update_orbit_camera(g_viewer.orbit, g_viewer.camera);
 
         if (IsKeyPressed(KEY_SPACE)) paused = !paused;
-        if (has_backward && IsKeyPressed(KEY_T)) show_target = !show_target;
+        if (target && IsKeyPressed(KEY_T)) show_target = !show_target;
         if (IsKeyPressed(KEY_G))     show_guess      = !show_guess;
         if (IsKeyPressed(KEY_E))     show_edges      = !show_edges;
         if (IsKeyPressed(KEY_P))     show_particles  = !show_particles;
@@ -4377,7 +4380,7 @@ bool viewer_interactive_playback(const SimMesh& mesh, const Tape& guess_tape, co
                 out.resize(strain.size());
                 for (size_t k = 0; k < strain.size(); ++k) out[k] = (float)(strain[k] / strain_max);
             };
-            if (show_target) shade(backward->target_tape.positions[tape_index], target_shade);
+            if (show_target) shade(target->positions[tape_index], target_shade);
             if (show_guess)  shade(guess_tape.positions[tape_index], guess_shade);
         }
         const bool edges_on = show_edges && !show_stress, particles_on = show_particles && !show_stress, surface_on = show_surface || show_stress;
@@ -4385,9 +4388,9 @@ bool viewer_interactive_playback(const SimMesh& mesh, const Tape& guess_tape, co
         // draw_scene_layers keeps the surface-first/edges/particles ordering the layering relies on.
         SceneLayer layers[2];
         int n = 0;
-        if (show_target) // only ever true when has_backward
+        if (show_target) // only ever true with a target
         {
-            const Tape& target_tape = backward->target_tape;
+            const Tape& target_tape = *target;
             layers[n++] = { &frame_mesh, &target_tape.positions[tape_index], theme().orange, theme().magenta,
                             show_collisions ? colliding_mask(target_tape, tape_index, target_tape.positions[tape_index].rows())
                                             : std::vector<bool>{},
@@ -4421,7 +4424,7 @@ bool viewer_interactive_playback(const SimMesh& mesh, const Tape& guess_tape, co
         DrawFPS(10, 40);
         if (show_stress)
             DrawText(TextFormat("Stress view: strain ||F - R|| 0 (green) .. %.3g (red, run 99th pct)", strain_max), 120, 40, 16, theme().text);
-        const int help_box_bottom = draw_help_box(GetScreenWidth(), has_backward, has_stress, has_body);
+        const int help_box_bottom = draw_help_box(GetScreenWidth(), target != nullptr, has_stress, has_body);
         int grad_panel_h = 0; // forward-only: no gradient panel, graphs start right under the frame counter
         if (has_backward)
         {
@@ -4576,4 +4579,210 @@ bool viewer_interactive_playback(const SimMesh& mesh, const Tape& guess_tape, co
     // quit_clicked closes exactly like the window's X button (return false) — main() already
     // treats a false return from viewer_interactive_playback as "quit".
     return back_to_config;
+}
+
+// ----------------
+//  --ply-run SETUP
+// ----------------
+
+namespace
+{
+// Per-screen widget state of viewer_show_ply_config (spinner edit flags, float box text).
+struct PlyUiState
+{
+    bool e_start = false, e_frames = false, e_win = false, e_sub = false, e_iters = false, e_anderson = false;
+    FloatTextState tol{ 0, 8 }, ks{ 0 }, kh{ 0 }, kb{ 0, 3 }, mass{ 0, 3 }, mu{ 0 }, thick{ 0, 4 }, margin{ 0, 4 };
+};
+
+// Steps through `list` by `dir` (wrapping); an entry not in the list goes to the first one.
+void step_choice(std::string& value, const std::vector<std::string>& list, int dir)
+{
+    if (list.empty()) { value.clear(); return; }
+    const auto it = std::find(list.begin(), list.end(), value);
+    const int i = it == list.end() ? 0 : (int)(it - list.begin()) + dir;
+    value = list[(i % (int)list.size() + (int)list.size()) % (int)list.size()];
+}
+
+// The panel rows; also run with cur.measuring = true to get the content height. Returns the error that blocks Run ("" = none).
+std::string draw_ply_fields(PanelCursor& cur, PlyRunConfig& cfg, const PlyData& data, PlyUiState& st,
+                            const std::vector<std::string>& takes, const std::vector<std::string>& garments)
+{
+    bool prev = false, next = false;
+    cur.section("Data");
+    cur.label(TextFormat("Take: %s", cfg.take.empty() ? "(none in edo_data)" : cfg.take.c_str()));
+    cur.button_pair("< Prev take", "Next take >", prev, next);
+    if (prev || next) { step_choice(cfg.take, takes, next ? 1 : -1); cfg.garment.clear(); }
+    prev = next = false;
+    cur.label(TextFormat("Garment: %s", cfg.garment.empty() ? "(none)" : cfg.garment.c_str()));
+    cur.button_pair("< Prev garment", "Next garment >", prev, next);
+    if (prev || next) step_choice(cfg.garment, garments, next ? 1 : -1);
+    if (!data.error.empty()) { cur.warning(data.error.c_str()); return data.error; }
+    cur.label(TextFormat("%d vertices, %d quads, %d frames", (int)data.rest.verts.size(), (int)data.rest.quads.size(), (int)data.pc2.frames.size()));
+    cur.label(TextFormat("body: %d frames at 60 fps", data.body_frames));
+
+    cur.section("Window (PC2 frames, 30 fps)");
+    cur.int_spinner("Velocity Window", &cfg.vel_window, 1, 4, &st.e_win);
+    cur.int_spinner("Frames", &cfg.n_frames, 1, 10000, &st.e_frames);
+    const int hi = cfg.max_start((int)data.pc2.frames.size(), data.body_frames);
+    if (hi < cfg.vel_window) { cur.warning("too many frames for this take"); return "too many frames"; }
+    cfg.start_frame = std::clamp(cfg.start_frame, cfg.vel_window, hi); // the spinner clamps only on its own edits
+    cur.int_spinner("Start Frame", &cfg.start_frame, cfg.vel_window, hi, &st.e_start);
+    cur.label(TextFormat("frames %d..%d = %.2f s, body %d..%d", cfg.start_frame, cfg.start_frame + cfg.n_frames, cfg.n_frames / 30.0,
+                         2 * cfg.start_frame, 2 * (cfg.start_frame + cfg.n_frames)));
+
+    cur.section("Solver");
+    cur.label("FPS 60 (fixed by the body track)");
+    cur.int_spinner("Substeps", &cfg.substeps, 1, 20, &st.e_sub);
+    cur.int_spinner("Iterations (cap)", &cfg.n_iters, 1, 5000, &st.e_iters);
+    cur.float_box("Tolerance (0 off)", &cfg.tol, st.tol.buf, st.tol.edit, 8);
+    cur.int_spinner("Anderson m", &cfg.anderson_m, 0, 10, &st.e_anderson);
+
+    cur.section("Cloth");
+    cur.float_box("k Stretch", &cfg.k.stretch, st.ks.buf, st.ks.edit);
+    cur.float_box("k Shear", &cfg.k.shear, st.kh.buf, st.kh.edit);
+    cur.float_box("k Bend", &cfg.k.bend, st.kb.buf, st.kb.edit, 3);
+    cur.float_box("Total Mass (kg)", &cfg.m_tot, st.mass.buf, st.mass.edit, 3);
+
+    cur.section("Contact (Gap model)");
+    cur.float_box("Friction mu", &cfg.mu, st.mu.buf, st.mu.edit);
+    cur.float_box("Thickness (m)", &cfg.thickness, st.thick.buf, st.thick.edit, 4);
+    cur.float_box("Margin (m)", &cfg.margin, st.margin.buf, st.margin.edit, 4);
+    cur.checkbox_field("Push Out at Start", &cfg.push_out);
+    if (cfg.m_tot <= 0.0) { cur.warning("Total Mass must be > 0"); return "mass"; }
+    return "";
+}
+} // namespace
+
+bool viewer_show_ply_config(PlyRunConfig& cfg, PlyData& data)
+{
+    ASSERT(g_viewer.open, "viewer_show_ply_config: viewer_open() was not called");
+    g_viewer.assets = nullptr;
+    namespace fs = std::filesystem;
+
+    constexpr float kPanelWidth = 360.0f;
+    constexpr float kFooterH    = 90.0f;
+    constexpr int   kSSAA       = 2;
+    const int viewport_w = std::max(1, GetScreenWidth() - (int)kPanelWidth), viewport_h = std::max(1, GetScreenHeight());
+    RenderTexture2D viewport_rt = LoadRenderTexture(viewport_w * kSSAA, viewport_h * kSSAA);
+    SetTextureFilter(viewport_rt.texture, TEXTURE_FILTER_BILINEAR);
+
+    const std::vector<std::string> takes = list_ply_takes();
+    if (std::find(takes.begin(), takes.end(), cfg.take) == takes.end()) step_choice(cfg.take, takes, 0);
+
+    PlyUiState st;
+    Vector2 scroll = { 0, 0 };
+    bool viewport_capture = false;
+    std::string loaded_key; // data.key the preview mesh / camera were set up for
+    SimMesh preview_mesh;
+    char name[64] = "ply_run";
+    bool name_edit = false, load_open = false;
+    std::vector<std::string> files;
+    std::string items, status;
+    int list_scroll = 0, list_active = -1;
+    bool run_clicked = false, quit_clicked = false;
+
+    while (!WindowShouldClose() && !run_clicked && !quit_clicked)
+    {
+        const std::vector<std::string> garments = list_ply_garments(cfg.take);
+        if (std::find(garments.begin(), garments.end(), cfg.garment) == garments.end()) step_choice(cfg.garment, garments, 0);
+        load_ply_data(cfg, data);
+        if (data.key != loaded_key)
+        {
+            loaded_key = data.key;
+            preview_mesh = data.error.empty() ? quad_cloth(data.rest, cfg.k, 1.0).mesh : SimMesh{};
+            if (data.error.empty()) frame_orbit_on_skinned(g_viewer.orbit, data.world.collision);
+        }
+
+        const Vector2 mouse = GetMousePosition();
+        const bool over_viewport = mouse.x >= kPanelWidth && !load_open;
+        const bool any_down = IsMouseButtonDown(MOUSE_BUTTON_LEFT) || IsMouseButtonDown(MOUSE_BUTTON_RIGHT);
+        if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) || IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) viewport_capture = over_viewport;
+        else if (!any_down) viewport_capture = over_viewport;
+        if (viewport_capture) update_orbit_camera(g_viewer.orbit, g_viewer.camera);
+
+        poll_theme_hotkey();
+        BeginTextureMode(viewport_rt);
+            ClearBackground(theme().background);
+            BeginMode3D(g_viewer.camera);
+                draw_axes(kAxisLength, g_viewer.camera);
+                if (data.error.empty())
+                {
+                    const int k = std::clamp(cfg.start_frame, 0, (int)data.pc2.frames.size() - 1);
+                    CollisionWorld& w = data.world.collision;
+                    w.stamp_skinned_body(0, 1, std::min(2 * k, data.body_frames - 1)); // the pose draw_collider reads
+                    SceneLayer layer = { &preview_mesh, &data.pc2.frames[k], theme().orange, theme().magenta, {},
+                                         &g_viewer.reference_surface, true, true, false };
+                    draw_scene_layers(&layer, 1, w.colliders, w, (float)(2 * k / kColliderAnimFPS));
+                }
+            EndMode3D();
+        EndTextureMode();
+
+        BeginDrawing();
+            ClearBackground(theme().background);
+            DrawTexturePro(viewport_rt.texture, { 0, 0, (float)(viewport_w * kSSAA), -(float)(viewport_h * kSSAA) },
+                           { kPanelWidth, 0, (float)viewport_w, (float)viewport_h }, { 0, 0 }, 0.0f, WHITE);
+            draw_view_axes_gizmo(g_viewer.camera, { kPanelWidth + viewport_w - 60.0f, 60.0f });
+
+            if (load_open) GuiLock();
+            const float scroll_area_h = (float)GetScreenHeight() - kFooterH;
+            PanelCursor measure;
+            measure.measuring = true;
+            PlyRunConfig scratch = cfg; // the measuring pass must not apply clicks
+            draw_ply_fields(measure, scratch, data, st, takes, garments);
+            Rectangle view;
+            GuiScrollPanel({ 0, 0, kPanelWidth, scroll_area_h }, nullptr, { 0, 0, kPanelWidth - 16.0f, measure.y }, &scroll, &view);
+            std::string blocking;
+            BeginScissorMode((int)view.x, (int)view.y, (int)view.width, (int)view.height);
+                PanelCursor cur;
+                cur.view = view;
+                cur.scroll = scroll;
+                blocking = draw_ply_fields(cur, cfg, data, st, takes, garments);
+            EndScissorMode();
+
+            const float row_h = (kFooterH - 24.0f) / 2.0f, row1_y = scroll_area_h + 8.0f, row2_y = row1_y + row_h + 8.0f;
+            quit_clicked = GuiButton({ 8.0f, row2_y, 90.0f, row_h }, "Quit");
+            if (GuiButton({ 106.0f, row2_y, 130.0f, row_h }, kPalettes[g_theme_index].name)) set_theme(g_theme_index + 1);
+            run_clicked = GuiButton({ 244.0f, row2_y, kPanelWidth - 252.0f, row_h }, "Run") && blocking.empty();
+
+            const Rectangle name_rect = { 8.0f, row1_y, kPanelWidth - 16.0f - 2 * 70.0f - 16.0f, row_h };
+            if (GuiTextBox(name_rect, name, (int)sizeof(name), name_edit)) name_edit = !name_edit;
+            if (GuiButton({ name_rect.x + name_rect.width + 8.0f, row1_y, 70.0f, row_h }, "Save") && name[0])
+            {
+                const fs::path p = fs::path(CONFIGS_DIR_DEFAULT) / (std::string(name) + ".plyrun");
+                status = save_ply_run(p, cfg) ? "saved " + p.filename().string() : "save FAILED";
+            }
+            if (GuiButton({ name_rect.x + name_rect.width + 86.0f, row1_y, 70.0f, row_h }, "Load"))
+            {
+                files.clear();
+                std::error_code ec;
+                for (const auto& e : fs::directory_iterator(CONFIGS_DIR_DEFAULT, ec))
+                    if (e.is_regular_file() && e.path().extension() == ".plyrun") files.push_back(e.path().stem().string());
+                std::sort(files.begin(), files.end());
+                items.clear();
+                for (const std::string& f : files) items += (items.empty() ? "" : ";") + f;
+                list_scroll = 0;
+                list_active = -1;
+                load_open = true;
+            }
+            if (!status.empty()) GuiLabel({ 8.0f, scroll_area_h - 20.0f, kPanelWidth - 16.0f, 20.0f }, status.c_str());
+            if (load_open)
+            {
+                GuiUnlock();
+                const Rectangle box = { kPanelWidth + 40.0f, 40.0f, 300.0f, 360.0f };
+                DrawRectangleRec(box, theme().panel);
+                GuiLabel({ box.x + 8, box.y + 4, box.width - 16, 24 }, files.empty() ? "No saved .plyrun files" : "Click one to load");
+                GuiListView({ box.x + 8, box.y + 32, box.width - 16, box.height - 80 }, items.c_str(), &list_scroll, &list_active);
+                if (GuiButton({ box.x + 8, box.y + box.height - 40, box.width - 16, 32 }, "Cancel")) load_open = false;
+                else if (list_active >= 0 && list_active < (int)files.size())
+                {
+                    load_open = false;
+                    const std::string f = files[list_active];
+                    status = load_ply_run(fs::path(CONFIGS_DIR_DEFAULT) / (f + ".plyrun"), cfg) ? "loaded " + f : "load FAILED";
+                    std::snprintf(name, sizeof(name), "%s", f.c_str());
+                }
+            }
+        EndDrawing();
+    }
+    UnloadRenderTexture(viewport_rt);
+    return run_clicked;
 }

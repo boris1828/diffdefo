@@ -970,6 +970,34 @@ static int run_ply_check(const char* file)
         ASSERT(threw, "ply-check: a non-quad face must throw");
         std::filesystem::remove(path);
     }
+    {   // read_pc2 + window_velocity: 3 points moving x = p0 + v t + noise-free, so every window gives v exactly; bad header throws
+        const std::string path = (std::filesystem::temp_directory_path() / "diffpd_ply_check.pc2").string();
+        const int n = 3, frames = 9;
+        const Vec3 v(0.5, -1.0, 2.0);
+        {
+            std::ofstream f(path, std::ios::binary);
+            const int32_t hdr[2] = { 1, n }; const float sr[2] = { 1.0f, 30.0f }; const int32_t ns = frames;
+            f.write("POINTCACHE2\0", 12); f.write((const char*)hdr, 8); f.write((const char*)sr, 8); f.write((const char*)&ns, 4);
+            for (int s = 0; s < frames; ++s)
+                for (int i = 0; i < n; ++i) { const float p[3] = { float(i + v.x() * s / 30.0), float(v.y() * s / 30.0), float(-i + v.z() * s / 30.0) }; f.write((const char*)p, 12); }
+        }
+        const Pc2 pc = read_pc2(path);
+        ASSERT(pc.frames.size() == frames && pc.frames[0].rows() == n && pc.rate == 30.0 && std::abs(pc.frames[3](2, 2) - (-2 + 2.0 * 3 / 30)) < 1e-6, "ply-check: pc2 read back wrong");
+        for (int w = 1; w <= 4; ++w)
+            ASSERT((window_velocity(pc, 4, w).rowwise() - v.transpose()).cwiseAbs().maxCoeff() < 1e-4, "ply-check: window velocity w = " << w << " is not the exact one");
+        { std::fstream f(path, std::ios::in | std::ios::out | std::ios::binary); f.write("POINTCACHE3", 11); }
+        bool threw = false;
+        try { read_pc2(path); } catch (const std::runtime_error&) { threw = true; }
+        ASSERT(threw, "ply-check: a bad pc2 signature must throw");
+        std::filesystem::remove(path);
+
+        PlyRunConfig a, b;
+        a.take = "t1"; a.start_frame = 17; a.k.bend = 0.0123; a.push_out = false; a.tol = 3e-7;
+        const std::string conf = (std::filesystem::temp_directory_path() / "diffpd_ply_check.plyrun").string();
+        ASSERT(save_ply_run(conf, a) && load_ply_run(conf, b), "ply-check: .plyrun save / load failed");
+        ASSERT(b.take == "t1" && b.start_frame == 17 && b.k.bend == 0.0123 && !b.push_out && b.tol == 3e-7, "ply-check: .plyrun did not round-trip");
+        std::filesystem::remove(conf);
+    }
     if (file)
     {
         const QuadMesh m = read_ply_quads(file);

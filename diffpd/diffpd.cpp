@@ -5,6 +5,7 @@
 #include "driver/run.h"
 #include "driver/hand_opt.h"
 #include "driver/launch.h"
+#include "driver/ply_run.h"
 #include "driver/settle.h"
 #include "app/world_setup.h"
 #include "cloth/obj_output.h"
@@ -73,6 +74,7 @@ int main(int argc, char** argv)
     if (argc > 1 && std::string(argv[1]) == "--speculative-check") return run_speculative_check();
     if (argc > 1 && std::string(argv[1]) == "--thickness-check")   return run_thickness_check();
     if (argc > 1 && std::string(argv[1]) == "--ply-check")         return run_ply_check(argc > 2 ? argv[2] : nullptr);
+    if (argc > 1 && std::string(argv[1]) == "--ply-run")           return run_ply_app();
     if (argc > 2 && std::string(argv[1]) == "--fd-config")         return run_fd_config(argv[2], argc > 3 && std::string(argv[3]) == "--settle");
     if (argc > 1 && std::string(argv[1]) == "--anderson-check")    return argc > 2 ? run_anderson_compare(argv[2]) : run_anderson_check();
     if (argc > 2 && std::string(argv[1]) == "--chunk-check")       return run_chunk_check(argv[2]);

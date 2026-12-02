@@ -2,6 +2,7 @@
 
 #include "app/config.h"
 #include "app/fd_types.h"
+#include "app/ply_run.h"
 #include "cloth/waist.h"
 #include "collision/animation_io.h"
 #include "solver/tape.h"
@@ -49,6 +50,11 @@ void viewer_set_status(const std::string& status_text, const std::string& status
 // blocking simulation with its own live view and fill cfg.sewn / cfg.settled / cfg.posed); returning false means the window was closed.
 // The screen discards a phase's result whenever its key changes, and previews the last valid one.
 bool viewer_show_config_screen(AppConfig& cfg, const std::function<bool(AppConfig&, SettlePhase)>& on_settle = nullptr);
+
+// --ply-run setup screen: take / garment / start frame / frames / solver / cloth / contact, with a live preview of the
+// tracked cloth (PC2 at the start frame) on the body (frame 2 x start). `data` is (re)loaded here when the take or garment
+// changes. Returns true on Run (cfg valid, data loaded), false on Quit / window close.
+bool viewer_show_ply_config(PlyRunConfig& cfg, PlyData& data);
 
 // Draws one frame of the current scene (axes, colliders, meshes+spheres, status text, FPS) and
 // pumps camera/input. Returns false once the window is closed — callers should abort.
@@ -104,4 +110,5 @@ bool viewer_interactive_playback(const SimMesh& mesh, const Tape& guess_tape, co
                                   const ResidualHistory& residuals,
                                   const std::vector<StageShare>& forward_timing,
                                   const WaistAttachment& waist = {},
-                                  const ArapEnergy* arap = nullptr);
+                                  const ArapEnergy* arap = nullptr,
+                                  const Tape* target_only = nullptr); // forward-only: a target drawn like the backward mode's (T toggles)

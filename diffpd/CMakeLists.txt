@@ -47,6 +47,7 @@ target_compile_definitions(diffpd_core INTERFACE
     COLLIDER_ANIM_DIR_DEFAULT="${CMAKE_SOURCE_DIR}/animation"
     CONFIGS_DIR_DEFAULT="${CMAKE_SOURCE_DIR}/configs"
     PATTERNS_DIR_DEFAULT="${CMAKE_SOURCE_DIR}/patterns"
+    EDO_DATA_DIR_DEFAULT="${CMAKE_SOURCE_DIR}/edo_data"
 )
 if(MSVC)
     target_compile_options(diffpd_core INTERFACE /W4 /permissive-)

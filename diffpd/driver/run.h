@@ -22,22 +22,23 @@ struct SimRunResult { Object obj; Tape tape; };
 // being computed is shown live; the other one (e.g. the target, while the guess is computing) is not
 // overlaid — see viewer_interactive_playback() for the target-vs-guess side-by-side comparison after
 // both runs finish.
-inline SimRunResult run_forward_simulation(
-    AppConfig& cfg, const Stiffness& stiffness,
+// The same for a cloth built by the caller (--ply-run), starting at animation frame `start_frame`; `tol` > 0 = early stop per step.
+inline SimRunResult run_forward_object(
+    Object built, AppConfig& cfg,
     Real dt, int n_steps,
     WorldSetup& world,
     const std::string& prefix, const std::string& label, bool verbose,
-    bool& aborted)
+    bool& aborted, int start_frame, Real tol = 0.0)
 {
     SimRunResult result;
-    result.obj = build_run_cloth(cfg, stiffness);
+    result.obj = std::move(built);
     construct_pd_lhs(result.obj, dt);
-    attach_waist(result.obj, world, cfg.start_frame());
+    attach_waist(result.obj, world, start_frame);
 
     // Contact has no push-out: a cloth that starts inside the body stays stuck there.
     {
         int free_inside = 0, pinned_inside = 0;
-        count_cloth_inside_skinned(result.obj, world.collision, free_inside, pinned_inside, cfg.start_frame());
+        count_cloth_inside_skinned(result.obj, world.collision, free_inside, pinned_inside, start_frame);
         if (free_inside + pinned_inside > 0)
             WARNING(label << ": " << free_inside << " free and " << pinned_inside
                     << " pinned cloth particles start inside a skinned body (they will stay stuck); move the cloth in the setup screen");
@@ -66,13 +67,23 @@ inline SimRunResult run_forward_simulation(
         return true;
     };
     simulate_forward(obj, world.collision, cfg.solver, n_steps, tape, prefix, /*export_obj=*/false, verbose, on_step,
-                     cfg.world.compute_unresolved ? cfg.world.unresolved_contact_threshold : -1.0, cfg.first_step());
+                     cfg.world.compute_unresolved ? cfg.world.unresolved_contact_threshold : -1.0, start_frame * cfg.solver.frame_substeps, tol);
     if (export_now && !aborted)
     {
         cache.write((std::filesystem::path(ANIM_DIR) / (cfg.export_name + ".pc2")).string());
         std::cout << "Exported " << cfg.export_name << ".obj + .pc2 to " << ANIM_DIR << "\n";
     }
     return result;
+}
+
+inline SimRunResult run_forward_simulation(
+    AppConfig& cfg, const Stiffness& stiffness,
+    Real dt, int n_steps,
+    WorldSetup& world,
+    const std::string& prefix, const std::string& label, bool verbose,
+    bool& aborted)
+{
+    return run_forward_object(build_run_cloth(cfg, stiffness), cfg, dt, n_steps, world, prefix, label, verbose, aborted, cfg.start_frame());
 }
 
 // The whole program after the check dispatch in main(); returns main's exit code.
