@@ -255,27 +255,40 @@ inline AppConfig ply_run_app_config(const PlyRunConfig& c)
     return cfg;
 }
 
-// The cloth at the start of the run: PLY rest lengths, PC2 positions at start_frame, the window velocity.
-inline Object ply_run_cloth(const PlyRunConfig& c, const PlyData& d)
+// Headless API (no viewer): what --ply-run and an optimizer share. PC2 frame k of a run is sim step
+// (k - first frame) * ply_steps_per_frame(c) and body frame 2k, so a run from frame k passes first_step = ply_first_step(c, k).
+inline int ply_steps_per_frame(const PlyRunConfig& c) { return 2 * c.substeps; }
+inline int ply_first_step(const PlyRunConfig& c, int frame) { return frame * ply_steps_per_frame(c); }
+
+// The cloth at PC2 frame `frame`: PLY rest lengths, stiffness k, the PC2 positions of that frame, start velocity v0 (N x 3).
+inline Object ply_cloth_at(const PlyRunConfig& c, const PlyData& d, int frame, const Stiffness& k, const PointsX& v0)
 {
-    Object obj = quad_cloth(d.rest, c.k, c.m_tot);
-    const PointsX v0 = window_velocity(d.pc2, c.start_frame, c.vel_window);
-    for (Index i = 0; i < obj.num_particles(); ++i)
-    {
-        obj.x.segment<3>(3 * i) = d.pc2.frames[c.start_frame].row(i).transpose();
-        obj.v.segment<3>(3 * i) = v0.row(i).transpose();
-    }
+    Object obj = quad_cloth(d.rest, k, c.m_tot);
+    ASSERT(v0.rows() == obj.num_particles(), "ply_cloth_at: " << v0.rows() << " start velocities for " << obj.num_particles() << " particles");
+    Eigen::Map<PointsX>(obj.x.data(), obj.num_particles(), 3) = d.pc2.frames[frame];
+    Eigen::Map<PointsX>(obj.v.data(), obj.num_particles(), 3) = v0;
     obj.prev_x = obj.x;
     return obj;
 }
 
-// The PC2 frames of the run as a tape the playback viewer can draw: one entry per sim step; a step on a PC2 frame holds it,
-// every other step an empty (0-row) matrix, which the viewer skips. These are the steps the loss will compare.
-inline Tape ply_target_tape(const PlyRunConfig& c, const PlyData& d)
+// The cloth a --ply-run run starts from: c.start_frame, c.k, the window velocity.
+inline Object ply_run_cloth(const PlyRunConfig& c, const PlyData& d)
+{
+    return ply_cloth_at(c, d, c.start_frame, c.k, window_velocity(d.pc2, c.start_frame, c.vel_window));
+}
+
+// PC2 frames first_frame .. first_frame + n_frames as a target tape: one entry per sim step; a step on a PC2 frame holds it, every
+// other step an empty (0-row) matrix that the viewer skips and Loss never reads (Loss sample_every = ply_steps_per_frame(c)).
+inline Tape ply_target_tape(const PlyRunConfig& c, const PlyData& d, int first_frame, int n_frames)
 {
     Tape t;
-    const int steps_per_frame = 2 * c.substeps;
-    for (int s = 0; s <= c.n_frames * steps_per_frame; ++s)
-        t.positions.push_back(s % steps_per_frame == 0 ? d.pc2.frames[c.start_frame + s / steps_per_frame] : PointsX());
+    const int spf = ply_steps_per_frame(c);
+    for (int s = 0; s <= n_frames * spf; ++s) t.positions.push_back(s % spf == 0 ? d.pc2.frames[first_frame + s / spf] : PointsX());
     return t;
+}
+
+// The loss weights c.loss asks for: empty = Plain (pass nullptr to Loss), else one hole weight per particle.
+inline RealVecX ply_loss_weights(const PlyRunConfig& c, const PlyData& d)
+{
+    return c.loss == PlyLoss::Plain ? RealVecX() : hole_weights(d.hole_dist, c.hole_d0, c.hole_w_min);
 }

@@ -37,27 +37,28 @@ inline int run_ply_app()
         }
 
         const Real dt      = 1.0 / (kColliderAnimFPS * pc.substeps);
-        const int  n_steps = 2 * pc.n_frames * pc.substeps;
+        const int  spf     = ply_steps_per_frame(pc);
+        const int  n_steps = pc.n_frames * spf;
         bool aborted = false;
         stage_timer.reset();
         stage_timer.enabled = true;
         SimRunResult run = run_forward_object(std::move(obj), cfg, dt, n_steps, data.world, "ply", "PLY run", /*verbose=*/false,
-                                              aborted, body_frame, pc.tol);
+                                              aborted, body_frame, pc.tol); // first step = body_frame * substeps = ply_first_step(pc, start_frame)
         stage_timer.enabled = false;
         if (aborted) break;
 
         // First look at the fit: RMS distance per vertex to the PC2 frame, only on the steps that fall on a PC2 frame.
-        const Tape target = ply_target_tape(pc, data);
+        const Tape target = ply_target_tape(pc, data, pc.start_frame, pc.n_frames);
         for (int j = 0; j <= pc.n_frames; j += std::max(1, pc.n_frames / 10))
         {
-            const int s = j * 2 * pc.substeps;
+            const int s = j * spf;
             std::printf("[ply-run] frame %3d: RMS distance to the PC2 %.2f mm\n", pc.start_frame + j,
                         1000.0 * std::sqrt((run.tape.positions[s] - target.positions[s]).rowwise().squaredNorm().mean()));
         }
-        // The optimization's loss: Loss samples every 2 * substeps steps from the end = exactly the PC2 frames (the empty target steps are never read).
-        const Loss plain(run.tape, target, 2 * pc.substeps);
+        // The optimization's loss: Loss samples every spf steps from the end = exactly the PC2 frames (the empty target steps are never read).
+        const Loss plain(run.tape, target, spf);
         const RealVecX w = hole_weights(data.hole_dist, pc.hole_d0, pc.hole_w_min);
-        const Loss weighted(run.tape, target, 2 * pc.substeps, 0, &w);
+        const Loss weighted(run.tape, target, spf, 0, &w);
         std::printf("[ply-run] loss (sum over %d PC2 frames of the mean squared coordinate error, m^2): plain %.6e%s, hole weighted (d0 %.3g m, w_min %.3g) %.6e%s\n",
                     pc.n_frames + 1, plain.total, pc.loss == PlyLoss::Plain ? " [selected]" : "", pc.hole_d0, pc.hole_w_min, weighted.total,
                     pc.loss == PlyLoss::HoleWeighted ? " [selected]" : "");

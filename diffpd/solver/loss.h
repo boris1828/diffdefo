@@ -31,6 +31,7 @@ struct Loss
             const bool sampled = (t == n_steps) || ((n_steps - t) % sample_every == 0);
             if (!sampled) continue;
 
+            ASSERT(target.positions[target_first + t].size() == dofs, "Loss: target step " << target_first + t << " is empty or has another size (a sparse target needs sample_every = its spacing)");
             const RealVecX xg = Eigen::Map<const RealVecX>(guess.positions[t].data(),  dofs);
             const RealVecX xt = Eigen::Map<const RealVecX>(target.positions[target_first + t].data(), dofs);
 

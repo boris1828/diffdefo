@@ -1037,6 +1037,35 @@ static int run_ply_check(const char* file)
             max_len_change = std::max(max_len_change, std::abs((obj.x.segment<3>(3 * c.spring2.i1) - obj.x.segment<3>(3 * c.spring2.i2)).norm() - c.l));
         std::printf("[ply-check] 60 free-fall steps: dropped %.4f m, max spring length change %.2e m\n", x0(1) - obj.x(1), max_len_change);
         ASSERT(obj.x.allFinite() && max_len_change < 1e-9, "ply-check: free fall changed the cloth's shape");
+
+        // Headless --ply-run path (what an optimizer calls), when the file sits in a take folder of edo_data: 2 PC2 frames from frame 12 on the body.
+        PlyRunConfig c;
+        c.take    = std::filesystem::path(file).parent_path().filename().string();
+        c.garment = std::filesystem::path(file).stem().string();
+        c.loss    = PlyLoss::HoleWeighted;
+        PlyData d;
+        load_ply_data(c, d);
+        if (!d.error.empty()) std::printf("[ply-check] headless run skipped: %s\n", d.error.c_str());
+        else
+        {
+            const int k = 12, n = 2, spf = ply_steps_per_frame(c);
+            const AppConfig app = ply_run_app_config(c);
+            d.world.collision.contact = app.world.contact;
+            Object cl = ply_run_cloth(c, d); // c.start_frame = 12
+            ASSERT(c.start_frame == k && cl.x == Eigen::Map<const RealVecX>(d.pc2.frames[k].data(), cl.num_dofs()), "ply-check: cloth not at PC2 frame 12");
+            construct_pd_lhs(cl, 1.0 / (kColliderAnimFPS * c.substeps));
+            Tape tape;
+            pd_contact(cl, d.world.collision, 1.0 / (kColliderAnimFPS * c.substeps), app.solver.gravity, c.n_iters, n * spf, c.substeps, tape, "ply_check",
+                       false, false, nullptr, -1.0, false, ply_first_step(c, k), c.tol);
+            const Tape target = ply_target_tape(c, d, k, n);
+            const RealVecX w = ply_loss_weights(c, d);
+            const Loss loss(tape, target, spf, 0, w.size() ? &w : nullptr);
+            size_t contacts = 0;
+            for (const Contacts& cs : tape.contacts) contacts += cs.size();
+            std::printf("[ply-check] headless run: frames %d..%d, %d steps, %zu contacts, hole-weighted loss %.4e\n", k, k + n, n * spf, contacts, loss.total);
+            ASSERT(tape.positions.size() == target.positions.size() && std::isfinite(loss.total) && loss.total > 0.0 && loss.dloss_dx[0].norm() == 0.0 && contacts > 0,
+                   "ply-check: headless run (tape length, finite loss, frame 0 = the PC2, body contact)");
+        }
     }
     std::printf("[ply-check] passed\n");
     return 0;
