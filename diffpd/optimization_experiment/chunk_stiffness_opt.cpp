@@ -3,7 +3,7 @@
 // starting from the TARGET's (x, v) at step j * kChunkSteps, and is compared with the target over those steps. The gradient is
 // the sum of the per-chunk backward passes. One plan row (EXPERIMENTS below) = one optimization.
 // Rows 14-15 fix theta at the target and optimize each chunk's START VELOCITY instead (dphi/dv0 of the same backward pass).
-// usage: chunk_stiffness_opt <config.conf> <row 1..40|15a|15b|17b> [evaluations=row budget | fd]
+// usage: chunk_stiffness_opt <config.conf> <row 1..47|15a|15b|17b> [evaluations=row budget | fd] [probe]
 // fd: central-difference check of the gradient (theta and v0) along one random direction at the row's start, then exit.
 // shortcut: the chunks run one after the other (diffpd.cpp has file-scope globals); parallel chunks need one process each.
 #define main diffpd_main
@@ -36,7 +36,11 @@ constexpr Real  kArmijo      = 1e-4; // sufficient-decrease constant of the L-BF
 // LBFGS: memory kLbfgsMemory, initial inverse Hessian 1/lambda, backtracking (alpha 1, halve, Armijo kArmijo). With theta optimized
 // too (joint): every outer iteration runs L-BFGS steps on v until kInnerVelEvals evaluations are used, then one Adam step on theta
 // at the new v (memory kept across outer iterations). None: v stays at its initial value.
-enum class VelOpt { Adam, GD, LBFGS, None, Joint }; // Joint: one L-BFGS over (theta, v), no Adam
+enum class VelOpt { Adam, GD, LBFGS, None, Joint, VarPro }; // Joint: one L-BFGS over (theta, v), no Adam
+// VarPro (variable projection): theta moves on F(theta) = min_v L(theta, v) with a 3D L-BFGS; every theta it evaluates first refits v
+// (warm start, L-BFGS until a step gains < kInnerRelTol or kInnerMaxEvals), and dF/dtheta = dL/dtheta at that v (v optimal: dL/dv = 0).
+constexpr int  kInnerMaxEvals = 10;
+constexpr Real kInnerRelTol   = 1e-5;
 // Joint L-BFGS works on w = kThetaScale * u for theta: the loss curvature in u is ~1e-3 vs lambda ~2.6e-6 in v, so this puts both near lambda.
 // shortcut: one scale for all three theta, measured on row 17's start; upgrade to a per-theta diagonal scale if one theta lags.
 constexpr Real kThetaScale = 20.0;
@@ -65,6 +69,7 @@ struct Experiment
     VelPrior prior = VelPrior::None;
     int chunk = 12;             // steps per chunk
     int cap = 3000;             // forward and adjoint iteration cap per step
+    Real tol = 1e-8;            // early-stop tolerance of every forward and adjoint step
 };
 const Experiment EXPERIMENTS[] = {
     {  60, { 1, 0, 0 }, { 0.5, 1, 1 } },   //  1 k_s x0.5
@@ -112,6 +117,16 @@ const Experiment EXPERIMENTS[] = {
     { 180, { 1, 1, 1 }, { 1, 1,   1 }, VelInit::Frame, VelOpt::Joint, "38", 300, 3e-3, false, false, 0.0, VelPrior::None, 30, 1000 }, // 3 mm, from the truth
     { 180, { 1, 1, 1 }, { 1, 1,   1 }, VelInit::Frame, VelOpt::Joint, "39", 300, 1e-3, false, false, 0.0, VelPrior::None, 30, 1000 }, // 1 mm, from the truth
     { 180, { 1, 1, 1 }, { 2, 0.5, 2 }, VelInit::Frame, VelOpt::Joint, "40", 300, 3e-3, false, false, 0.0, VelPrior::None, 60, 1000 }, // 3 mm, chunk 60
+    // 41-45: rows 36/34/38 with a tighter solver (a jagged loss at the 1e-8 level stalled the line search), and 360 steps
+    { 180, { 1, 1, 1 }, { 2, 0.5, 2 }, VelInit::Frame, VelOpt::Joint, "41", 300, 0.0,  false, false, 0.0, VelPrior::None, 30, 3000, 1e-10 }, // no noise
+    { 180, { 1, 1, 1 }, { 2, 0.5, 2 }, VelInit::Frame, VelOpt::Joint, "42", 300, 3e-3, false, false, 0.0, VelPrior::None, 30, 3000, 1e-10 }, // 3 mm
+    { 180, { 1, 1, 1 }, { 1, 1,   1 }, VelInit::Frame, VelOpt::Joint, "43", 300, 3e-3, false, false, 0.0, VelPrior::None, 30, 3000, 1e-10 }, // 3 mm, from the truth
+    { 360, { 1, 1, 1 }, { 2, 0.5, 2 }, VelInit::Frame, VelOpt::Joint, "44", 300, 3e-3, false, false, 0.0, VelPrior::None, 30, 3000, 1e-10 }, // 3 mm, 2 s
+    { 360, { 1, 1, 1 }, { 1, 1,   1 }, VelInit::Frame, VelOpt::Joint, "45", 300, 3e-3, false, false, 0.0, VelPrior::None, 30, 3000, 1e-10 }, // 3 mm, 2 s, from the truth
+    // 46: row 42 without friction (run with a config whose contact_friction is 0): does the line search still stall?
+    { 180, { 1, 1, 0 }, { 2, 0.5, 1 }, VelInit::Frame, VelOpt::Joint, "46", 300, 3e-3, false, false, 0.0, VelPrior::None, 30, 3000, 1e-10 },
+    // 47: row 42 (at tol 1e-8, cap 1000, like row 34) with variable projection (theta on min_v L) instead of the joint L-BFGS
+    { 180, { 1, 1, 1 }, { 2, 0.5, 2 }, VelInit::Frame, VelOpt::VarPro, "47", 400, 3e-3, false, false, 0.0, VelPrior::None, 30, 1000, 1e-8 },
 };
 
 std::string row_name(int index) { return EXPERIMENTS[index].name ? EXPERIMENTS[index].name : std::to_string(index + 1); }
@@ -469,17 +484,18 @@ void report(std::ofstream& log, int it, int evals, const Theta& th, const Theta&
 
 int main(int argc, char** argv)
 {
-    ASSERT(argc >= 3, "usage: chunk_stiffness_opt <config.conf> <row 1..40|15a|15b|17b> [evaluations=row budget | fd]");
+    ASSERT(argc >= 3, "usage: chunk_stiffness_opt <config.conf> <row 1..47|15a|15b|17b> [evaluations=row budget | fd] [probe]");
     const std::string row = argv[2];
     int index = -1;
     for (int i = 0; i < (int)std::size(EXPERIMENTS); ++i) if (row_name(i) == row) index = i;
     ASSERT(index >= 0, "unknown row " << row);
     const Experiment& ex = EXPERIMENTS[index];
     const bool fd_check = argc > 3 && std::string(argv[3]) == "fd";
-    if (fd_check) kTol = 1e-11;
+    kTol = fd_check ? 1e-11 : ex.tol;
     kChunkSteps = ex.chunk;
     kForwardCap = kAdjointCap = ex.cap;
     const int iters = argc > 3 && !fd_check ? std::stoi(argv[3]) : ex.budget; // budget of loss + gradient evaluations after the first
+    const bool probe = argc > 4 && std::string(argv[4]) == "probe"; // after the run: slopes along the steepest-descent step where it stopped
 
     Scene s = load_scene(argv[1], fd_check ? 2 * kChunkSteps : ex.steps); // fd: two chunks, one continuity term, fewer contact-feature jumps to straddle
     s.centered = ex.centered;
@@ -546,10 +562,26 @@ int main(int argc, char** argv)
         return 0;
     }
     if (fit_v) std::printf("[opt] velocity optimizer %s, free-particle curvature lambda %.4e (GD step 1/lambda %.4e)\n",
-                           ex.vel_opt == VelOpt::Adam ? "Adam" : ex.vel_opt == VelOpt::GD ? "GD" : ex.vel_opt == VelOpt::Joint ? "joint L-BFGS (theta + v)" : "L-BFGS", lambda, 1.0 / lambda);
+                           ex.vel_opt == VelOpt::Adam ? "Adam" : ex.vel_opt == VelOpt::GD ? "GD" : ex.vel_opt == VelOpt::Joint ? "joint L-BFGS (theta + v)" : ex.vel_opt == VelOpt::VarPro ? "variable projection" : "L-BFGS", lambda, 1.0 / lambda);
 
     Evaluation e = evaluate(s, th, v0);
     int evals = 0; // evaluations after the first
+    Lbfgs lth{ 1.0 / lambda }; // VarPro: theta on w = kThetaScale * u, as in the joint L-BFGS
+    auto fit_velocities = [&](const Theta& t, ChunkVelocities& v, Evaluation ev) {
+        Lbfgs lv{ 1.0 / lambda };
+        RealVecX x = flatten(v);
+        while (lv.evaluations < kInnerMaxEvals)
+        {
+            const Real before = ev.loss;
+            ev = lv.step(x, ev, flatten(ev.grad_v), [&](const RealVecX& z) { return evaluate(s, t, unflatten(z, v)); },
+                         [](const Evaluation& r) { return flatten(r.grad_v); });
+            if (lv.stalled || before - ev.loss < kInnerRelTol * before) break;
+        }
+        v = unflatten(x, v);
+        evals += lv.evaluations;
+        return ev;
+    };
+    if (ex.vel_opt == VelOpt::VarPro) e = fit_velocities(th, v0, e);
     for (int it = 0;; ++it)
     {
         const Theta err = rel_errors(th, s.target);
@@ -558,7 +590,7 @@ int main(int argc, char** argv)
         const bool from_truth = ex.mult == Theta{ 1, 1, 1 }; // noise-floor rows run the whole budget
         const bool done = theta_on ? !from_truth && max_abs_optimized(err, ex.optimized) < kStopRelErr : (!fit_v || e.frame_err.free < kStopVel);
         if (done) { std::printf("[opt] RECOVERED at it %d\n", it); return 0; }
-        if (lbfgs.stalled) { std::printf("[opt] line search failed from steepest descent at it %d, stopping\n", it); break; }
+        if (lbfgs.stalled || lth.stalled) { std::printf("[opt] line search failed from steepest descent at it %d, stopping\n", it); break; }
         if (evals >= iters) break;
         if (fit_v && ex.vel_opt == VelOpt::LBFGS)
         {
@@ -570,6 +602,33 @@ int main(int argc, char** argv)
             v0 = unflatten(x, v0);
             evals += lbfgs.evaluations - before;
             if (!theta_on) continue;
+        }
+        if (ex.vel_opt == VelOpt::VarPro)
+        {
+            auto theta_of = [&](const RealVecX& z) {
+                Theta u = Optimizer::to_u(th);
+                for (int i = 0; i < 3; ++i) if (ex.optimized[i]) u[i] = z[i] / kThetaScale;
+                return Optimizer::to_th(u);
+            };
+            auto grad_w = [&](const Evaluation& r, const Theta& at) {
+                const Theta gu = Optimizer::grad_u(at, r.grad);
+                RealVecX g(3);
+                for (int i = 0; i < 3; ++i) g[i] = ex.optimized[i] ? gu[i] / kThetaScale : 0.0;
+                return g;
+            };
+            RealVecX x(3);
+            const Theta u = Optimizer::to_u(th);
+            for (int i = 0; i < 3; ++i) x[i] = kThetaScale * u[i];
+            const RealVecX x_old = x;
+            Theta trial_th = th;
+            ChunkVelocities trial_v;
+            const int before = lth.evaluations;
+            e = lth.step(x, e, grad_w(e, th),
+                         [&](const RealVecX& z) { trial_th = theta_of(z); trial_v = v0; return fit_velocities(trial_th, trial_v, evaluate(s, trial_th, trial_v)); },
+                         [&](const Evaluation& r) { return grad_w(r, trial_th); });
+            evals += lth.evaluations - before;
+            if (x != x_old) { th = theta_of(x); v0 = trial_v; } // accepted: the last trial is the accepted one
+            continue;
         }
         if (ex.vel_opt == VelOpt::Joint)
         {
@@ -605,6 +664,32 @@ int main(int argc, char** argv)
         if (fit_v && ex.vel_opt == VelOpt::GD) for (size_t j = 0; j < v0.size(); ++j) v0[j] -= e.grad_v[j] / lambda;
         e = evaluate(s, th, v0);
         ++evals;
+    }
+    if (probe) // the L-BFGS step from an empty memory is x - alpha g / lambda (theta in kThetaScale * u): is it a descent direction here?
+    {
+        const Evaluation e0 = evaluate(s, th, v0);
+        const Theta gu = Optimizer::grad_u(th, e0.grad);
+        Theta dth{};
+        Real analytic = 0.0;
+        for (int i = 0; i < 3; ++i) if (ex.optimized[i]) { dth[i] = -gu[i] / (kThetaScale * kThetaScale); analytic += gu[i] * dth[i]; }
+        const Real theta_part = analytic;
+        ChunkVelocities dv = e0.grad_v;
+        for (size_t j = 0; j < dv.size(); ++j) { dv[j] = -dv[j]; analytic += e0.grad_v[j].dot(dv[j]); }
+        auto loss_at = [&](Real t) {
+            Theta u = Optimizer::to_u(th);
+            for (int i = 0; i < 3; ++i) u[i] += t * dth[i];
+            ChunkVelocities v = v0;
+            for (size_t j = 0; j < v.size(); ++j) v[j] += t * dv[j];
+            return evaluate(s, Optimizer::to_th(u), v).loss;
+        };
+        std::printf("[probe] L %.10e  analytic slope %+.6e  (theta part %+.3e)\n", e0.loss, analytic, theta_part);
+        for (Real a : { 1.0, 1e-1, 1e-2, 1e-3, 1e-4, 1e-5, 1e-6 })
+        {
+            const Real h = a / lambda, lp = loss_at(h), lm = loss_at(-h);
+            std::printf("[probe] step %.0e/lambda  dL %+.4e  one-sided %+.6e  central %+.6e  analytic %+.6e\n", a, lp - e0.loss, (lp - e0.loss) / h,
+                        (lp - lm) / (2 * h), analytic);
+            std::fflush(stdout);
+        }
     }
     std::printf("[opt] not recovered in %d evaluations\n", iters);
     return 1;
