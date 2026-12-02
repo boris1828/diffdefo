@@ -217,12 +217,13 @@ inline Object ply_run_cloth(const PlyRunConfig& c, const PlyData& d)
     return obj;
 }
 
-// The PC2 frames of the run as a tape the playback viewer can draw: one entry per sim step, each holding the latest PC2
-// frame at or before it (display only: the loss will compare only the steps that fall on a PC2 frame).
+// The PC2 frames of the run as a tape the playback viewer can draw: one entry per sim step; a step on a PC2 frame holds it,
+// every other step an empty (0-row) matrix, which the viewer skips. These are the steps the loss will compare.
 inline Tape ply_target_tape(const PlyRunConfig& c, const PlyData& d)
 {
     Tape t;
     const int steps_per_frame = 2 * c.substeps;
-    for (int s = 0; s <= c.n_frames * steps_per_frame; ++s) t.positions.push_back(d.pc2.frames[c.start_frame + s / steps_per_frame]);
+    for (int s = 0; s <= c.n_frames * steps_per_frame; ++s)
+        t.positions.push_back(s % steps_per_frame == 0 ? d.pc2.frames[c.start_frame + s / steps_per_frame] : PointsX());
     return t;
 }

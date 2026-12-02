@@ -4227,7 +4227,7 @@ bool viewer_interactive_playback(const SimMesh& mesh, const Tape& guess_tape, co
             update_waist_attachment_mesh(posed, waist, world, guess_tape.clock.substeps, guess_tape.clock.first_step + ti);
             for (const Tape* tape : { &guess_tape, target })
             {
-                if (!tape) continue;
+                if (!tape || tape->positions[ti].rows() == 0) continue; // a sparse target (--ply-run) has empty steps
                 arap->element_strain(Eigen::Map<const RealVecX>(tape->positions[ti].data(), tape->positions[ti].size()), posed.pinned_rest, strain);
                 all.insert(all.end(), strain.begin(), strain.end());
             }
@@ -4370,6 +4370,7 @@ bool viewer_interactive_playback(const SimMesh& mesh, const Tape& guess_tape, co
 
         // Stress view: strain per triangle of this frame, divided by the whole run's maximum so colors are stable over time.
         std::vector<float> target_shade, guess_shade;
+        const bool target_here = show_target && target->positions[tape_index].rows() > 0; // empty = no target on this step
         if (show_stress)
         {
             if (strain_max < 0.0) strain_max = run_strain_max();
@@ -4380,7 +4381,7 @@ bool viewer_interactive_playback(const SimMesh& mesh, const Tape& guess_tape, co
                 out.resize(strain.size());
                 for (size_t k = 0; k < strain.size(); ++k) out[k] = (float)(strain[k] / strain_max);
             };
-            if (show_target) shade(target->positions[tape_index], target_shade);
+            if (target_here) shade(target->positions[tape_index], target_shade);
             if (show_guess)  shade(guess_tape.positions[tape_index], guess_shade);
         }
         const bool edges_on = show_edges && !show_stress, particles_on = show_particles && !show_stress, surface_on = show_surface || show_stress;
@@ -4388,7 +4389,7 @@ bool viewer_interactive_playback(const SimMesh& mesh, const Tape& guess_tape, co
         // draw_scene_layers keeps the surface-first/edges/particles ordering the layering relies on.
         SceneLayer layers[2];
         int n = 0;
-        if (show_target) // only ever true with a target
+        if (target_here)
         {
             const Tape& target_tape = *target;
             layers[n++] = { &frame_mesh, &target_tape.positions[tape_index], theme().orange, theme().magenta,
