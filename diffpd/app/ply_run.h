@@ -11,7 +11,9 @@
 #include <cstring>
 #include <filesystem>
 #include <fstream>
+#include <limits>
 #include <map>
+#include <queue>
 #include <sstream>
 #include <stdexcept>
 #include <string>
@@ -62,6 +64,49 @@ inline PointsX window_velocity(const Pc2& pc, int k, int w)
     return num * (pc.rate / den);
 }
 
+// Surface distance from every vertex to the nearest hole vertex (a vertex on an edge of only one quad), on the rest mesh: Dijkstra over
+// the quad edges plus both quad diagonals. Port of distance_to_holes() in edoardo/edge_weights.py (the weights of viewer.blend).
+inline std::vector<Real> distance_to_holes(const QuadMesh& m)
+{
+    std::map<std::pair<Index, Index>, int> faces_of_edge;
+    std::vector<std::vector<Index>> nbrs(m.verts.size());
+    for (const auto& q : m.quads)
+        for (int k = 0; k < 4; ++k)
+        {
+            const Index a = q[k], b = q[(k + 1) % 4], c = q[(k + 2) % 4];
+            ++faces_of_edge[{ std::min(a, b), std::max(a, b) }];
+            nbrs[a].push_back(b); nbrs[b].push_back(a); nbrs[a].push_back(c); // c: the diagonal (added from both ends over the loop)
+        }
+    std::vector<Real> dist(m.verts.size(), std::numeric_limits<Real>::infinity());
+    using Item = std::pair<Real, Index>;
+    std::priority_queue<Item, std::vector<Item>, std::greater<Item>> heap;
+    for (const auto& [e, n] : faces_of_edge)
+        if (n == 1) for (Index v : { e.first, e.second }) if (dist[v] > 0.0) { dist[v] = 0.0; heap.push({ 0.0, v }); }
+    while (!heap.empty())
+    {
+        const auto [d, u] = heap.top();
+        heap.pop();
+        if (d > dist[u]) continue;
+        for (Index v : nbrs[u])
+            if (const Real nd = d + (m.verts[u] - m.verts[v]).norm(); nd < dist[v]) { dist[v] = nd; heap.push({ nd, v }); }
+    }
+    return dist;
+}
+
+// w = w_min + (1 - w_min) smoothstep(d / d0): w_min on a hole, 1 from d0 inward (falloff() in edge_weights.py).
+inline RealVecX hole_weights(const std::vector<Real>& dist, Real d0, Real w_min)
+{
+    RealVecX w(dist.size());
+    for (size_t i = 0; i < dist.size(); ++i)
+    {
+        const Real t = std::clamp(dist[i] / d0, 0.0, 1.0);
+        w(i) = w_min + (1.0 - w_min) * t * t * (3.0 - 2.0 * t);
+    }
+    return w;
+}
+
+enum class PlyLoss { Plain, HoleWeighted }; // saved as an int: append only
+
 struct PlyRunConfig
 {
     std::string take;              // folder name in EDO_DATA_DIR_DEFAULT
@@ -79,6 +124,9 @@ struct PlyRunConfig
     Real margin      = 0.0;        // Gap: detection also takes particles this far outside the shell (ContactOptions::margin)
     Real m_tot       = 0.16;       // kg, spread by vertex area
     bool push_out    = true;       // project vertices inside the contact shell out before the run
+    PlyLoss loss     = PlyLoss::Plain;
+    Real hole_d0     = 0.1;        // HoleWeighted: full weight from this surface distance to a hole on (m; viewer.blend uses 0.1)
+    Real hole_w_min  = 0.05;       // HoleWeighted: weight of a hole vertex
 
     // First and last valid start frame for a cache of n_pc2 frames and a body of n_body frames.
     int max_start(int n_pc2, int n_body) const { return std::min(n_pc2 - 1 - vel_window - n_frames, (n_body - 1) / 2 - n_frames); }
@@ -91,6 +139,8 @@ template <class F> void ply_run_fields(PlyRunConfig& c, F&& f)
     f("substeps", c.substeps); f("n_iters", c.n_iters); f("tol", c.tol); f("anderson_m", c.anderson_m);
     f("k_stretch", c.k.stretch); f("k_shear", c.k.shear); f("k_bend", c.k.bend);
     f("mu", c.mu); f("thickness", c.thickness); f("margin", c.margin); f("m_tot", c.m_tot); f("push_out", c.push_out);
+    int loss = (int)c.loss; f("loss", loss); c.loss = (PlyLoss)std::clamp(loss, 0, 1);
+    f("hole_d0", c.hole_d0); f("hole_w_min", c.hole_w_min);
 }
 
 inline bool save_ply_run(const std::filesystem::path& p, PlyRunConfig c)
@@ -145,6 +195,7 @@ struct PlyData
     std::string key;     // take/garment it was loaded for
     std::string error;   // non-empty: nothing below is usable
     QuadMesh    rest;
+    std::vector<Real> hole_dist; // distance_to_holes(rest)
     Pc2         pc2;
     std::string body_file;
     WorldSetup  world;   // the body only (no manual colliders)
@@ -164,6 +215,7 @@ inline void load_ply_data(const PlyRunConfig& c, PlyData& d)
         const fs::path dir = fs::absolute(fs::path(EDO_DATA_DIR_DEFAULT) / c.take);
         if (c.garment.empty()) throw std::runtime_error("no <garment>.ply + .pc2 pair in " + dir.string());
         d.rest = read_ply_quads((dir / (c.garment + ".ply")).string());
+        d.hole_dist = distance_to_holes(d.rest);
         d.pc2  = read_pc2((dir / (c.garment + ".pc2")).string());
         if (d.pc2.frames[0].rows() != (Index)d.rest.verts.size())
             throw std::runtime_error("the .pc2 has " + std::to_string(d.pc2.frames[0].rows()) + " points, the .ply " + std::to_string(d.rest.verts.size()));

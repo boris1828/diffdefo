@@ -991,17 +991,37 @@ static int run_ply_check(const char* file)
         ASSERT(threw, "ply-check: a bad pc2 signature must throw");
         std::filesystem::remove(path);
 
+        {   // hole distances on a flat 5x5 grid, spacing 1 (the whole border is one hole): ring 1 at 1, the centre at 2; falloff ends; weighted loss
+            QuadMesh g;
+            for (int i = 0; i < 5; ++i) for (int j = 0; j < 5; ++j) g.verts.push_back(Vec3(i, 0, j));
+            for (int i = 0; i < 4; ++i) for (int j = 0; j < 4; ++j) g.quads.push_back({ 5 * i + j, 5 * (i + 1) + j, 5 * (i + 1) + j + 1, 5 * i + j + 1 });
+            const std::vector<Real> d = distance_to_holes(g);
+            ASSERT(d[0] == 0.0 && d[4] == 0.0 && d[6] == 1.0 && d[8] == 1.0 && d[12] == 2.0, "ply-check: hole distances on the 5x5 grid");
+            const RealVecX w = hole_weights(d, 2.0, 0.1);
+            ASSERT(w(0) == 0.1 && w(12) == 1.0 && std::abs(w(6) - (0.1 + 0.9 * 0.5)) < 1e-15, "ply-check: hole weight falloff");
+            Tape ga, ta; // 2 steps, sampled every step; uniform weights must give the plain loss, a zero weight a zero gradient
+            for (int s = 0; s < 3; ++s) { ga.positions.push_back(PointsX::Random(25, 3)); ta.positions.push_back(PointsX::Random(25, 3)); }
+            const RealVecX ones = RealVecX::Constant(25, 0.7);
+            const Loss plain(ga, ta, 1), uni(ga, ta, 1, 0, &ones), wl(ga, ta, 1, 0, &w);
+            ASSERT(std::abs(plain.total - uni.total) < 1e-14 * plain.total && (plain.dloss_dx[1] - uni.dloss_dx[1]).norm() < 1e-14, "ply-check: uniform weights must give the plain loss");
+            for (int i : { 0, 6, 12 })
+                ASSERT(std::abs(wl.dloss_dx[2](3 * i) - 2.0 * w(i) * (ga.positions[2](i, 0) - ta.positions[2](i, 0)) / (3.0 * w.sum())) < 1e-15,
+                       "ply-check: weighted gradient of particle " << i);
+        }
         PlyRunConfig a, b;
-        a.take = "t1"; a.start_frame = 17; a.k.bend = 0.0123; a.push_out = false; a.tol = 3e-7;
+        a.take = "t1"; a.start_frame = 17; a.k.bend = 0.0123; a.push_out = false; a.tol = 3e-7; a.loss = PlyLoss::HoleWeighted; a.hole_d0 = 0.05;
         const std::string conf = (std::filesystem::temp_directory_path() / "diffpd_ply_check.plyrun").string();
         ASSERT(save_ply_run(conf, a) && load_ply_run(conf, b), "ply-check: .plyrun save / load failed");
-        ASSERT(b.take == "t1" && b.start_frame == 17 && b.k.bend == 0.0123 && !b.push_out && b.tol == 3e-7, "ply-check: .plyrun did not round-trip");
+        ASSERT(b.take == "t1" && b.start_frame == 17 && b.k.bend == 0.0123 && !b.push_out && b.tol == 3e-7 && b.loss == PlyLoss::HoleWeighted && b.hole_d0 == 0.05, "ply-check: .plyrun did not round-trip");
         std::filesystem::remove(conf);
     }
     if (file)
     {
         const QuadMesh m = read_ply_quads(file);
         Object obj = quad_cloth(m, Stiffness::uniform(5.0), 0.16);
+        std::vector<Real> hd = distance_to_holes(m);
+        std::nth_element(hd.begin(), hd.begin() + hd.size() / 2, hd.end());
+        std::printf("[ply-check] hole distance: median %.6f m, max %.6f m (edoardo/edge_weights.py on the same file must agree)\n", hd[hd.size() / 2], *std::max_element(hd.begin(), hd.end()));
         check_obj(m, obj, 0.16);
         const auto n = count(obj);
         std::printf("[ply-check] %s: %zu vertices, %zu quads -> %d stretch, %d shear, %d bend springs; vertex mass %.3g .. %.3g kg\n", file, m.verts.size(),

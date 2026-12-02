@@ -11,7 +11,9 @@ struct Loss
 
     Loss() = default; // for derived losses that fill total / dloss_dx themselves
 
-    Loss(const Tape& guess, const Tape& target, int sample_every, int target_first = 0) // target_first: target frame that guess frame 0 is compared with (a chunk)
+    // target_first: target frame that guess frame 0 is compared with (a chunk). weights: one per particle (null = all 1); a frame's term is then
+    // sum_i w_i |d_i|^2 / (3 sum_i w_i), which equals the unweighted mean when every w_i is the same.
+    Loss(const Tape& guess, const Tape& target, int sample_every, int target_first = 0, const RealVecX* weights = nullptr)
     {
         ASSERT((int)guess.positions.size() + target_first <= (int)target.positions.size(),
                "tape size mismatch: " << guess.positions.size() << " (+ offset " << target_first << ") vs " << target.positions.size());
@@ -33,6 +35,17 @@ struct Loss
             const RealVecX xt = Eigen::Map<const RealVecX>(target.positions[target_first + t].data(), dofs);
 
             const RealVecX diff = xg - xt;
+            if (weights)
+            {
+                ASSERT(weights->size() * 3 == dofs, "Loss: " << weights->size() << " weights for " << dofs / 3 << " particles");
+                const Real norm = 3.0 * weights->sum();
+                for (Index i = 0; i < dofs / 3; ++i)
+                {
+                    total += (*weights)(i) * diff.segment<3>(3 * i).squaredNorm() / norm;
+                    dloss_dx[t].segment<3>(3 * i) = (2.0 * (*weights)(i) / norm) * diff.segment<3>(3 * i);
+                }
+                continue;
+            }
             total       += diff.squaredNorm() / Real(dofs);
             dloss_dx[t]  = (2.0 / Real(dofs)) * diff;
         }

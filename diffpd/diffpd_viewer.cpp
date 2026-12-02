@@ -4592,7 +4592,7 @@ namespace
 struct PlyUiState
 {
     bool e_start = false, e_frames = false, e_win = false, e_sub = false, e_iters = false, e_anderson = false;
-    FloatTextState tol{ 0, 8 }, ks{ 0 }, kh{ 0 }, kb{ 0, 3 }, mass{ 0, 3 }, mu{ 0 }, thick{ 0, 4 }, margin{ 0, 4 };
+    FloatTextState tol{ 0, 8 }, ks{ 0 }, kh{ 0 }, kb{ 0, 3 }, mass{ 0, 3 }, mu{ 0 }, thick{ 0, 4 }, margin{ 0, 4 }, d0{ 0, 3 }, wmin{ 0, 3 };
 };
 
 // Steps through `list` by `dir` (wrapping); an entry not in the list goes to the first one.
@@ -4649,6 +4649,22 @@ std::string draw_ply_fields(PanelCursor& cur, PlyRunConfig& cfg, const PlyData& 
     cur.float_box("Thickness (m)", &cfg.thickness, st.thick.buf, st.thick.edit, 4);
     cur.float_box("Margin (m)", &cfg.margin, st.margin.buf, st.margin.edit, 4);
     cur.checkbox_field("Push Out at Start", &cfg.push_out);
+
+    cur.section("Loss (PC2 frames only)");
+    {
+        const Rectangle r = cur.row();
+        int active = (int)cfg.loss;
+        if (!cur.measuring) GuiToggleGroup({ r.x, r.y, r.width / 2 - 2, r.height }, "Plain;Hole weighted", &active);
+        cfg.loss = (PlyLoss)active;
+    }
+    if (cfg.loss == PlyLoss::HoleWeighted)
+    {
+        cur.float_box("Full weight from (m)", &cfg.hole_d0, st.d0.buf, st.d0.edit, 3);
+        cur.float_box("Weight on a hole", &cfg.hole_w_min, st.wmin.buf, st.wmin.edit, 3);
+        if (cfg.hole_d0 <= 0.0 || cfg.hole_w_min < 0.0 || cfg.hole_w_min > 1.0) { cur.warning("need d0 > 0 and 0 <= weight <= 1"); return "loss weights"; }
+        const RealVecX w = hole_weights(data.hole_dist, cfg.hole_d0, cfg.hole_w_min);
+        cur.label(TextFormat("%.1f%% of vertices below weight 1", 100.0 * (w.array() < 1.0).cast<double>().mean()));
+    }
     if (cfg.m_tot <= 0.0) { cur.warning("Total Mass must be > 0"); return "mass"; }
     return "";
 }

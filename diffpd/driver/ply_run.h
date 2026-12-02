@@ -6,6 +6,7 @@
 #include "app/ply_run.h"
 #include "driver/run.h"
 #include "driver/settle.h"
+#include "solver/loss.h"
 
 #include <cstdio>
 
@@ -53,6 +54,13 @@ inline int run_ply_app()
             std::printf("[ply-run] frame %3d: RMS distance to the PC2 %.2f mm\n", pc.start_frame + j,
                         1000.0 * std::sqrt((run.tape.positions[s] - target.positions[s]).rowwise().squaredNorm().mean()));
         }
+        // The optimization's loss: Loss samples every 2 * substeps steps from the end = exactly the PC2 frames (the empty target steps are never read).
+        const Loss plain(run.tape, target, 2 * pc.substeps);
+        const RealVecX w = hole_weights(data.hole_dist, pc.hole_d0, pc.hole_w_min);
+        const Loss weighted(run.tape, target, 2 * pc.substeps, 0, &w);
+        std::printf("[ply-run] loss (sum over %d PC2 frames of the mean squared coordinate error, m^2): plain %.6e%s, hole weighted (d0 %.3g m, w_min %.3g) %.6e%s\n",
+                    pc.n_frames + 1, plain.total, pc.loss == PlyLoss::Plain ? " [selected]" : "", pc.hole_d0, pc.hole_w_min, weighted.total,
+                    pc.loss == PlyLoss::HoleWeighted ? " [selected]" : "");
         int iters = 0;
         for (const StepResidual& r : run.tape.forward_residual) iters += r.iters;
         std::printf("[ply-run] %d steps, %.1f iterations per step\n", n_steps, (double)iters / std::max(1, n_steps));
