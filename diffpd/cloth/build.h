@@ -174,6 +174,14 @@ Object tri_cloth(
     bool      flat_bend_rest = true, // ARAP only: hinge rest curvature l0 = 0 (flat sheet) or from the generated mesh
     Real      seam_k = 0);           // stiffness of the s.seams links (rest length 0)
 
+// A quad mesh read from a .ply (binary little endian, double x y z, faces = uint8 count + int32 ids, quads only; anything else throws).
+struct QuadMesh { std::vector<Vec3> verts; std::vector<std::array<Index, 4>> quads; };
+QuadMesh read_ply_quads(const std::string& path);
+
+// A cloth on a given quad mesh (ply_cloth.cpp): all vertices free, stretch / shear / bend springs (rule in ply_cloth.cpp), rest lengths
+// from `rest`, masses ~ lumped area summing to m_tot. Starts at the rest positions: set obj.x for another start.
+Object quad_cloth(const QuadMesh& rest, Stiffness stiffness, Real m_tot);
+
 // The generated mesh for cfg's skirt, cached per thread on its parameters (generation is far costlier than a grid, and the
 // target, guess, FD check, settle and the per-frame config preview all rebuild the cloth). Out-of-range values are clamped.
 struct TriCache { std::string key; meshgen::TriSurface surface; meshgen::Report report; std::string error; }; // error: Pattern only, empty = ok

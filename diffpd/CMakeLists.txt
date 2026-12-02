@@ -78,8 +78,8 @@ target_link_libraries(diffpd_meshgen INTERFACE diffpd_core nlohmann_json)
 add_library(diffpd_collision STATIC collision/animation_io.cpp)
 target_link_libraries(diffpd_collision PUBLIC diffpd_core nlohmann_json)
 
-# cloth: the object and the three factories.
-add_library(diffpd_cloth STATIC cloth/quad.cpp cloth/skirt.cpp cloth/tri_cloth.cpp)
+# cloth: the object and the factories.
+add_library(diffpd_cloth STATIC cloth/quad.cpp cloth/skirt.cpp cloth/tri_cloth.cpp cloth/ply_cloth.cpp)
 target_link_libraries(diffpd_cloth PUBLIC diffpd_core diffpd_energy diffpd_meshgen diffpd_collision)
 
 # solver: header-only for now (inline functions); step D2 of the refactor plan makes it a library.

@@ -924,6 +924,76 @@ static int run_speculative_check()
 // a plane, a sphere and a triangle-mesh sphere (animation/tri_sphere.obj, so edge / vertex shell contacts). Asserts the cloth
 // rests at d = t (no particle closer than t, some at t), then prints dphi/dk and dphi/dx0, dphi/dv0 against central
 // differences (converged solves, fixed contact set; report only, a contact flip between k +- eps spoils FD).
+// --ply-check [file.ply]: read_ply_quads + quad_cloth on a written 4x4 grid (spring counts = cloth()'s grid rule, springs at rest,
+// mass sums to m_tot, bad files throw); with a file: the same invariants on it and 60 free-fall steps that must keep every edge length.
+static int run_ply_check(const char* file)
+{
+    auto write_ply = [](const std::string& path, const std::vector<Vec3>& v, const std::vector<std::vector<int32_t>>& faces) {
+        std::ofstream f(path, std::ios::binary);
+        f << "ply\nformat binary_little_endian 1.0\nelement vertex " << v.size() << "\nproperty double x\nproperty double y\nproperty double z\n"
+          << "element face " << faces.size() << "\nproperty list uint8 int32 vertex_indices\nend_header\n";
+        for (const Vec3& p : v) f.write((const char*)p.data(), 24);
+        for (const auto& q : faces) { const uint8_t n = (uint8_t)q.size(); f.write((const char*)&n, 1); f.write((const char*)q.data(), 4 * q.size()); }
+    };
+    auto check_obj = [](const QuadMesh& m, const Object& obj, Real m_tot) {
+        Real max_rest_err = 0.0;
+        for (const Constraint& c : obj.energies.springs.constraints)
+            max_rest_err = std::max(max_rest_err, std::abs(c.l - (obj.x.segment<3>(3 * c.spring2.i1) - obj.x.segment<3>(3 * c.spring2.i2)).norm()));
+        ASSERT(max_rest_err < 1e-12, "ply-check: a spring is not at rest at the build positions (" << max_rest_err << ")");
+        ASSERT(std::abs(obj.mass.sum() / 3 - m_tot) < 1e-12 * m_tot, "ply-check: masses sum to " << obj.mass.sum() / 3 << ", not " << m_tot);
+        ASSERT(obj.num_particles() == (Index)m.verts.size() && obj.mesh.triangles.size() == 2 * m.quads.size(), "ply-check: vertex / triangle count");
+    };
+    auto count = [](const Object& obj) {
+        std::array<int, 3> n = { 0, 0, 0 };
+        for (const Constraint& c : obj.energies.springs.constraints) ++n[(int)c.kind];
+        return n;
+    };
+
+    {   // 4x4 vertices, 3x3 quads: cloth()'s rule gives 24 stretch, 18 shear, 16 bend
+        const std::string path = (std::filesystem::temp_directory_path() / "diffpd_ply_check.ply").string();
+        std::vector<Vec3> v;
+        std::vector<std::vector<int32_t>> faces;
+        for (int i = 0; i < 4; ++i) for (int j = 0; j < 4; ++j) v.push_back(Vec3(0.1 * i, 0.02 * i * j, 0.13 * j)); // not flat, uneven spacing
+        for (int i = 0; i < 3; ++i) for (int j = 0; j < 3; ++j) faces.push_back({ 4 * i + j, 4 * (i + 1) + j, 4 * (i + 1) + j + 1, 4 * i + j + 1 });
+        write_ply(path, v, faces);
+        const QuadMesh m = read_ply_quads(path);
+        ASSERT(m.verts.size() == 16 && m.quads.size() == 9 && m.verts[7] == v[7] && m.quads[4][2] == faces[4][2], "ply-check: grid read back wrong");
+        const Object obj = quad_cloth(m, Stiffness::uniform(5.0), 0.3);
+        check_obj(m, obj, 0.3);
+        const auto n = count(obj);
+        std::printf("[ply-check] 4x4 grid: %d stretch, %d shear, %d bend springs\n", n[0], n[1], n[2]);
+        ASSERT(n[0] == 24 && n[1] == 18 && n[2] == 16, "ply-check: the grid must give cloth()'s 24 / 18 / 16 springs");
+        faces[3].pop_back(); // a triangle
+        write_ply(path, v, faces);
+        bool threw = false;
+        try { read_ply_quads(path); } catch (const std::runtime_error&) { threw = true; }
+        ASSERT(threw, "ply-check: a non-quad face must throw");
+        std::filesystem::remove(path);
+    }
+    if (file)
+    {
+        const QuadMesh m = read_ply_quads(file);
+        Object obj = quad_cloth(m, Stiffness::uniform(5.0), 0.16);
+        check_obj(m, obj, 0.16);
+        const auto n = count(obj);
+        std::printf("[ply-check] %s: %zu vertices, %zu quads -> %d stretch, %d shear, %d bend springs; vertex mass %.3g .. %.3g kg\n", file, m.verts.size(),
+                    m.quads.size(), n[0], n[1], n[2], obj.mass.minCoeff(), obj.mass.maxCoeff());
+        const RealVecX x0 = obj.x;
+        CollisionWorld world;
+        const Real dt = 1.0 / 60.0;
+        construct_pd_lhs(obj, dt);
+        Tape tape;
+        pd_contact(obj, world, dt, Vec3(0.0, -9.81, 0.0), 50, 60, 1, tape, "ply_check", false, false);
+        Real max_len_change = 0.0; // free fall without contact is a rigid drop: no spring changes length
+        for (const Constraint& c : obj.energies.springs.constraints)
+            max_len_change = std::max(max_len_change, std::abs((obj.x.segment<3>(3 * c.spring2.i1) - obj.x.segment<3>(3 * c.spring2.i2)).norm() - c.l));
+        std::printf("[ply-check] 60 free-fall steps: dropped %.4f m, max spring length change %.2e m\n", x0(1) - obj.x(1), max_len_change);
+        ASSERT(obj.x.allFinite() && max_len_change < 1e-9, "ply-check: free fall changed the cloth's shape");
+    }
+    std::printf("[ply-check] passed\n");
+    return 0;
+}
+
 static int run_thickness_check()
 {
     {   // projection in a slot narrower than 2t (two facing planes 4 mm apart, t = 3 mm): every particle must end on the midplane, not be thrown out
