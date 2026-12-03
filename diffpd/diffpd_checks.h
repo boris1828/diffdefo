@@ -963,6 +963,15 @@ static int run_ply_check(const char* file)
         const auto n = count(obj);
         std::printf("[ply-check] 4x4 grid: %d stretch, %d shear, %d bend springs\n", n[0], n[1], n[2]);
         ASSERT(n[0] == 24 && n[1] == 18 && n[2] == 16, "ply-check: the grid must give cloth()'s 24 / 18 / 16 springs");
+        {   // rest_scale multiplies each kind's rest lengths by its own factor
+            const Object sc = quad_cloth(m, Stiffness::uniform(5.0), 0.3, { 0.9, 0.8, 0.7 });
+            const Stiffness f = { 0.9, 0.8, 0.7 };
+            for (size_t i = 0; i < sc.energies.springs.constraints.size(); ++i)
+            {
+                const auto& a = obj.energies.springs.constraints[i]; const auto& b = sc.energies.springs.constraints[i];
+                ASSERT(a.kind == b.kind && std::abs(b.l - Stiffness(f)[a.kind] * a.l) < 1e-15, "ply-check: rest_scale not applied per kind");
+            }
+        }
         faces[3].pop_back(); // a triangle
         write_ply(path, v, faces);
         bool threw = false;
@@ -1009,10 +1018,10 @@ static int run_ply_check(const char* file)
                        "ply-check: weighted gradient of particle " << i);
         }
         PlyRunConfig a, b;
-        a.take = "t1"; a.start_frame = 17; a.k.bend = 0.0123; a.push_out = false; a.tol = 3e-7; a.loss = PlyLoss::HoleWeighted; a.hole_d0 = 0.05;
+        a.take = "t1"; a.start_frame = 17; a.k.bend = 0.0123; a.push_out = false; a.tol = 3e-7; a.loss = PlyLoss::HoleWeighted; a.hole_d0 = 0.05; a.scale_rest = true;
         const std::string conf = (std::filesystem::temp_directory_path() / "diffpd_ply_check.plyrun").string();
         ASSERT(save_ply_run(conf, a) && load_ply_run(conf, b), "ply-check: .plyrun save / load failed");
-        ASSERT(b.take == "t1" && b.start_frame == 17 && b.k.bend == 0.0123 && !b.push_out && b.tol == 3e-7 && b.loss == PlyLoss::HoleWeighted && b.hole_d0 == 0.05, "ply-check: .plyrun did not round-trip");
+        ASSERT(b.take == "t1" && b.start_frame == 17 && b.k.bend == 0.0123 && !b.push_out && b.tol == 3e-7 && b.loss == PlyLoss::HoleWeighted && b.hole_d0 == 0.05 && b.scale_rest, "ply-check: .plyrun did not round-trip");
         std::filesystem::remove(conf);
     }
     if (file)

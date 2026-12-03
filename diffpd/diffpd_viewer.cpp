@@ -4643,6 +4643,8 @@ std::string draw_ply_fields(PanelCursor& cur, PlyRunConfig& cfg, const PlyData& 
     cur.float_box("k Shear", &cfg.k.shear, st.kh.buf, st.kh.edit);
     cur.float_box("k Bend", &cfg.k.bend, st.kb.buf, st.kb.edit, 3);
     cur.float_box("Total Mass (kg)", &cfg.m_tot, st.mass.buf, st.mass.edit, 3);
+    cur.checkbox_field("Scale Rest Lengths", &cfg.scale_rest);
+    if (cfg.scale_rest) cur.label(TextFormat("stretch %.3f  shear %.3f  bend %.3f", kPlyRestScale.stretch, kPlyRestScale.shear, kPlyRestScale.bend));
 
     cur.section("Contact (Gap model)");
     cur.float_box("Friction mu", &cfg.mu, st.mu.buf, st.mu.edit);

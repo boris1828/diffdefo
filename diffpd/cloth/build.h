@@ -180,7 +180,7 @@ QuadMesh read_ply_quads(const std::string& path);
 
 // A cloth on a given quad mesh (ply_cloth.cpp): all vertices free, stretch / shear / bend springs (rule in ply_cloth.cpp), rest lengths
 // from `rest`, masses ~ lumped area summing to m_tot. Starts at the rest positions: set obj.x for another start.
-Object quad_cloth(const QuadMesh& rest, Stiffness stiffness, Real m_tot);
+Object quad_cloth(const QuadMesh& rest, Stiffness stiffness, Real m_tot, Stiffness rest_scale = Stiffness::uniform(1.0));
 
 // The generated mesh for cfg's skirt, cached per thread on its parameters (generation is far costlier than a grid, and the
 // target, guess, FD check, settle and the per-frame config preview all rebuild the cloth). Out-of-range values are clamped.

@@ -50,8 +50,8 @@ QuadMesh read_ply_quads(const std::string& path)
 
 // Every vertex free. Springs: stretch = quad edges, shear = both quad diagonals, bend = each pair of neighbours a, b of a vertex v
 // that share no quad with v (on a regular grid: the i-1 -> i+1 springs of cloth(); at valence 3 / 5 / 6 there are 0 / 5 / 9 pairs).
-// Rest lengths from `rest`; positions start at `rest` (the caller sets obj.x for another start). Mass per vertex ~ its lumped area.
-Object quad_cloth(const QuadMesh& rest, Stiffness stiffness, Real m_tot)
+// Rest lengths from `rest`, times rest_scale[kind]; positions start at `rest` (the caller sets obj.x for another start). Mass per vertex ~ its lumped area.
+Object quad_cloth(const QuadMesh& rest, Stiffness stiffness, Real m_tot, Stiffness rest_scale)
 {
     const Index nv = (Index)rest.verts.size();
     ASSERT(nv > 0 && !rest.quads.empty(), "quad_cloth: empty mesh");
@@ -108,6 +108,7 @@ Object quad_cloth(const QuadMesh& rest, Stiffness stiffness, Real m_tot)
     add(edges, SpringKind::Stretch);
     add(diagonals, SpringKind::Shear);
     add(bends, SpringKind::Bend);
+    for (auto& c : obj.energies.springs.constraints) c.l *= rest_scale[c.kind];
     mesh.edges.assign(edges.begin(), edges.end());
     return obj;
 }

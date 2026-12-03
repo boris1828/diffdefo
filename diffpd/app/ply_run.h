@@ -107,6 +107,9 @@ inline RealVecX hole_weights(const std::vector<Real>& dist, Real d0, Real w_min)
 
 enum class PlyLoss { Plain, HoleWeighted }; // saved as an int: append only
 
+// Per spring kind: median tracked / PLY length, frames 12-42 of 175_take2, springs >= 5-10 cm from a hole (plan section 3.5).
+inline const Stiffness kPlyRestScale = { 0.965, 0.960, 0.945 };
+
 struct PlyRunConfig
 {
     std::string take;              // folder name in EDO_DATA_DIR_DEFAULT
@@ -124,6 +127,7 @@ struct PlyRunConfig
     Real margin      = 0.0;        // Gap: detection also takes particles this far outside the shell (ContactOptions::margin)
     Real m_tot       = 0.16;       // kg, spread by vertex area
     bool push_out    = true;       // project vertices inside the contact shell out before the run
+    bool scale_rest  = false;      // rest lengths times kPlyRestScale (the PLY is larger than the tracked garment)
     PlyLoss loss     = PlyLoss::Plain;
     Real hole_d0     = 0.1;        // HoleWeighted: full weight from this surface distance to a hole on (m; viewer.blend uses 0.1)
     Real hole_w_min  = 0.05;       // HoleWeighted: weight of a hole vertex
@@ -138,7 +142,7 @@ template <class F> void ply_run_fields(PlyRunConfig& c, F&& f)
     f("take", c.take); f("garment", c.garment); f("start_frame", c.start_frame); f("n_frames", c.n_frames); f("vel_window", c.vel_window);
     f("substeps", c.substeps); f("n_iters", c.n_iters); f("tol", c.tol); f("anderson_m", c.anderson_m);
     f("k_stretch", c.k.stretch); f("k_shear", c.k.shear); f("k_bend", c.k.bend);
-    f("mu", c.mu); f("thickness", c.thickness); f("margin", c.margin); f("m_tot", c.m_tot); f("push_out", c.push_out);
+    f("mu", c.mu); f("thickness", c.thickness); f("margin", c.margin); f("m_tot", c.m_tot); f("push_out", c.push_out); f("scale_rest", c.scale_rest);
     int loss = (int)c.loss; f("loss", loss); c.loss = (PlyLoss)std::clamp(loss, 0, 1);
     f("hole_d0", c.hole_d0); f("hole_w_min", c.hole_w_min);
 }
@@ -260,10 +264,10 @@ inline AppConfig ply_run_app_config(const PlyRunConfig& c)
 inline int ply_steps_per_frame(const PlyRunConfig& c) { return 2 * c.substeps; }
 inline int ply_first_step(const PlyRunConfig& c, int frame) { return frame * ply_steps_per_frame(c); }
 
-// The cloth at PC2 frame `frame`: PLY rest lengths, stiffness k, the PC2 positions of that frame, start velocity v0 (N x 3).
+// The cloth at PC2 frame `frame`: PLY rest lengths (scaled if c.scale_rest), stiffness k, the PC2 positions of that frame, start velocity v0 (N x 3).
 inline Object ply_cloth_at(const PlyRunConfig& c, const PlyData& d, int frame, const Stiffness& k, const PointsX& v0)
 {
-    Object obj = quad_cloth(d.rest, k, c.m_tot);
+    Object obj = quad_cloth(d.rest, k, c.m_tot, c.scale_rest ? kPlyRestScale : Stiffness::uniform(1.0));
     ASSERT(v0.rows() == obj.num_particles(), "ply_cloth_at: " << v0.rows() << " start velocities for " << obj.num_particles() << " particles");
     Eigen::Map<PointsX>(obj.x.data(), obj.num_particles(), 3) = d.pc2.frames[frame];
     Eigen::Map<PointsX>(obj.v.data(), obj.num_particles(), 3) = v0;
