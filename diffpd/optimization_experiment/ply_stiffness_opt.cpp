@@ -3,7 +3,8 @@
 // Windowed (teacher-forced) like chunk_stiffness_opt.cpp: chunk j starts at PC2 frame start + j * chunk_frames from the PC2 positions
 // with its own start velocity v0_j (initial: window_velocity), runs chunk_frames frames and is compared with the PC2 frames only.
 // L = sum_j L_j; one joint L-BFGS over (theta, every v0_j), theta in kThetaScale * u (u = log k, mu linear).
-// usage: ply_stiffness_opt <file.plyrun> <row> [evaluations=row budget | fd]
+// usage: ply_stiffness_opt <file.plyrun> <row> [evaluations=row budget | fd | conv [cap]]
+// conv: forward convergence (iterations, est_rel, rho per step) of the first PC2 frame of chunk 0 at tol 1e-11, then exit.
 // fd: central-difference check of the gradient (theta and v0) along one random direction, on the first 2 chunks, then exit.
 // shortcut: the chunks run one after the other (anderson_m and stage_timer are process globals); parallel chunks need one process each.
 
@@ -60,6 +61,7 @@ struct Scene
     int          spf = 0;     // sim steps per PC2 frame
     int          chunk_frames = 0, n_chunks = 0;
     int          cap = 1000;
+    bool         log_steps = false; // print every forward step as it ends (iterations, residual, time)
     Real         tol = 1e-8;
 
     int chunk_frame(int j) const { return c.start_frame + j * chunk_frames; }
@@ -69,7 +71,7 @@ using ChunkVelocities = std::vector<RealVecX>;
 struct ChunkRun { Object obj; Tape tape; };
 
 // Chunk j at theta from the PC2 positions of its first frame with start velocity v0.
-ChunkRun simulate(Scene& s, const RealVecX& th, int j, const RealVecX& v0)
+ChunkRun simulate(Scene& s, const RealVecX& th, int j, const RealVecX& v0, int steps = -1) // steps < 0: the whole chunk
 {
     CollisionWorld& world = s.d.world.collision;
     world.contact.friction = th[3];
@@ -84,8 +86,16 @@ ChunkRun simulate(Scene& s, const RealVecX& th, int j, const RealVecX& v0)
         r.obj.prev_x = r.obj.x;
     }
     construct_pd_lhs(r.obj, s.dt);
-    pd_contact(r.obj, world, s.dt, s.app.solver.gravity, s.cap, s.chunk_frames * s.spf, s.c.substeps, r.tape, "ply_opt",
-               /*export_obj=*/false, /*verbose=*/false, nullptr, -1.0, /*frozen=*/false, ply_first_step(s.c, frame), s.tol);
+    auto t_step = std::chrono::steady_clock::now();
+    const StepCallback on_step = !s.log_steps ? StepCallback() : [&](int step, int n) { // the step's residual is already on the tape
+        const StepResidual& q = r.tape.forward_residual.back();
+        std::printf("[step] chunk %d step %d/%d: iters %d  rel %.2e  est_rel %.2e  rho %.5f  vmax %.2e m/s  %.1f s\n", j, step + 1, n, q.iters, q.rel,
+                    q.est_rel, q.rho, q.vmax, seconds_since(t_step));
+        t_step = std::chrono::steady_clock::now();
+        return true;
+    };
+    pd_contact(r.obj, world, s.dt, s.app.solver.gravity, s.cap, steps < 0 ? s.chunk_frames * s.spf : steps, s.c.substeps, r.tape, "ply_opt",
+               /*export_obj=*/false, /*verbose=*/false, on_step, -1.0, /*frozen=*/false, ply_first_step(s.c, frame), s.tol);
     return r;
 }
 
@@ -106,17 +116,26 @@ Evaluation evaluate(Scene& s, const RealVecX& th, const ChunkVelocities& v0)
     {
         auto t0 = std::chrono::steady_clock::now();
         ChunkRun guess = simulate(s, th, j, v0[j]);
-        e.fwd_s += seconds_since(t0);
+        const double fwd_s = seconds_since(t0);
+        long fwd_it = 0, adj_it = 0;
+        int fwd_max = 0, adj_max = 0, fwd_capped = 0, adj_capped = 0;
+        Real est_sum = 0.0, rho_max = 0.0;
         for (const StepResidual& r : guess.tape.forward_residual)
         {
-            e.fwd_it += r.iters; e.fwd_max = std::max(e.fwd_max, r.iters); e.capped += r.iters >= s.cap; ++e.n_steps;
+            fwd_it += r.iters; fwd_max = std::max(fwd_max, r.iters); fwd_capped += r.iters >= s.cap;
+            est_sum += r.est_rel; if (std::isfinite(r.rho)) rho_max = std::max(rho_max, r.rho);
         }
         const Loss loss(guess.tape, s.target, s.spf, j * s.chunk_frames * s.spf, s.weights.size() ? &s.weights : nullptr);
         t0 = std::chrono::steady_clock::now();
         const BackwardGradContact g = backward_pd_contact(guess.obj, s.d.world.collision, guess.tape, loss, s.app.solver.gravity, s.cap, s.dt,
                                                           nullptr, false, s.tol);
-        e.bwd_s += seconds_since(t0);
-        for (int n : g.adjoint_iters) { e.adj_it += n; e.adj_max = std::max(e.adj_max, n); e.capped += n >= s.cap; }
+        const double bwd_s = seconds_since(t0);
+        for (int n : g.adjoint_iters) { adj_it += n; adj_max = std::max(adj_max, n); adj_capped += n >= s.cap; }
+        const int steps = (int)guess.tape.forward_residual.size();
+        std::printf("[chunk %d] fwd %.1fs (iters %.0f mean / %d max, %d of %d steps capped, final est_rel %.1e mean, rho %.4f max)  bwd %.1fs (iters %.0f / %d, %d capped)  L_j %.4e\n", j, fwd_s,
+                    double(fwd_it) / steps, fwd_max, fwd_capped, steps, est_sum / steps, rho_max, bwd_s, double(adj_it) / steps, adj_max, adj_capped, loss.total);
+        e.fwd_s += fwd_s; e.bwd_s += bwd_s; e.fwd_it += fwd_it; e.adj_it += adj_it; e.n_steps += steps;
+        e.fwd_max = std::max(e.fwd_max, fwd_max); e.adj_max = std::max(e.adj_max, adj_max); e.capped += fwd_capped + adj_capped;
         e.loss += loss.total;
         e.grad += RealVecX((RealVecX(kTheta) << g.dphi_dk.stretch, g.dphi_dk.shear, g.dphi_dk.bend, g.dphi_dmu).finished());
         e.grad_v.push_back(g.dphi_dv);
@@ -160,13 +179,15 @@ void report(std::ofstream& log, const Scene& s, int it, int evals, const RealVec
 
 int main(int argc, char** argv)
 {
+    std::setvbuf(stdout, nullptr, _IOLBF, 4096); // runs log to a file: line-buffered, so the log shows each line at once
     ASSERT(argc >= 3, "usage: ply_stiffness_opt <file.plyrun> <row> [evaluations | fd]");
     const std::string row_arg = argv[2];
     const Row* row = nullptr;
     for (const Row& r : ROWS) if (row_arg == r.name) row = &r;
     ASSERT(row, "unknown row " << row_arg);
     const bool fd_check = argc > 3 && std::string(argv[3]) == "fd";
-    const int  budget   = argc > 3 && !fd_check ? std::stoi(argv[3]) : row->budget;
+    const bool conv     = argc > 3 && std::string(argv[3]) == "conv"; // forward convergence of chunk 0's first PC2 frame: conv [cap=5000]
+    const int  budget   = argc > 3 && !fd_check && !conv ? std::stoi(argv[3]) : row->budget;
 
     Scene s;
     ASSERT(load_ply_run(argv[1], s.c), "cannot read " << argv[1]);
@@ -182,8 +203,9 @@ int main(int argc, char** argv)
     s.spf          = ply_steps_per_frame(s.c);
     s.chunk_frames = row->chunk_frames;
     s.n_chunks     = fd_check ? std::min(2, s.c.n_frames / s.chunk_frames) : s.c.n_frames / s.chunk_frames;
-    s.cap          = row->cap;
-    s.tol          = fd_check ? 1e-11 : row->tol; // FD needs a converged forward
+    s.cap          = conv ? (argc > 4 ? std::stoi(argv[4]) : 5000) : row->cap;
+    s.tol          = fd_check || conv ? 1e-11 : row->tol; // FD needs a converged forward
+    s.log_steps    = fd_check || conv;                    // their steps are slow: show each one as it ends
     s.target       = ply_target_tape(s.c, s.d, s.c.start_frame, s.c.n_frames);
     s.weights      = ply_loss_weights(s.c, s.d);
 
@@ -200,6 +222,16 @@ int main(int argc, char** argv)
                 argv[1], row->name, s.c.take.c_str(), s.c.garment.c_str(), s.c.start_frame, s.c.start_frame + s.c.n_frames, s.n_chunks,
                 s.chunk_frames, s.chunk_frames * s.spf, s.weights.size() ? "hole weighted" : "plain", th[0], th[1], th[2], th[3], lambda);
 
+    if (conv) // one PC2 frame of chunk 0 at theta0: iterations, residual and contraction of every step
+    {
+        const auto t0 = std::chrono::steady_clock::now();
+        const ChunkRun r = simulate(s, th, 0, v0[0], s.spf); // s.log_steps: one line per step as it ends
+        long iters = 0;
+        for (const StepResidual& q : r.tape.forward_residual) iters += q.iters;
+        const double secs = seconds_since(t0);
+        std::printf("[conv] %d steps, cap %d, %.1f s (%.1f ms per iteration)\n", s.spf, s.cap, secs, 1000.0 * secs / std::max(1L, iters));
+        return 0;
+    }
     if (fd_check)
     {
         std::mt19937_64 rng(7);
